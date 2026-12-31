@@ -1,0 +1,118 @@
+material_processing_set:
+  - id: nmdc:dispro-99-123
+    type: nmdc:DissolvingProcess
+    has_input:
+      - nmdc:bsm-00-435737
+    has_output:
+      - nmdc:procsm-00-1
+    substances_used:
+      - type: nmdc:PortionOfSubstance
+        known_as: glucose
+        final_concentration:
+          type: nmdc:QuantityValue
+          has_unit: 'mmol/L'
+          has_numeric_value: 0.2
+  - id: nmdc:chcpr-99-123
+    type: nmdc:ChemicalConversionProcess
+    chemical_conversion_category: acid_base
+    has_input:
+      - nmdc:procsm-00-1
+    has_output:
+      - nmdc:procsm-00-2
+    substances_used:
+      - known_as: water
+        type: nmdc:PortionOfSubstance
+        substance_role: acid
+        final_concentration:
+          type: nmdc:QuantityValue
+          has_unit: 'mmol/L'
+          has_numeric_value: 37
+    substances_volume:
+      type: nmdc:QuantityValue
+      has_unit: 'mL'
+      has_numeric_value: 2
+  - id: nmdc:filtpr-00-123
+    type: nmdc:FiltrationProcess
+    has_input:
+      - nmdc:procsm-00-2
+    has_output:
+      - nmdc:procsm-00-3
+    conditionings:
+      - "deionized water"
+    filter_material: "paper"
+    filter_pore_size:
+      type: nmdc:QuantityValue
+      has_unit: 'um'
+      has_numeric_value: 0.45
+    separation_method: "syringe"
+  - id: nmdc:cspro-99-456
+    type: nmdc:ChromatographicSeparationProcess
+    has_input:
+      - nmdc:procsm-00-3
+    has_output:
+      - nmdc:procsm-00-4
+    chromatographic_category: solid_phase_extraction
+    ordered_mobile_phases:
+      - type: nmdc:MobilePhaseSegment
+        substances_used:
+          - known_as: water
+            type: nmdc:PortionOfSubstance
+        volume:
+          type: nmdc:QuantityValue
+          has_unit: 'mL'
+          has_numeric_value: 700
+      - type: nmdc:MobilePhaseSegment
+        substances_used:
+          - known_as: acetonitrile
+            type: nmdc:PortionOfSubstance
+          - known_as: glucose
+            type: nmdc:PortionOfSubstance
+            substance_role: acid
+            final_concentration:
+              type: nmdc:QuantityValue
+              has_unit: 'mmol/L'
+              has_numeric_value: 10
+        volume:
+          type: nmdc:QuantityValue
+          has_unit: 'mL'
+          has_numeric_value: 700
+      - type: nmdc:MobilePhaseSegment
+        substances_used:
+          - known_as: alphaLP
+            type: nmdc:PortionOfSubstance
+        volume:
+          type: nmdc:QuantityValue
+          has_unit: 'mL'
+          has_numeric_value: 1000
+  - id: nmdc:dispro-99-456
+    type: nmdc:DissolvingProcess
+    has_input:
+      - nmdc:procsm-00-4
+    has_output:
+      - nmdc:procsm-00-5
+    substances_used:
+      - type: nmdc:PortionOfSubstance
+        known_as: Asp-N
+        volume:
+          type: nmdc:QuantityValue
+          has_unit: 'mL'
+          has_numeric_value: 5
+  - id: nmdc:chcpr-99-456
+    type: nmdc:ChemicalConversionProcess
+    chemical_conversion_category: acid_base
+    has_input:
+      - nmdc:procsm-00-5
+    has_output:
+      - nmdc:procsm-00-6
+    substances_used:
+      - known_as: formic_acid
+        type: nmdc:PortionOfSubstance
+        substance_role: acid
+        final_concentration:
+          type: nmdc:QuantityValue
+          has_unit: '%'
+          has_numeric_value: 37
+    substances_volume:
+      type: nmdc:QuantityValue
+      has_unit: 'mL'
+      has_numeric_value: 5

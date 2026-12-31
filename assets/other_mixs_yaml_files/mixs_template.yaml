@@ -1,0 +1,20 @@
+name: mixs-schema-subset
+id: https://w3id.org/nmdc/mixs
+
+source: https://github.com/microbiomedata/mixs/tree/main/model/schema
+
+prefixes:
+  nmdc: https://w3id.org/nmdc/
+  MIXS: https://w3id.org/mixs/
+  linkml: https://w3id.org/linkml/
+  ENVO: http://purl.obolibrary.org/obo/ENVO_
+  GENEPIO: http://purl.obolibrary.org/obo/GENEPIO_
+  NCBI_BIOSAMPLE_ATTRIBUTE: "https://www.ncbi.nlm.nih.gov/biosample/docs/attributes/#"
+
+imports:
+  - linkml:types
+
+default_prefix: MIXS
+
+classes:
+  placeholder_class: { }

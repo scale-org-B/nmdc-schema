@@ -1,0 +1,47 @@
+id: nmdc:sty-11-ab
+type: nmdc:Study
+name: see also description, title, objective, various alternatives
+description: see also name, title, objective, various alternatives
+related_identifiers: any string R1
+gold_study_identifiers:
+  - gold:Gs12345
+  - gold:Gs90909
+mgnify_project_identifiers:
+  - mgnify.proj:ABC123
+ecosystem: unconstrained text. should be validated against the controlled vocabulary,
+  by the sample's environmental package. would also be nice to align the CV with MIxS
+  environmental triads
+ecosystem_category: unconstrained text
+ecosystem_type: unconstrained text
+ecosystem_subtype: unconstrained text
+specific_ecosystem: unconstrained text
+title: Sample Exhaustive Biosample instance. Although all of these values should pass
+  validation, that does not mean that any Biosample of any type would necessarily
+  have this particular combination of values.
+alternative_titles:
+  - any string 1
+  - any string 2
+alternative_descriptions:
+  - any string 1
+  - any string 2
+alternative_names:
+  - any string 1
+  - any string 2
+objective: This record, an instance of class Study from the nmdc-schema was had authored,
+  so that the NMDC team would have at least one instance, using all slots, with a
+  mixture of reasonable values and minimally compliant values.
+websites:
+  - https://w3id.org/nmdc
+  - https://w3id.org/linkml
+publications:
+  - any string 1
+  - any string 2
+protocol_link:
+  - name: any string 1
+    type: nmdc:Protocol
+  - name: any string 2
+    type: nmdc:Protocol
+funding_sources:
+  - any string 1
+  - any string 2
+study_category: research_study

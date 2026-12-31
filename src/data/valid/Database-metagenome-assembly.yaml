@@ -1,0 +1,134 @@
+workflow_execution_set:
+  - id: nmdc:wfmgas-99-B7Vogx.1
+    type: nmdc:MetagenomeAssembly
+    was_informed_by:
+      - nmdc:omprc-12-x123fa
+    name: Metagenome assembly for nmdc:omprc-12-x123fa
+    started_at_time: '2020-03-24T00:00:00+00:00'
+    ended_at_time: '2020-03-25T00:00:00+00:00'
+    processing_institution: JGI
+    processing_institution_workflow_metadata: metaspades v. 3.15.2
+    git_url: https://code.jgi.doe.gov/BFoster/jgi_meta_wdl/
+    has_input:
+      - nmdc:dobj-11-547rwq84
+    has_output:
+      - nmdc:dobj-11-547rwq85
+      - nmdc:dobj-11-547rwq86
+      - nmdc:dobj-11-547rwq87
+      - nmdc:dobj-11-547rwq88
+      - nmdc:dobj-11-547rwq89
+    scaffolds: 429340
+    contigs: 429340
+    scaf_bp: 192123121
+    contig_bp: 192123121
+    gap_pct: 0
+    scaf_n50: 132307
+    scaf_l50: 433
+    ctg_n50: 132307
+    ctg_l50: 433
+    scaf_n90: 357156
+    scaf_l90: 288
+    ctg_n90: 357156
+    ctg_l90: 288
+    scaf_logsum: 303893
+    scaf_powsum: 32467
+    ctg_logsum: 303893
+    ctg_powsum: 32467
+    asm_score: 3.29
+    scaf_max: 17245
+    ctg_max: 17245
+    scaf_n_gt50k: 0
+    scaf_l_gt50k: 0
+    scaf_pct_gt50k: 0
+    gc_avg: 0.55402
+    gc_std: 0.09822
+    num_input_reads: 87803950
+    num_aligned_reads: 63046103
+  - id: nmdc:wfmgas-99-CvgXTq.2
+    type: nmdc:MetagenomeAssembly
+    name: Metagenome assembly 1472_51278
+    was_informed_by:
+      - nmdc:omprc-12-x123fa
+    started_at_time: '2020-03-25T00:00:00+00:00'
+    ended_at_time: '2020-03-25T00:00:00+00:00'
+    processing_institution: NMDC
+    git_url: https://github.com/microbiomedata/metaAssembly/releases/tag/1.0.0
+    has_input:
+      - nmdc:dobj-11-548rwq96
+    has_output:
+      - nmdc:dobj-11-548rwq96
+      - nmdc:dobj-11-548rwq97
+      - nmdc:dobj-11-548rwq98
+      - nmdc:dobj-11-548rwq99
+      - nmdc:dobj-11-548rwq93
+    scaffolds: 747801
+    contigs: 747801
+    scaf_bp: 333164102
+    contig_bp: 333164102
+    gap_pct: 0
+    scaf_n50: 235059
+    scaf_l50: 432
+    ctg_n50: 235059
+    ctg_l50: 432
+    scaf_n90: 623912
+    scaf_l90: 289
+    ctg_n90: 623912
+    ctg_l90: 289
+    scaf_logsum: 483596
+    scaf_powsum: 51427
+    ctg_logsum: 483596
+    ctg_powsum: 51427
+    asm_score: 3.196
+    scaf_max: 15780
+    ctg_max: 15780
+    scaf_n_gt50k: 0
+    scaf_l_gt50k: 0
+    scaf_pct_gt50k: 0
+    gc_avg: 0.57087
+    gc_std: 0.09613
+    num_input_reads: 141175680
+    num_aligned_reads: 95369019
+  - id: nmdc:wfmgas-99-1vjxjy88.2
+    type: nmdc:MetagenomeAssembly
+    name: Metagenome assembly 1472_51279
+    was_informed_by:
+      - nmdc:omprc-12-x123fa
+    started_at_time: '2020-03-25T00:00:00+00:00'
+    ended_at_time: '2020-03-25T00:00:00+00:00'
+    processing_institution: JGI
+    git_url: https://github.com/microbiomedata/metaAssembly/releases/tag/1.0.0
+    has_input:
+      - nmdc:dobj-11-1vjxjy81
+    has_output:
+      - nmdc:dobj-99-xxxxx1
+      - nmdc:dobj-99-xxxxx2
+      - nmdc:dobj-99-xxxxx3
+      - nmdc:dobj-99-xxxxx4
+      - nmdc:dobj-99-xxxxx5
+    scaffolds: 607951
+    contigs: 607951
+    scaf_bp: 279001661
+    contig_bp: 279001661
+    gap_pct: 0
+    scaf_n50: 183452
+    scaf_l50: 449
+    ctg_n50: 183452
+    ctg_l50: 449
+    scaf_n90: 505179
+    scaf_l90: 290
+    ctg_n90: 505179
+    ctg_l90: 290
+    scaf_logsum: 475574
+    scaf_powsum: 50819
+    ctg_logsum: 475574
+    ctg_powsum: 50819
+    asm_score: 3.527
+    scaf_max: 26906
+    ctg_max: 26906
+    scaf_n_gt50k: 0
+    scaf_l_gt50k: 0
+    scaf_pct_gt50k: 0
+    gc_avg: 0.55832
+    gc_std: 0.09898
+    num_input_reads: 116129794
+    num_aligned_reads: 79146088

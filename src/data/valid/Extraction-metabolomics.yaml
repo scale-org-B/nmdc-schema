@@ -1,0 +1,15 @@
+id: nmdc:extrp-71-r2pk
+has_input:
+  - nmdc:procsm-99-abcdef
+has_output:
+  - nmdc:procsm-99-123456
+substances_used:
+  - known_as: water
+    type: nmdc:PortionOfSubstance
+  - known_as: glucose
+    type: nmdc:PortionOfSubstance
+    final_concentration:
+      type: nmdc:QuantityValue
+      has_numeric_value: 5
+      has_unit: "%"
+type: nmdc:Extraction

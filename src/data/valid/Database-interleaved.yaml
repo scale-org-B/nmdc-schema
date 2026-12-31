@@ -1,0 +1,3745 @@
+biosample_set:
+- id: nmdc:bsm-99-2a58f2
+  type: nmdc:Biosample
+  name: MFD00004
+  associated_studies:
+  - nmdc:sty-99-ebd802
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    term:
+      id: ENVO:01000177
+      type: nmdc:OntologyClass
+      name: grassland biome
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    term:
+      id: ENVO:01001811
+      type: nmdc:OntologyClass
+      name: temperate grassland
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    term:
+      id: ENVO:00001998
+      type: nmdc:OntologyClass
+      name: soil
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-06-11T22:13:20.151566+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-ingest-agent
+    mod_date: '2026-06-11T22:13:20.151566+00:00'
+    version: 0.1.0
+    source_system_of_record: NCBI
+  insdc_biosample_identifiers:
+  - biosample:SAMN39864936
+  collection_date:
+    type: nmdc:TimestampValue
+    has_raw_value: '2019-08-28'
+  env_package:
+    type: nmdc:TextValue
+    has_raw_value: Metagenome.environmental.1.0
+  geo_loc_name:
+    type: nmdc:TextValue
+    has_raw_value: Denmark
+  lat_lon:
+    type: nmdc:GeolocationValue
+    latitude: 55.66642
+    longitude: 9.27156
+  samp_name: MFD00004
+  samp_taxon_id:
+    type: nmdc:ControlledIdentifiedTermValue
+    term:
+      id: NCBITaxon:410658
+      type: nmdc:OntologyClass
+      name: soil metagenome
+- id: nmdc:bsm-99-dtTMNb
+  type: nmdc:Biosample
+  name: Lithgow State Coal Mine Calcium nutrients (early)
+  description: Bulk Aqueous phase filtered water
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  gold_biosample_identifiers:
+  - gold:Gb0101224
+  geo_loc_name:
+    type: nmdc:TextValue
+    has_raw_value: Lithgow
+  lat_lon:
+    type: nmdc:GeolocationValue
+    has_raw_value: -33.460524 150.168149
+    latitude: -33.460524
+    longitude: 150.168149
+  samp_taxon_id:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: coal metagenome [NCBITaxon:1260732]
+    term:
+      id: NCBITaxon:1260732
+      type: nmdc:OntologyClass
+      name: coal metagenome
+  ecosystem: Environmental
+  ecosystem_category: Aquatic
+  ecosystem_type: Freshwater
+  ecosystem_subtype: Groundwater
+  specific_ecosystem: Coalbed water
+  community: microbial communities
+  habitat: Coalbed water
+  location: from the Lithgow State Coal Mine, New South Wales, Australia
+  ncbi_taxonomy_name: coal metagenome
+  sample_collection_site: Lithgow State Coal Mine
+- id: nmdc:bsm-99-AtTUOs
+  type: nmdc:Biosample
+  name: Lithgow State Coal Mine Calcium nutrients (early)
+  description: Bulk Aqueous phase filtered water
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  biosample_categories:
+  - LTER
+  - SIP
+  gold_biosample_identifiers:
+  - gold:Gb0101224
+  geo_loc_name:
+    type: nmdc:TextValue
+    has_raw_value: Lithgow
+  lat_lon:
+    type: nmdc:GeolocationValue
+    has_raw_value: -33.460524 150.168149
+    latitude: -33.460524
+    longitude: 150.168149
+  samp_taxon_id:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: coal metagenome [NCBITaxon:1260732]
+    term:
+      id: NCBITaxon:1260732
+      type: nmdc:OntologyClass
+      name: coal metagenome
+  ecosystem: Environmental
+  ecosystem_category: Aquatic
+  ecosystem_type: Freshwater
+  ecosystem_subtype: Groundwater
+  specific_ecosystem: Coalbed water
+  community: microbial communities
+  habitat: Coalbed water
+  location: from the Lithgow State Coal Mine, New South Wales, Australia
+  ncbi_taxonomy_name: coal metagenome
+  sample_collection_site: Lithgow State Coal Mine
+- id: nmdc:bsm-99-eBVHjN
+  type: nmdc:Biosample
+  name: Lithgow State Coal Mine Calcium nutrients Extra
+  description: Bulk Aqueous phase filtered water
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  gold_biosample_identifiers:
+  - gold:Gb0101225
+  geo_loc_name:
+    type: nmdc:TextValue
+    has_raw_value: Lithgow
+  lat_lon:
+    type: nmdc:GeolocationValue
+    has_raw_value: -33.460524 150.168149
+    latitude: -33.460524
+    longitude: 150.168149
+  samp_taxon_id:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: coal metagenome [NCBITaxon:1260732]
+    term:
+      id: NCBITaxon:1260732
+      type: nmdc:OntologyClass
+      name: coal metagenome
+  ecosystem: Environmental
+  ecosystem_category: Aquatic
+  ecosystem_type: Freshwater
+  ecosystem_subtype: Groundwater
+  specific_ecosystem: Coalbed water
+  community: microbial communities
+  habitat: Coalbed water
+  location: from the Lithgow State Coal Mine, New South Wales, Australia
+  ncbi_taxonomy_name: coal metagenome
+  sample_collection_site: Lithgow State Coal Mine
+- id: nmdc:bsm-99-TDPHTh
+  type: nmdc:Biosample
+  name: Lithgow State Coal Mine Calcium nutrients
+  description: Bulk Aqueous phase filtered water
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  gold_biosample_identifiers:
+  - gold:Gb0101226
+  geo_loc_name:
+    type: nmdc:TextValue
+    has_raw_value: Lithgow
+  lat_lon:
+    type: nmdc:GeolocationValue
+    has_raw_value: -33.460524 150.168149
+    latitude: -33.460524
+    longitude: 150.168149
+  samp_taxon_id:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: coal metagenome [NCBITaxon:1260732]
+    term:
+      id: NCBITaxon:1260732
+      type: nmdc:OntologyClass
+      name: coal metagenome
+  ecosystem: Environmental
+  ecosystem_category: Aquatic
+  ecosystem_type: Freshwater
+  ecosystem_subtype: Groundwater
+  specific_ecosystem: Coalbed water
+  community: microbial communities
+  habitat: Coalbed water
+  location: from the Lithgow State Coal Mine, New South Wales, Australia
+  ncbi_taxonomy_name: coal metagenome
+  sample_collection_site: Lithgow State Coal Mine
+- id: nmdc:bsm-99-dtTMNb2
+  type: nmdc:Biosample
+  name: my_awesome_biosample
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  infiltrations:
+  - 00:01:32
+  - 00:00:53
+- id: nmdc:bsm-99-abcdef
+  type: nmdc:Biosample
+  name: my_awesome_biosample_2
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  infiltrations:
+  - 00:02:54
+- id: nmdc:bsm-99-qwerty
+  type: nmdc:Biosample
+  name: my_awesome_biosample_3
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  infiltrations:
+  - 01:24:03
+  - 00:02:33
+  - 00:02:02
+- id: nmdc:bsm-99-dtTMNb3
+  type: nmdc:Biosample
+  name: my_awesome_biosample
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+- id: nmdc:bsm-99-J9FcnC
+  type: nmdc:Biosample
+  name: Root microbial communities from poplar common garden site in Clatskanie, Oregon,
+    USA - BESC-13-CL1_35_33 endosphere
+  description: Root microbial communities from poplar common garden site in Clatskanie,
+    Oregon, USA
+  associated_studies:
+  - nmdc:sty-99-U21mUX
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  collected_from: nmdc:frsite-99-SPreao
+  gold_biosample_identifiers:
+  - gold:Gb0305833
+- id: nmdc:bsm-99-BdlWdQ
+  type: nmdc:Biosample
+  name: Rhizosphere soil microbial communities from poplar common garden site in Clatskanie,
+    Oregon, USA - BESC-13-CL1_35_33
+  description: Rhizosphere soil microbial communities from poplar common garden site
+    in Clatskanie, Oregon, USA
+  associated_studies:
+  - nmdc:sty-99-U21mUX
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  collected_from: nmdc:frsite-99-SPreao
+  gold_biosample_identifiers:
+  - gold:Gb0291692
+- id: nmdc:bsm-99-vn74Wq
+  type: nmdc:Biosample
+  name: Bulk soil microbial communities from poplar common garden site in Clatskanie,
+    Oregon, USA - BESC-13-CL1_35_33
+  description: Bulk soil microbial communities from poplar common garden site in Clatskanie,
+    Oregon, USA
+  associated_studies:
+  - nmdc:sty-99-U21mUX
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  collected_from: nmdc:frsite-99-SPreao
+  gold_biosample_identifiers:
+  - gold:Gb0291582
+- id: nmdc:bsm-99-P8FdpS
+  type: nmdc:Biosample
+  name: Root microbial communities from poplar common garden site in Clatskanie, Oregon,
+    USA - BESC-13-CL2_39_29 endosphere
+  description: Root microbial communities from poplar common garden site in Clatskanie,
+    Oregon, USA
+  associated_studies:
+  - nmdc:sty-99-U21mUX
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  collected_from: nmdc:frsite-99-h2mYFG
+  gold_biosample_identifiers:
+  - gold:Gb0305834
+- id: nmdc:bsm-99-ugBwz3
+  type: nmdc:Biosample
+  name: Rhizosphere soil microbial communities from poplar common garden site in Clatskanie,
+    Oregon, USA - BESC-13-CL2_39_29
+  description: Rhizosphere soil microbial communities from poplar common garden site
+    in Clatskanie, Oregon, USA
+  associated_studies:
+  - nmdc:sty-99-U21mUX
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  collected_from: nmdc:frsite-99-h2mYFG
+  gold_biosample_identifiers:
+  - gold:Gb0291693
+- id: nmdc:bsm-99-tN5lxM
+  type: nmdc:Biosample
+  name: Bulk soil microbial communities from poplar common garden site in Clatskanie,
+    Oregon, USA - BESC-13-CL2_39_29
+  description: Bulk soil microbial communities from poplar common garden site in Clatskanie,
+    Oregon, USA
+  associated_studies:
+  - nmdc:sty-99-U21mUX
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  collected_from: nmdc:frsite-99-h2mYFG
+  gold_biosample_identifiers:
+  - gold:Gb0291583
+- id: nmdc:bsm-99-dss5dg
+  type: nmdc:Biosample
+  name: Example soil biosample
+  associated_studies:
+  - nmdc:sty-99-md8u3e
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+- id: nmdc:bsm-99-dtTMNb4
+  type: nmdc:Biosample
+  name: real biosample from the field
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+- id: nmdc:bsm-99-XYZ
+  type: nmdc:Biosample
+  name: one DNA library, like an analytical sample
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+- id: nmdc:bsm-99-abcdef1
+  type: nmdc:Biosample
+  name: my_awesome_biosample
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+- id: nmdc:bsm-99-abcdef2
+  type: nmdc:Biosample
+  name: wind river sept 24
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+- id: nmdc:bsm-99-abcdef3
+  type: nmdc:Biosample
+  name: my_awesome_biosample_2
+  associated_studies:
+  - nmdc:sty-00-abc123
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+- id: nmdc:bsm-99-abcdef12
+  type: nmdc:Biosample
+  name: my_awesome_sample_1
+  associated_studies:
+  - nmdc:sty-11-34xj1150
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+- id: nmdc:bsm-99-abcdef22
+  type: nmdc:Biosample
+  name: my_awesome_sample_2
+  associated_studies:
+  - nmdc:sty-11-34xj1150
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+- id: nmdc:bsm-99-abcdef32
+  type: nmdc:Biosample
+  name: my_awesome_sample_3
+  associated_studies:
+  - nmdc:sty-11-34xj1150
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+- id: nmdc:bsm-99-isqhuW
+  type: nmdc:Biosample
+  name: Permafrost microbial communities from Stordalen Mire, Sweden - 611E1M metaG
+  description: Permafrost microbial communities from Stordalen Mire, Sweden
+  associated_studies:
+  - nmdc:sty-00-8675309
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  gold_biosample_identifiers:
+  - gold:Gb0150408
+  geo_loc_name:
+    type: nmdc:TextValue
+    has_raw_value: 'Sweden: Stordalen'
+  lat_lon:
+    type: nmdc:GeolocationValue
+    has_raw_value: 68.35 19.05
+    latitude: 68.35
+    longitude: 19.05
+  samp_name: 11E1M metaG
+  ecosystem: Environmental
+  ecosystem_category: Terrestrial
+  ecosystem_type: Soil
+  ecosystem_subtype: Wetlands
+  specific_ecosystem: Permafrost
+  community: microbial communities
+  habitat: Fen
+  location: Stordalen Mire, Sweden
+  ncbi_taxonomy_name: permafrost metagenome
+  sample_collection_site: Mire fen
+- id: nmdc:bsm-99-dge3H9
+  type: nmdc:Biosample
+  name: Forest soil microbial communities from Barre Woods Harvard Forest LTER site,
+    Petersham, Massachusetts, United States - Inc-BW-C-14-O
+  description: Forest soil from Barre Woods Harvard Forest LTER site was incubated
+    at 10C with heavy water. Sample is from a control plot at ambient soil temperature,
+    organic horizon - top 4cm of soil
+  associated_studies:
+  - nmdc:sty-00-8675309
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  gold_biosample_identifiers:
+  - gold:Gb0157174
+  geo_loc_name:
+    type: nmdc:TextValue
+    has_raw_value: 'USA: Massachusetts'
+  lat_lon:
+    type: nmdc:GeolocationValue
+    has_raw_value: 42.481016 -72.178343
+    latitude: 42.481016
+    longitude: -72.178343
+  samp_name: Inc-BW-C-14-O
+  ecosystem: Environmental
+  ecosystem_category: Terrestrial
+  ecosystem_type: Soil
+  ecosystem_subtype: Unclassified
+  specific_ecosystem: Forest Soil
+  community: microbial communities
+  habitat: soil
+  location: Barre Woods Harvard Forest LTER site, Petersham, Massachusetts, United
+    States
+  ncbi_taxonomy_name: soil metagenome
+  sample_collection_site: forest soil
+- id: nmdc:bsm-99-dc6tg6
+  type: nmdc:Biosample
+  name: Rhizosphere microbial communities from Carex aquatilis grown in University
+    of Washington, Seatle, WA, United States - 4-1-23 metaG
+  description: Rhizosphere microbial communities from Carex aquatilis grown in submerged
+    peat from a thermokarst bog, University of Washington, Seatle, WA, United States
+  associated_studies:
+  - nmdc:sty-00-8675309
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002030
+    term:
+      id: ENVO:00002030
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002169
+    term:
+      id: ENVO:00002169
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00005792
+    term:
+      id: ENVO:00005792
+      type: nmdc:OntologyClass
+  gold_biosample_identifiers:
+  - gold:Gb0188037
+  geo_loc_name:
+    type: nmdc:TextValue
+    has_raw_value: 'USA: Seattle, Washington'
+  lat_lon:
+    type: nmdc:GeolocationValue
+    has_raw_value: 47.6516 -122.3045
+    latitude: 47.6516
+    longitude: -122.3045
+  samp_name: 4-1-23 metaG
+  ecosystem: Host-associated
+  ecosystem_category: Plants
+  ecosystem_type: Rhizosphere
+  ecosystem_subtype: Soil
+  specific_ecosystem: Unclassified
+  community: microbial communities
+  habitat: rhizosphere
+  host_name: Carex aquatilis
+  location: University of Washington, Seatle, WA, United States
+  ncbi_taxonomy_name: rhizosphere metagenome
+  sample_collection_site: Peat Soil
+- id: nmdc:bsm-99-aqx88e
+  type: nmdc:Biosample
+  name: T4 phage lysate from E. coli K-12 MG1655
+  associated_studies:
+  - nmdc:sty-99-r5xs9t
+  env_broad_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:01000254
+    term:
+      id: ENVO:01000254
+      type: nmdc:OntologyClass
+  env_local_scale:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:01000748
+    term:
+      id: ENVO:01000748
+      type: nmdc:OntologyClass
+  env_medium:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: ENVO:00002006
+    term:
+      id: ENVO:00002006
+      type: nmdc:OntologyClass
+  host_genus: Escherichia
+  host_species: coli
+  host_strain: K-12 MG1655
+  host_taxid:
+    type: nmdc:ControlledIdentifiedTermValue
+    has_raw_value: NCBITaxon:511145
+    term:
+      id: NCBITaxon:511145
+      type: nmdc:OntologyClass
+calibration_set:
+- id: nmdc:calib-99-zUCd5Q
+  type: nmdc:CalibrationInformation
+  internal_calibration: false
+  calibration_target: retention_index
+  calibration_object: nmdc:dobj-12-krhrtjw9
+  calibration_standard: fames
+- id: nmdc:calib-14-93cjjw92
+  type: nmdc:CalibrationInformation
+  name: GCMS FAMES calibration (GCMS_FAMEs_01_GCMS01_20160523)
+  description: Full scan GC-MS FAMES calibration run (GCMS_FAMEs_01_GCMS01_20160523)
+  internal_calibration: false
+  calibration_target: retention_index
+  calibration_object: nmdc:dobj-13-rf3br219
+  calibration_standard: fames
+- id: nmdc:calib-14-hhn3qb47
+  type: nmdc:CalibrationInformation
+  name: Negative mode NOM reference calibration
+  description: Negative electrospray mode reference calibration for Natural Organic
+    Matter analysis
+  internal_calibration: false
+  calibration_target: mass_charge_ratio
+  calibration_object: nmdc:dobj-14-1e9qeq49
+collecting_biosamples_from_site_set:
+- id: nmdc:clsite-99-Cq00d1
+  type: nmdc:CollectingBiosamplesFromSite
+  name: Collection of biosamples from BESC-13-CL1_35_33
+  has_input:
+  - nmdc:frsite-99-SPreao
+  has_output:
+  - nmdc:bsm-99-J9FcnC
+  - nmdc:bsm-99-BdlWdQ
+  - nmdc:bsm-99-vn74Wq
+- id: nmdc:clsite-99-yzmLBN
+  type: nmdc:CollectingBiosamplesFromSite
+  name: Collection of biosamples from BESC-13-CL2_39_29
+  has_input:
+  - nmdc:frsite-99-h2mYFG
+  has_output:
+  - nmdc:bsm-99-P8FdpS
+  - nmdc:bsm-99-ugBwz3
+  - nmdc:bsm-99-tN5lxM
+configuration_set:
+- id: nmdc:mscon-99-oW43DzG1
+  type: nmdc:MassSpectrometryConfiguration
+  name: EMSL lipidomics mass spectrometry method, positive polarity
+  description: Mass spectrometry method used by EMSL for lipidomics analysis, positive
+    polarity
+  mass_spectrometry_acquisition_strategy: data_dependent_acquisition
+  resolution_categories:
+  - high
+  - low
+  mass_analyzers:
+  - Orbitrap
+  - ion_trap
+  ionization_source: electrospray_ionization
+  mass_spectrum_collection_modes:
+  - full_profile
+  - centroid
+  polarity_mode: positive
+- id: nmdc:mscon-99-oW43DzG2
+  type: nmdc:MassSpectrometryConfiguration
+  name: EMSL lipidomics mass spectrometry method, negative polarity
+  description: Mass spectrometry method used by EMSL for lipidomics analysis, negative
+    polarity
+  mass_spectrometry_acquisition_strategy: data_dependent_acquisition
+  resolution_categories:
+  - high
+  - low
+  mass_analyzers:
+  - Orbitrap
+  - ion_trap
+  ionization_source: electrospray_ionization
+  mass_spectrum_collection_modes:
+  - full_profile
+  - centroid
+  polarity_mode: negative
+- id: nmdc:chrcon-11-oW43DzG0
+  type: nmdc:ChromatographyConfiguration
+  name: EMSL LC method for non-polar metabolites
+  description: LC method for non-polar metabolites used by EMSL
+  chromatographic_category: liquid_chromatography
+  stationary_phase: C18
+  ordered_mobile_phases:
+  - type: nmdc:MobilePhaseSegment
+    duration:
+      type: nmdc:QuantityValue
+      has_unit: min
+      has_numeric_value: 60
+    substances_used:
+    - type: nmdc:PortionOfSubstance
+      final_concentration:
+        type: nmdc:QuantityValue
+        has_unit: '%'
+        has_numeric_value: 10
+      known_as: water
+  - type: nmdc:MobilePhaseSegment
+    substances_used:
+    - type: nmdc:PortionOfSubstance
+      final_concentration:
+        type: nmdc:QuantityValue
+        has_unit: mmol/L
+        has_numeric_value: 15
+      known_as: glucose
+  temperature:
+    type: nmdc:QuantityValue
+    has_unit: Cel
+    has_numeric_value: 30
+- id: nmdc:chrcon-99-oW43DzG1
+  type: nmdc:ChromatographyConfiguration
+  name: EMSL GC method for small molecules
+  description: EMSL's Gas Chromatography method for small molecules
+  chromatographic_category: gas_chromatography
+  stationary_phase: Polysiloxane
+- id: nmdc:mscon-99-oW43DzG0
+  type: nmdc:MassSpectrometryConfiguration
+  name: EMSL EI mass spectrometry method for small molecules
+  description: Electron impact mass spectrometry method for small molecules
+  protocol_link:
+    type: nmdc:Protocol
+    url: http://example.com
+    name: EMSL low resolution GCMS EI mass spectrometry protocol
+    description: Example protocol description for EMSL GCMS EI mass spectrometry
+  mass_spectrometry_acquisition_strategy: data_dependent_acquisition
+  resolution_categories:
+  - low
+  mass_analyzers:
+  - quadrupole
+  ionization_source: electron_ionization
+  mass_spectrum_collection_modes:
+  - centroid
+  polarity_mode: positive
+data_generation_set:
+- id: nmdc:dgns-11-abcd
+  type: nmdc:NucleotideSequencing
+  name: Targeted gene survey of Sterile water microbial communities from research
+    facility in San Diego, CA, USA - 13114.BLANK4.3D.18S
+  description: Amplicon sequencing of Sterile water microbial communities from research
+    facility in San Diego, CA, USA
+  has_input:
+  - nmdc:procsm-11-def124
+  processing_institution: UCSD
+  analyte_category: amplicon_sequencing_assay
+  associated_studies:
+  - nmdc:sty-11-547rwq94
+  has_credit_associations:
+  - applies_to_agent:
+      type: nmdc:Person
+      email: janet.jansson@pnnl.gov
+      name: Janet Jansson
+    applied_roles:
+    - Principal Investigator
+    type: prov:Association
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2022-04-02T00:00:00+00:00'
+  insdc_experiment_identifiers:
+  - insdc.sra:ERX4806872
+- id: nmdc:dgms-99-zUCd5N
+  type: nmdc:MassSpectrometry
+  has_input:
+  - nmdc:procsm-11-0wxpzf08
+  analyte_category: metabolome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  eluent_introduction_category: direct_infusion_syringe
+  has_mass_spectrometry_configuration: nmdc:mscon-11-e1vant11
+- id: nmdc:dgns-99-gKlQlF
+  type: nmdc:NucleotideSequencing
+  has_input:
+  - nmdc:procsm-11-0wxpzf08
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+- id: nmdc:dgms-99-zUCd5N2
+  type: nmdc:MassSpectrometry
+  has_input:
+  - nmdc:procsm-11-0wxpzf08
+  analyte_category: metabolome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  eluent_introduction_category: direct_infusion_syringe
+  has_mass_spectrometry_configuration: nmdc:mscon-11-e1vant11
+- id: nmdc:dgns-11-abc123
+  type: nmdc:NucleotideSequencing
+  name: Run SRR27943095 for experiment SRX23599633 - MFD00004
+  has_input:
+  - nmdc:procsm-99-2a58f3
+  has_output:
+  - nmdc:dobj-99-abc123
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-99-ebd802
+  instrument_used:
+  - nmdc:inst-14-mr4r2w
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-06-11T22:13:20.151566+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-ingest-agent
+    mod_date: '2026-06-11T22:13:20.151566+00:00'
+    version: 0.1.0
+    source_system_of_record: NCBI
+  insdc_bioproject_identifiers:
+  - bioproject:PRJNA1071982
+  insdc_experiment_identifiers:
+  - insdc.sra:SRX23599633
+- id: nmdc:dgns-11-abcd2
+  type: nmdc:NucleotideSequencing
+  name: 16s amplicon sequencing of nmdc:bsm-99-dtTMNb
+  has_input:
+  - nmdc:procsm-11-def1242
+  analyte_category: amplicon_sequencing_assay
+  associated_studies:
+  - nmdc:sty-00-abc123
+  insdc_experiment_identifiers:
+  - insdc.sra:SRX26008237
+- id: nmdc:dgns-22-abc123
+  type: nmdc:NucleotideSequencing
+  name: Run SRR28010109 for experiment SRX23662642 - MFD04222
+  has_input:
+  - nmdc:procsm-22-2a58f3
+  has_output:
+  - nmdc:dobj-22-abc123
+  analyte_category: amplicon_sequencing_assay
+  associated_studies:
+  - nmdc:sty-99-ebd802
+  instrument_used:
+  - nmdc:inst-14-mr4abc
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-06-11T22:13:20.151566+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-ingest-agent
+    mod_date: '2026-06-11T22:13:20.151566+00:00'
+    version: 0.1.0
+    source_system_of_record: NCBI
+  insdc_bioproject_identifiers:
+  - bioproject:PRJNA1071982
+  insdc_experiment_identifiers:
+  - insdc.sra:SRX23662642
+- id: nmdc:dgns-11-qwe123
+  type: nmdc:NucleotideSequencing
+  name: Run SRR27974041 for experiment SRX23627676 - MFD01204
+  has_input:
+  - nmdc:procsm-99-qwe8f3
+  has_output:
+  - nmdc:dobj-99-qwe123
+  analyte_category: amplicon_sequencing_assay
+  associated_studies:
+  - nmdc:sty-99-qwe802
+  instrument_used:
+  - nmdc:inst-14-mr4r2w
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-06-11T22:13:20.151566+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-ingest-agent
+    mod_date: '2026-06-11T22:13:20.151566+00:00'
+    version: 0.1.0
+    source_system_of_record: NCBI
+  insdc_bioproject_identifiers:
+  - bioproject:PRJNA1071982
+  insdc_experiment_identifiers:
+  - insdc.sra:SRX23627676
+- id: nmdc:dgns-11-tre123
+  type: nmdc:NucleotideSequencing
+  name: Run SRR27974040 for experiment SRX23627677 - MFD01204
+  has_input:
+  - nmdc:procsm-99-tre8f3
+  has_output:
+  - nmdc:dobj-99-tre123
+  analyte_category: amplicon_sequencing_assay
+  associated_studies:
+  - nmdc:sty-99-tre802
+  instrument_used:
+  - nmdc:inst-14-mr4r2w
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-06-11T22:13:20.151566+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-ingest-agent
+    mod_date: '2026-06-11T22:13:20.151566+00:00'
+    version: 0.1.0
+    source_system_of_record: NCBI
+  insdc_bioproject_identifiers:
+  - bioproject:PRJNA1071982
+  insdc_experiment_identifiers:
+  - insdc.sra:SRX23627677
+- id: nmdc:dgns-99-zUCd5N
+  type: nmdc:NucleotideSequencing
+  name: Thawing permafrost microbial communities from the Arctic, studying carbon
+    transformations - Permafrost 712P3D
+  alternative_identifiers:
+  - gold:Gp0108335
+  has_input:
+  - nmdc:bsm-00-red
+  has_output:
+  - nmdc:dobj-00-9n9n9n
+  processing_institution: JGI
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2014-10-30T00:00:00+00:00'
+    mod_date: '2020-05-22T00:00:00+00:00'
+  ncbi_project_name: Thawing permafrost microbial communities from the Arctic, studying
+    carbon transformations - Permafrost 712P3D
+- id: nmdc:dgns-99-gKlQlF2
+  type: nmdc:NucleotideSequencing
+  name: Thawing permafrost microbial communities from the Arctic, studying carbon
+    transformations - Permafrost 612S3M
+  alternative_identifiers:
+  - gold:Gp0108340
+  has_input:
+  - nmdc:bsm-00-orange0
+  has_output:
+  - nmdc:dobj-00-123456
+  processing_institution: JGI
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2014-10-30T00:00:00+00:00'
+    mod_date: '2020-05-22T00:00:00+00:00'
+  ncbi_project_name: Thawing permafrost microbial communities from the Arctic, studying
+    carbon transformations - Permafrost 612S3M
+- id: nmdc:dgns-99-5kgIJR
+  type: nmdc:NucleotideSequencing
+  name: Thawing permafrost microbial communities from the Arctic, studying carbon
+    transformations - Permafrost 712S3S
+  alternative_identifiers:
+  - gold:Gp0108341
+  has_input:
+  - nmdc:bsm-00-orange1
+  has_output:
+  - nmdc:dobj-00-thx1198
+  processing_institution: JGI
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2014-10-30T00:00:00+00:00'
+    mod_date: '2020-05-22T00:00:00+00:00'
+  ncbi_project_name: Thawing permafrost microbial communities from the Arctic, studying
+    carbon transformations - Permafrost 712S3S
+- id: nmdc:omprc-99-123456
+  type: nmdc:NucleotideSequencing
+  name: Permafrost 712P3D
+  alternative_identifiers:
+  - gold:Gp0108335
+  has_input:
+  - nmdc:bsm-00-red
+  has_output:
+  - nmdc:dobj-11-dtTMNb
+  processing_institution: JGI
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-00-123456
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2014-10-30T00:00:00+00:00'
+    mod_date: '2020-05-22T00:00:00+00:00'
+- id: nmdc:dgns-11-isot01
+  type: nmdc:NucleotideSequencing
+  name: Isolate transcriptome sequencing for sample name isolate transcriptome interleaved
+    url
+  has_input:
+  - nmdc:bsm-11-adi12d
+  has_output:
+  - nmdc:dobj-00-isot01
+  processing_institution: UCSD
+  protocol_link:
+    type: nmdc:Protocol
+    url: https://example.com/protocol.html
+  analyte_category: isolate_transcriptome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  instrument_used:
+  - nmdc:inst-14-njkx0e66
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-05-07T00:00:00+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-runtime/blob/main/nmdc_runtime/site/translation/submission_portal_translator.py
+    mod_date: '2026-05-07T00:00:00+00:00'
+    version: v2.20.0
+    source_system_of_record: NMDC_Submission_Portal
+    submission_portal_identifier:
+    - 3f8a2c1d-7b4e-9a6f-c2d8-1e5b7a9f4c03
+  insdc_bioproject_identifiers:
+  - bioproject:PRJNA366857
+- id: nmdc:dgns-11-isot02
+  type: nmdc:NucleotideSequencing
+  name: Isolate transcriptome sequencing for sample name isolate transcriptome sra
+    accession
+  has_input:
+  - nmdc:bsm-11-adi12e
+  has_output:
+  - nmdc:dobj-00-isot02
+  processing_institution: UCSD
+  protocol_link:
+    type: nmdc:Protocol
+    url: https://example.com/protocol.html
+  analyte_category: isolate_transcriptome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  instrument_used:
+  - nmdc:inst-14-njkx0e66
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-05-07T00:00:00+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-runtime/blob/main/nmdc_runtime/site/translation/submission_portal_translator.py
+    mod_date: '2026-05-07T00:00:00+00:00'
+    version: v2.20.0
+    source_system_of_record: NMDC_Submission_Portal
+    submission_portal_identifier:
+    - 3f8a2c1d-7b4e-9a6f-c2d8-1e5b7a9f4c03
+  insdc_bioproject_identifiers:
+  - bioproject:PRJNA366857
+- id: nmdc:dgns-11-isot03
+  type: nmdc:NucleotideSequencing
+  name: sample name isolate transcriptome non-interleaved
+  has_input:
+  - nmdc:bsm-11-adi12f
+  has_output:
+  - nmdc:dobj-00-isot03
+  - nmdc:dobj-00-isot04
+  processing_institution: UCSD
+  protocol_link:
+    type: nmdc:Protocol
+    url: https://example.com/protocol.html
+  analyte_category: isolate_transcriptome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  instrument_used:
+  - nmdc:inst-14-njkx0e66
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-05-07T00:00:00+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-runtime/blob/main/nmdc_runtime/site/translation/submission_portal_translator.py
+    mod_date: '2026-05-07T00:00:00+00:00'
+    version: v2.20.0
+    source_system_of_record: NMDC_Submission_Portal
+    submission_portal_identifier:
+    - 3f8a2c1d-7b4e-9a6f-c2d8-1e5b7a9f4c03
+  insdc_bioproject_identifiers:
+  - bioproject:PRJNA366857
+- id: nmdc:dgns-11-isog01
+  type: nmdc:NucleotideSequencing
+  name: Isolate genome sequencing for sample name isolate genome interleaved url
+  has_input:
+  - nmdc:bsm-11-adiajk
+  has_output:
+  - nmdc:dobj-00-isog05
+  processing_institution: UCSD
+  protocol_link:
+    type: nmdc:Protocol
+    url: https://example.com/protocol.html
+  analyte_category: isolate_genome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  instrument_used:
+  - nmdc:inst-14-njkx0e66
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-05-07T00:00:00+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-runtime/blob/main/nmdc_runtime/site/translation/submission_portal_translator.py
+    mod_date: '2026-05-07T00:00:00+00:00'
+    version: v2.20.0
+    source_system_of_record: NMDC_Submission_Portal
+    submission_portal_identifier:
+    - 3f8a2c1d-7b4e-9a6f-c2d8-1e5b7a9f4c03
+  insdc_bioproject_identifiers:
+  - bioproject:PRJNA366857
+- id: nmdc:dgns-11-isog02
+  type: nmdc:NucleotideSequencing
+  name: Isolate genome sequencing for sample name isolate genome sra accession
+  has_input:
+  - nmdc:bsm-11-adi12f
+  has_output:
+  - nmdc:dobj-00-isog06
+  processing_institution: UCSD
+  protocol_link:
+    type: nmdc:Protocol
+    url: https://example.com/protocol.html
+  analyte_category: isolate_genome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  instrument_used:
+  - nmdc:inst-14-njkx0e66
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-05-07T00:00:00+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-runtime/blob/main/nmdc_runtime/site/translation/submission_portal_translator.py
+    mod_date: '2026-05-07T00:00:00+00:00'
+    version: v2.20.0
+    source_system_of_record: NMDC_Submission_Portal
+    submission_portal_identifier:
+    - 3f8a2c1d-7b4e-9a6f-c2d8-1e5b7a9f4c03
+  insdc_bioproject_identifiers:
+  - bioproject:PRJNA366857
+- id: nmdc:dgns-11-isog03
+  type: nmdc:NucleotideSequencing
+  name: Isolate genome sequencing for sample name isolate genome non-interleaved
+  has_input:
+  - nmdc:bsm-11-adi12z
+  has_output:
+  - nmdc:dobj-00-isog07
+  - nmdc:dobj-00-isog08
+  processing_institution: UCSD
+  protocol_link:
+    type: nmdc:Protocol
+    url: https://example.com/protocol.html
+  analyte_category: isolate_genome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  instrument_used:
+  - nmdc:inst-14-njkx0e66
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2026-05-07T00:00:00+00:00'
+    git_url: https://github.com/microbiomedata/nmdc-runtime/blob/main/nmdc_runtime/site/translation/submission_portal_translator.py
+    mod_date: '2026-05-07T00:00:00+00:00'
+    version: v2.20.0
+    source_system_of_record: NMDC_Submission_Portal
+    submission_portal_identifier:
+    - 3f8a2c1d-7b4e-9a6f-c2d8-1e5b7a9f4c03
+  insdc_bioproject_identifiers:
+  - bioproject:PRJNA366857
+- id: nmdc:dgms-99-zUCd5N3
+  type: nmdc:MassSpectrometry
+  has_input:
+  - nmdc:procsm-11-0wxpzf08
+  has_output:
+  - nmdc:dobj-00-msdem1
+  start_date: 30-OCT-14 01.00.00.000000000 AM
+  end_date: 30-OCT-14 01.30.00.000000000 AM
+  analyte_category: lipidome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  instrument_used:
+  - nmdc:inst-14-njkx0e66
+  instrument_instance_specifier: PNNL_VOrbiETD04
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2024-05-07T00:00:00+00:00'
+    mod_date: '2024-05-07T00:00:00+00:00'
+  eluent_introduction_category: liquid_chromatography
+  has_mass_spectrometry_configuration: nmdc:mscon-99-oW43DzG1
+  has_chromatography_configuration: nmdc:chrcon-11-oW43DzG0
+- id: nmdc:dgms-99-zUCd5x
+  type: nmdc:MassSpectrometry
+  has_input:
+  - nmdc:procsm-11-0wxpzf08
+  has_output:
+  - nmdc:dobj-00-msdem2
+  start_date: 31-OCT-14 01.00.00.000000000 AM
+  end_date: 31-OCT-14 01.30.00.000000000 AM
+  analyte_category: lipidome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  instrument_used:
+  - nmdc:inst-14-njkx0e66
+  instrument_instance_specifier: PNNL_VOrbiETD04
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2024-05-07T00:00:00+00:00'
+    mod_date: '2024-05-07T00:00:00+00:00'
+  eluent_introduction_category: liquid_chromatography
+  has_mass_spectrometry_configuration: nmdc:mscon-99-oW43DzG2
+  has_chromatography_configuration: nmdc:chrcon-11-oW43DzG0
+- id: nmdc:dgms-99-oW43DzG1
+  type: nmdc:MassSpectrometry
+  has_input:
+  - nmdc:procsm-11-9gjxns61
+  has_output:
+  - nmdc:dobj-11-9n9n9n
+  analyte_category: metabolome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  eluent_introduction_category: gas_chromatography
+  has_mass_spectrometry_configuration: nmdc:mscon-99-oW43DzG0
+  generates_calibration: nmdc:calib-99-zUCd5Q
+  has_chromatography_configuration: nmdc:chrcon-99-oW43DzG1
+- id: nmdc:dgms-99-oW43DzG2
+  type: nmdc:MassSpectrometry
+  has_input:
+  - nmdc:procsm-11-9gjxns62
+  has_output:
+  - nmdc:dobj-11-9n9n91
+  analyte_category: metabolome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  eluent_introduction_category: gas_chromatography
+  has_mass_spectrometry_configuration: nmdc:mscon-99-oW43DzG0
+  generates_calibration: nmdc:calib-99-zUCd5Q
+  has_chromatography_configuration: nmdc:chrcon-99-oW43DzG1
+- id: nmdc:dgms-13-122e4240
+  type: nmdc:MassSpectrometry
+  name: Froze_Core_2015_S1_20_30_19_Metab
+  description: Full scan GC-MS (but not GC QExactive, which is EI-HMS)
+  alternative_identifiers:
+  - emsl:499777
+  has_input:
+  - nmdc:bsm-13-kem2v355
+  has_output:
+  - nmdc:dobj-13-vws2zc98
+  processing_institution: EMSL
+  start_date: '2016-05-24 18:17:00.000'
+  end_date: '2016-05-24 18:54:29.000'
+  analyte_category: metabolome
+  associated_studies:
+  - nmdc:sty-11-aygzgv51
+  instrument_used:
+  - nmdc:inst-14-fas8ny90
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    mod_date: '2024-11-07T00:00:00+00:00'
+  eluent_introduction_category: gas_chromatography
+  has_mass_spectrometry_configuration: nmdc:mscon-14-5jk7rg60
+  generates_calibration: nmdc:calib-14-dy7mc666
+  has_chromatography_configuration: nmdc:chrcon-14-qpvt3v15
+- id: nmdc:dgns-99-zUCd5N2
+  type: nmdc:NucleotideSequencing
+  name: a process in which a biosample was sequenced?
+  alternative_identifiers:
+  - gold:Gp0108335
+  has_input:
+  - nmdc:bsm-00-red
+  has_output:
+  - nmdc:dobj-00-9n9n9n
+  processing_institution: JGI
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-00-555xxx
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2014-10-30T00:00:00+00:00'
+    mod_date: '2020-05-22T00:00:00+00:00'
+  ncbi_project_name: Thawing permafrost microbial communities from the Arctic, studying
+    carbon transformations - Permafrost 712P3D
+- id: nmdc:dgns-11-s9xj2r24
+  type: nmdc:NucleotideSequencing
+  name: Test NEON data
+  has_input:
+  - nmdc:procsm-99-xyz32
+  has_output:
+  - nmdc:dobj-12-jdhk9537
+  - nmdc:dobj-12-yx0tfp52
+  processing_institution: Battelle
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-11-34xj1150
+  instrument_used:
+  - nmdc:inst-14-xx07be40
+- id: nmdc:dgns-99-9XUVVF
+  type: nmdc:NucleotideSequencing
+  name: Forest soil microbial communities from Barre Woods Harvard Forest LTER site,
+    Petersham, Massachusetts, United States - Inc-BW-C-14-O
+  description: Forest soil from Barre Woods Harvard Forest LTER site was incubated
+    at 10C with heavy water. Sample is from a control plot at ambient soil temperature,
+    organic horizon - top 4cm of soil
+  alternative_identifiers:
+  - gold:Gp0225767
+  has_input:
+  - nmdc:bsm-00-yellow
+  has_output:
+  - nmdc:dobj-00-90125
+  processing_institution: JGI
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-00-31415
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2017-08-17T00:00:00+00:00'
+    mod_date: '2020-10-16T00:00:00+00:00'
+  ncbi_project_name: Forest soil microbial communities from Barre Woods Harvard Forest
+    LTER site, Petersham, Massachusetts, United States - Inc-BW-C-14-O
+- id: nmdc:dgns-99-dk9vgI
+  type: nmdc:NucleotideSequencing
+  name: Permafrost microbial communities from Stordalen Mire, Sweden - 611E1M metaG
+  description: Permafrost microbial communities from Stordalen Mire, Sweden
+  alternative_identifiers:
+  - gold:Gp0208560
+  has_input:
+  - nmdc:bsm-00-green
+  has_output:
+  - nmdc:dobj-00-pizza
+  processing_institution: JGI
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-00-8675309
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2017-03-17T00:00:00+00:00'
+    mod_date: '2020-05-22T00:00:00+00:00'
+  ncbi_project_name: Permafrost microbial communities from Stordalen Mire, Sweden
+    - 611E1M metaG
+- id: nmdc:dgns-99-MVW1FV
+  type: nmdc:NucleotideSequencing
+  name: Rhizosphere microbial communities from Carex aquatilis grown in University
+    of Washington, Seatle, WA, United States - 4-1-23 metaG
+  description: Rhizosphere microbial communities from Carex aquatilis grown in submerged
+    peat from a thermokarst bog, University of Washington, Seatle, WA, United States
+  alternative_identifiers:
+  - gold:Gp0306221
+  has_input:
+  - nmdc:bsm-00-blue
+  has_output:
+  - nmdc:dobj-00-mobydick
+  processing_institution: JGI
+  analyte_category: metagenome
+  associated_studies:
+  - nmdc:sty-00-avacado
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    add_date: '2018-03-29T00:00:00+00:00'
+    mod_date: '2020-04-04T00:00:00+00:00'
+  ncbi_project_name: Rhizosphere microbial communities from Carex aquatilis grown
+    in University of Washington, Seatle, WA, United States - 4-1-23 metaG
+- id: nmdc:dgms-11-0003fm52
+  type: nmdc:MassSpectrometry
+  name: 1000S_WLUP_FTMS_SPE_BTM_1_run2_Fir_22Apr22_300SA_p01_149_1_3506
+  description: High resolution MS spectra only
+  has_input:
+  - nmdc:bsm-11-jht0ty76
+  has_output:
+  - nmdc:dobj-11-cp4p5602
+  processing_institution: EMSL
+  start_date: '2022-04-25 13:48:27.000'
+  end_date: '2022-04-25 14:01:57.000'
+  analyte_category: nom
+  associated_studies:
+  - nmdc:sty-11-28tm5d36
+  instrument_used:
+  - nmdc:inst-14-mwrrj632
+  provenance_metadata:
+    type: nmdc:ProvenanceMetadata
+    mod_date: '2024-11-07T00:00:00+00:00'
+  eluent_introduction_category: direct_infusion_autosampler
+  has_mass_spectrometry_configuration: nmdc:mscon-14-j5y11q51
+data_object_set:
+- id: nmdc:dobj-99-izwYW6
+  type: nmdc:DataObject
+  name: nmdc:wfmt-11-2471da.rnaseq_gea.txt
+  description: Metatranscriptome expression results for nmdc:omprc-11-a894kd
+  data_category: processed_data
+  data_object_type: Metatranscriptome Expression
+  file_size_bytes: 32787380
+- id: nmdc:dobj-99-izwYW7
+  type: nmdc:DataObject
+  name: nmdc:wfmt-11-2471da.rnaseq_gea.intergenic.txt
+  description: Metatranscriptome expression intergentic results for nmdc:omprc-11-a894kd
+  data_category: processed_data
+  data_object_type: Metatranscriptome Expression Intergenic
+  file_size_bytes: 2787380
+- id: nmdc:dobj-99-izwYW8
+  type: nmdc:DataObject
+  name: nmdc:wfmt-11-2471da_readcount.info
+  description: Metatranscriptome expression version information for nmdc:omprc-11-a894kd
+  data_category: processed_data
+  data_object_type: Metatranscriptome Expression Info File
+  file_size_bytes: 4982
+- id: nmdc:dobj-70-izwYW6
+  type: nmdc:DataObject
+  name: CoreMS.toml
+  description: Confiuration toml file for CoreMS
+  data_category: workflow_parameter_data
+  data_object_type: Configuration toml
+  file_size_bytes: 4262400
+- id: nmdc:dobj-80-izwYW6
+  type: nmdc:DataObject
+  name: Froze_Core_2015_S1_20_30_19_Metab_raw_data.raw
+  description: raw direct infusion FT ICR-MS for Froze_Core_2015_S1_20_30_19
+  data_category: instrument_data
+  data_object_type: Direct Infusion FT ICR-MS Raw Data
+  file_size_bytes: 3262400
+- id: nmdc:dobj-90-izwYW61
+  type: nmdc:DataObject
+  name: Froze_Core_2015_S1_20_30_19_Metab_raw_data.processed
+  description: Full scan GC-MS (but not GC QExactive, which is EI-HMS)
+  data_category: processed_data
+  data_object_type: Direct Infusion FT-ICR MS Analysis Results
+  file_size_bytes: 5262400
+- id: nmdc:dobj-99-abc123
+  type: nmdc:DataObject
+  name: Data file for run accession SRR27943095
+  description: Data file for run accession SRR27943095
+  data_category: instrument_data
+  data_object_type: SRA toolkit-accessible sequence data
+  insdc_run_identifiers:
+  - insdc.run:SRR27943095
+  was_generated_by: nmdc:dgns-11-abc123
+- id: nmdc:dobj-22-abc123
+  type: nmdc:DataObject
+  name: Data file for run accession SRR28010109
+  description: Data file for run accession SRR28010109
+  data_category: instrument_data
+  data_object_type: SRA toolkit-accessible sequence data
+  insdc_run_identifiers:
+  - insdc.run:SRR28010109
+  was_generated_by: nmdc:dgns-22-abc123
+- id: nmdc:dobj-99-qwe123
+  type: nmdc:DataObject
+  name: Data file for run accession SRR27974041
+  description: Data file for run accession SRR27974041
+  data_category: instrument_data
+  data_object_type: SRA toolkit-accessible sequence data
+  insdc_run_identifiers:
+  - insdc.run:SRR27974041
+  was_generated_by: nmdc:dgns-11-qwe123
+- id: nmdc:dobj-99-tre123
+  type: nmdc:DataObject
+  name: Data file for run accession SRR27974040
+  description: Data file for run accession SRR27974040
+  data_category: instrument_data
+  data_object_type: SRA toolkit-accessible sequence data
+  insdc_run_identifiers:
+  - insdc.run:SRR27974040
+  was_generated_by: nmdc:dgns-11-tre123
+- id: nmdc:dobj-01-abcXYZ
+  type: nmdc:DataObject
+  name: singlem_classification.csv
+  description: SingleM taxonomic classification results for sample XYZ
+  data_category: processed_data
+  data_object_type: SingleM Taxonomic Classification
+  file_size_bytes: 1234567
+- id: nmdc:dobj-02-defUVW
+  type: nmdc:DataObject
+  name: singlem_krona_plot.html
+  description: SingleM krona plot for sample XYZ
+  data_category: processed_data
+  data_object_type: SingleM Krona Plot
+  file_size_bytes: 2345678
+- id: nmdc:dobj-03-ghiRST
+  type: nmdc:DataObject
+  name: singlem_clustered_report.csv
+  description: SingleM taxonomic classification clustered report for sample XYZ
+  data_category: processed_data
+  data_object_type: SingleM Clustered Report
+  file_size_bytes: 3456789
+- id: nmdc:dobj-11-dtTMNa
+  type: nmdc:DataObject
+  name: nmdc_wfmgan-11-abc123_virus_summary.tsv
+  description: Virus summary nmdc:ann0vx38
+  data_category: processed_data
+  data_object_type: Virus Summary
+  file_size_bytes: 1234
+- id: nmdc:dobj-11-dtTMNc
+  type: nmdc:DataObject
+  name: nmdc_wfmgan-11-abc123_plasmid_summary.tsv
+  description: Plasmid summary nmdc:ann0vx38
+  data_category: processed_data
+  data_object_type: Plasmid Summary
+  file_size_bytes: 1234
+- id: nmdc:dobj-11-dtTMNd
+  type: nmdc:DataObject
+  name: nmdc_wfmgan-11-abc12_aggregated_classification.tsv
+  description: agg results nmdc:ann0vx38
+  data_category: processed_data
+  data_object_type: GeNomad Aggregated Classification
+- id: nmdc:dobj-11-dtTMNb
+  type: nmdc:DataObject
+  name: 1237.14.3718.ATCG-ACTG.fastq.gz
+  description: my awesome fastq file
+  data_category: instrument_data
+  data_object_type: Metagenome Raw Reads
+  file_size_bytes: 1382304
+  md5_checksum: 22afa3d49b73eaec2e9787a6b88fbdc3
+  was_generated_by: nmdc:omprc-99-123456
+- id: nmdc:dobj-00-isot01
+  type: nmdc:DataObject
+  name: read1.fastq
+  description: Raw Reads for nmdc:dgns-11-isot01
+  data_category: instrument_data
+  data_object_type: Paired interleaved raw sequencing data
+  insdc_run_identifiers:
+  - insdc.run:SRR400868
+  md5_checksum: 0123456789abcdef0123456789abcdef
+  url: https://example.com/read1.fastq
+- id: nmdc:dobj-00-isot02
+  type: nmdc:DataObject
+  name: Data file for run accession SRR400868
+  description: Data file for run accession SRR400868
+  data_category: instrument_data
+  data_object_type: SRA toolkit-accessible sequence data
+  insdc_run_identifiers:
+  - insdc.run:SRR400868
+- id: nmdc:dobj-00-isot03
+  type: nmdc:DataObject
+  name: read1.fastq
+  description: Read 1 sequencing data for nmdc:dgns-11-isot03
+  data_category: instrument_data
+  data_object_type: Raw sequencing data read 1
+  insdc_run_identifiers:
+  - insdc.run:SRR400868
+  md5_checksum: 0123456789abcdef0123456789abcdef
+  url: https://example.com/read1.fastq
+- id: nmdc:dobj-00-isot04
+  type: nmdc:DataObject
+  name: read2.fastq
+  description: Read 2 sequencing data for nmdc:dgns-11-isot03
+  data_category: instrument_data
+  data_object_type: Raw sequencing data read 2
+  insdc_run_identifiers:
+  - insdc.run:SRR400868
+  md5_checksum: 0123456789abcdef0123456789abcdef
+  url: https://example.com/read2.fastq
+- id: nmdc:dobj-00-isog05
+  type: nmdc:DataObject
+  name: read1.fastq
+  description: Raw Reads for nmdc:dgns-11-isog01
+  data_category: instrument_data
+  data_object_type: Paired interleaved raw sequencing data
+  insdc_run_identifiers:
+  - insdc.run:SRR400868
+  md5_checksum: 0123456789abcdef0123456789abcdef
+  url: https://example.com/read1.fastq
+- id: nmdc:dobj-00-isog06
+  type: nmdc:DataObject
+  name: Data file for run accession SRR400868
+  description: Data file for run accession SRR400868
+  data_category: instrument_data
+  data_object_type: SRA toolkit-accessible sequence data
+  insdc_run_identifiers:
+  - insdc.run:SRR400868
+- id: nmdc:dobj-00-isog07
+  type: nmdc:DataObject
+  name: read1.fastq
+  description: Read 1 sequencing data for nmdc:dgns-11-isog03
+  data_category: instrument_data
+  data_object_type: Raw sequencing data read 1
+  insdc_run_identifiers:
+  - insdc.run:SRR400868
+  md5_checksum: 0123456789abcdef0123456789abcdef
+  url: https://example.com/read1.fastq
+- id: nmdc:dobj-00-isog08
+  type: nmdc:DataObject
+  name: read2.fastq
+  description: Read 2 sequencing data for nmdc:dgns-11-isog03
+  data_category: instrument_data
+  data_object_type: Raw sequencing data read 2
+  insdc_run_identifiers:
+  - insdc.run:SRR400868
+  md5_checksum: 0123456789abcdef0123456789abcdef
+  url: https://example.com/read2.fastq
+- id: nmdc:dobj-11-r3xkmv70
+  type: nmdc:DataObject
+  name: Blanch_Nat_Lip_C_7_AB_M_07_POS_23Jan18_Brandi-WCSH5801.raw
+  description: LC-DDA-MS/MS raw data for lipidomics data acquisition.
+  data_category: instrument_data
+  data_object_type: LC-DDA-MS/MS Raw Data
+  file_size_bytes: 77760665
+  md5_checksum: 79ad73b4fc737cc2814c74c59a774b45
+  url: https://nmdcdemo.emsl.pnnl.gov/lipidomics/blanchard_11_8ws97026/Blanch_Nat_Lip_C_7_AB_M_07_POS_23Jan18_Brandi-WCSH5801.raw
+  was_generated_by: nmdc:dgms-11-vfzh1754
+- id: nmdc:dobj-11-kc4ff319
+  type: nmdc:DataObject
+  name: Blanch_Nat_Lip_C_7_AB_M_07_POS_23Jan18_Brandi-WCSH5801.toml
+  description: CoreMS parameters used for Lipidomics workflow.
+  data_category: workflow_parameter_data
+  data_object_type: Configuration toml
+  file_size_bytes: 12668
+  md5_checksum: 6c5596d6f9f0446f1a0a628ff25a860a
+  url: https://nmdcdemo.emsl.pnnl.gov/lipidomics/blanchard_11_8ws97026/20241219_processed/Blanch_Nat_Lip_C_7_AB_M_07_POS_23Jan18_Brandi-WCSH5801.toml
+  was_generated_by: nmdc:wfmb-11-q0czdv62.1
+- id: nmdc:dobj-11-h5z5w905
+  type: nmdc:DataObject
+  name: Blanch_Nat_Lip_C_7_AB_M_07_POS_23Jan18_Brandi-WCSH5801.hdf5
+  description: CoreMS hdf5 file representing a lipidomics data file including annotations.
+  data_category: processed_data
+  data_object_type: LC-MS Lipidomics Processed Data
+  file_size_bytes: 1065056853
+  md5_checksum: dfd5515ee4b31c563d0f07cca9d52ed6
+  url: https://nmdcdemo.emsl.pnnl.gov/lipidomics/blanchard_11_8ws97026/20241219_processed/Blanch_Nat_Lip_C_7_AB_M_07_POS_23Jan18_Brandi-WCSH5801.hdf5
+  was_generated_by: nmdc:wfmb-11-q0czdv62.1
+- id: nmdc:dobj-11-j6kfna43
+  type: nmdc:DataObject
+  name: Blanch_Nat_Lip_C_7_AB_M_07_POS_23Jan18_Brandi-WCSH5801.csv
+  description: Lipid annotations as a result of a lipidomics workflow activity.
+  data_category: processed_data
+  data_object_type: LC-MS Lipidomics Results
+  file_size_bytes: 37809139
+  md5_checksum: a0a270c77ce2c7f4813d1e0b3e9b11ef
+  url: https://nmdcdemo.emsl.pnnl.gov/lipidomics/blanchard_11_8ws97026/20241219_processed/Blanch_Nat_Lip_C_7_AB_M_07_POS_23Jan18_Brandi-WCSH5801.csv
+  was_generated_by: nmdc:wfmb-11-q0czdv62.1
+- id: nmdc:dobj-11-0abycm53
+  type: nmdc:DataObject
+  name: nmdc_wfmag-11-0abycm66.1_gtdbtk.json
+  description: GTDBTK Summary JSON for nmdc:wfmag-11-0abycm66.1
+  data_category: processed_data
+  data_object_type: GTDBTK Summary JSON
+  file_size_bytes: 4002
+- id: nmdc:dobj-00-msdem1
+  type: nmdc:DataObject
+  name: EMSL_49991_Brodie_122_Lipids_POS_09Aug19_Lola-WCSH417820
+  description: raw instrument file for nmdc:dgms-99-zUCd5N3
+  alternative_identifiers:
+  - my_emsl:1826381
+  data_category: instrument_data
+  data_object_type: LC-DDA-MS/MS Raw Data
+  file_size_bytes: 1150434379
+  md5_checksum: 3EFB4966125DFA9329ADE5B18EADDA8E
+  url: https://nmdcdemo.emsl.pnnl.gov/proteomics/raw/SpruceW_P19_15_22Jun17_Pippin_17-04-06.raw
+- id: nmdc:dobj-00-msdem2
+  type: nmdc:DataObject
+  name: EMSL_49991_Brodie_123_Lipids_Neg_12Aug19_Lola-WCSH417820
+  description: raw instrument file for nmdc:dgms-99-zUCd5x
+  alternative_identifiers:
+  - my_emsl:1826333
+  data_category: instrument_data
+  data_object_type: LC-DDA-MS/MS Raw Data
+  file_size_bytes: 1150434379
+  md5_checksum: 3EFB4966125DFA9329ADE5B18EADDA8E
+  url: https://nmdcdemo.emsl.pnnl.gov/proteomics/raw/SpruceW_P19_15_22Jun17_Pippin_17-04-06.raw
+- id: nmdc:dobj-12-krhrtjw9
+  type: nmdc:DataObject
+  name: emsl_calibration_run.raw
+  description: GCMS data file
+  data_category: instrument_data
+  data_object_type: GC-MS Raw Data
+  file_size_bytes: 9208349052
+  url: https://emsl_site/emsl_calibration_run.raw
+  in_manifest:
+  - nmdc:manif-99-krhtest
+- id: nmdc:dobj-11-9n9n9n
+  type: nmdc:DataObject
+  name: example_gcms_emsl_run.raw
+  description: GCMS data file
+  data_category: instrument_data
+  data_object_type: GC-MS Raw Data
+  file_size_bytes: 9208349052
+  url: https://emsl_site/example_gcms_emsl_run.raw
+  in_manifest:
+  - nmdc:manif-99-krhtest
+- id: nmdc:dobj-13-rf3br219
+  type: nmdc:DataObject
+  name: 'output: GCMS_FAMEs_01_GCMS01_20160523'
+  description: Full scan GC-MS (but not GC QExactive, which is EI-HMS)
+  data_category: workflow_parameter_data
+  data_object_type: Reference Calibration File
+  file_size_bytes: 1818624
+- id: nmdc:dobj-13-vws2zc98
+  type: nmdc:DataObject
+  name: Froze_Core_2015_S1_20_30_19_Metab.cdf
+  description: Full scan GC-MS raw data file
+  data_category: instrument_data
+  data_object_type: GC-MS Raw Data
+  file_size_bytes: 1818624
+- id: nmdc:dobj-11-547rwq72
+  type: nmdc:DataObject
+  name: nmdc_wfmgas-11-abec.mapped.bam.bai
+  description: Alignment index file for nmdc_wfmgas-11-abec
+  data_category: processed_data
+  data_object_type: BAI File
+- id: nmdc:dobj-12-jdhk9537
+  type: nmdc:DataObject
+  name: BMI_HY7W2BGXG_Plate19S_13WellG10_R1.fastq.gz
+  description: Test R1 data
+  data_category: instrument_data
+  data_object_type: Metagenome Raw Read 1
+  url: https://storage.neonscience.org/neon-microbial-raw-seq-files/2020/BMI_HY7W2BGXG_mms_R1/BMI_HY7W2BGXG_Plate19S_13WellG10_R1.fastq.gz
+- id: nmdc:dobj-12-yx0tfp52
+  type: nmdc:DataObject
+  name: W2BGXG_Plate19S_13WellG10_R2.fastq.gz
+  description: Test R2 data
+  data_category: instrument_data
+  data_object_type: Metagenome Raw Read 2
+  url: https://storage.neonscience.org/neon-microbial-raw-seq-files/2020/BMI_HY7W2BGXG_mms_R2/BMI_HY7W2BGXG_Plate19S_13WellG10_R2.fastq.gz
+- id: nmdc:dobj-12-71q7wv80
+  type: nmdc:DataObject
+  name: 1472_51293.filtered.fastq.gz
+  description: Test filtered data for NEON
+  data_category: processed_data
+  data_object_type: Filtered Sequencing Reads
+  url: https://data.microbiomedata.org/data/1472_51293/qa/1472_51293.filtered.fastq.gz
+- id: nmdc:dobj-99-dkJ8ab
+  type: nmdc:DataObject
+  name: 11340.8.202049.GTCTCCT-AAGGAGA.fastq.gz
+  description: Raw sequencer read data
+  data_category: instrument_data
+  data_object_type: Metagenome Raw Read 1
+  file_size_bytes: 9208349052
+- id: nmdc:dobj-99-7zrm55
+  type: nmdc:DataObject
+  name: 11839.4.222578.GAGCTCA-TTGAGCT.fastq.gz
+  description: Raw sequencer read data
+  data_category: instrument_data
+  data_object_type: Metagenome Raw Read 1
+  file_size_bytes: 34243309819
+- id: nmdc:dobj-99-sQQw0I
+  type: nmdc:DataObject
+  name: 12660.4.274923.GATCGTAC-GTACGATC.fastq.gz
+  description: Raw sequencer read data
+  data_category: instrument_data
+  data_object_type: Metagenome Raw Read 1
+  file_size_bytes: 7580035314
+- id: nmdc:dobj-14-1e9qeq49
+  type: nmdc:DataObject
+  name: Hawkes_neg.ref
+  description: Natural organic matter negative electrospray mode reference calibration
+    file for Calibration object nmdc:calib-14-hhn3qb47
+  data_category: workflow_parameter_data
+  data_object_type: Reference Calibration File
+  file_size_bytes: 67316
+  md5_checksum: 2ef63544da2bbe6b703c3559f1d5ef2f
+  url: https://nmdcdemo.emsl.pnnl.gov/nom/reference_calibration_files/Hawkes_neg.ref
+field_research_site_set:
+- id: nmdc:frsite-99-SPreao
+  type: nmdc:FieldResearchSite
+  name: BESC-13-CL1_35_33
+  description: Bioscales tree BESC-13-CL1_35_33
+- id: nmdc:frsite-99-h2mYFG
+  type: nmdc:FieldResearchSite
+  name: BESC-13-CL2_39_29
+  description: Bioscales tree BESC-13-CL2_39_29
+functional_annotation_agg:
+- was_generated_by: nmdc:wfmgan-99-123456.1
+  gene_function_id: KEGG.ORTHOLOGY:K00627
+  count: 120
+  type: nmdc:FunctionalAnnotationAggMember
+- was_generated_by: nmdc:wfmgan-99-123456.1
+  gene_function_id: PFAM:PF00002
+  count: 2
+  type: nmdc:FunctionalAnnotationAggMember
+- was_generated_by: nmdc:wfmgan-99-123456.1
+  gene_function_id: COG:COG0010
+  count: 7
+  type: nmdc:FunctionalAnnotationAggMember
+functional_annotation_set:
+- type: nmdc:FunctionalAnnotation
+  has_function: KEGG_PATHWAY:rsk00410
+- type: nmdc:FunctionalAnnotation
+  has_function: KEGG.REACTION:R00100
+- type: nmdc:FunctionalAnnotation
+  has_function: RHEA:12345
+- type: nmdc:FunctionalAnnotation
+  has_function: MetaCyc:RXN-14904
+- type: nmdc:FunctionalAnnotation
+  has_function: EC:1.1.1.1
+- type: nmdc:FunctionalAnnotation
+  has_function: GO:0032571
+- type: nmdc:FunctionalAnnotation
+  has_function: MetaNetX:MNXR101574
+- type: nmdc:FunctionalAnnotation
+  has_function: SEED:Biotin_biosynthesis
+- type: nmdc:FunctionalAnnotation
+  has_function: KEGG.ORTHOLOGY:K00001
+- type: nmdc:FunctionalAnnotation
+  has_function: EGGNOG:veNOG12876
+- type: nmdc:FunctionalAnnotation
+  has_function: PFAM:PF11779
+- type: nmdc:FunctionalAnnotation
+  has_function: TIGRFAM:TIGR00010
+- type: nmdc:FunctionalAnnotation
+  has_function: SUPFAM:SSF57615
+- type: nmdc:FunctionalAnnotation
+  has_function: CATH:1.10.10.200
+- type: nmdc:FunctionalAnnotation
+  has_function: PANTHER.FAMILY:PTHR12345
+instrument_set:
+- id: nmdc:inst-12-dtTMNb
+  type: nmdc:Instrument
+  name: Illumina NovaSeq
+  vendor: illumina
+  model: novaseq_6000
+- id: nmdc:inst-12-dtTMN3
+  type: nmdc:Instrument
+  name: my favorite Orbitrap
+  model: exploris_480
+- id: nmdc:inst-14-xx07be40
+  type: nmdc:Instrument
+  name: Illumina NovaSeq
+  vendor: illumina
+  model: novaseq
+manifest_set:
+- id: nmdc:manif-99-krhtest
+  type: nmdc:Manifest
+  manifest_category: instrument_run
+material_processing_set:
+- id: nmdc:libprp-11-abcdef
+  type: nmdc:LibraryPreparation
+  has_input:
+  - nmdc:bsm-12-xnfqbd54
+  has_output:
+  - nmdc:procsm-11-def124
+  target_gene: 18S_rRNA
+- id: nmdc:dispro-99-123
+  type: nmdc:DissolvingProcess
+  has_input:
+  - nmdc:bsm-00-435737
+  has_output:
+  - nmdc:procsm-00-1
+  substances_used:
+  - type: nmdc:PortionOfSubstance
+    final_concentration:
+      type: nmdc:QuantityValue
+      has_unit: mmol/L
+      has_numeric_value: 0.2
+    known_as: glucose
+- id: nmdc:chcpr-99-123
+  type: nmdc:ChemicalConversionProcess
+  has_input:
+  - nmdc:procsm-00-1
+  has_output:
+  - nmdc:procsm-00-2
+  chemical_conversion_category: acid_base
+  substances_used:
+  - type: nmdc:PortionOfSubstance
+    final_concentration:
+      type: nmdc:QuantityValue
+      has_unit: mmol/L
+      has_numeric_value: 37
+    known_as: water
+    substance_role: acid
+  substances_volume:
+    type: nmdc:QuantityValue
+    has_unit: mL
+    has_numeric_value: 2
+- id: nmdc:filtpr-00-123
+  type: nmdc:FiltrationProcess
+  has_input:
+  - nmdc:procsm-00-2
+  has_output:
+  - nmdc:procsm-00-3
+  conditionings:
+  - deionized water
+  filter_material: paper
+  filter_pore_size:
+    type: nmdc:QuantityValue
+    has_unit: um
+    has_numeric_value: 0.45
+  separation_method: syringe
+- id: nmdc:cspro-99-456
+  type: nmdc:ChromatographicSeparationProcess
+  has_input:
+  - nmdc:procsm-00-3
+  has_output:
+  - nmdc:procsm-00-4
+  chromatographic_category: solid_phase_extraction
+  ordered_mobile_phases:
+  - type: nmdc:MobilePhaseSegment
+    substances_used:
+    - type: nmdc:PortionOfSubstance
+      known_as: water
+    volume:
+      type: nmdc:QuantityValue
+      has_unit: mL
+      has_numeric_value: 700
+  - type: nmdc:MobilePhaseSegment
+    substances_used:
+    - type: nmdc:PortionOfSubstance
+      known_as: acetonitrile
+    - type: nmdc:PortionOfSubstance
+      final_concentration:
+        type: nmdc:QuantityValue
+        has_unit: mmol/L
+        has_numeric_value: 10
+      known_as: glucose
+      substance_role: acid
+    volume:
+      type: nmdc:QuantityValue
+      has_unit: mL
+      has_numeric_value: 700
+  - type: nmdc:MobilePhaseSegment
+    substances_used:
+    - type: nmdc:PortionOfSubstance
+      known_as: alphaLP
+    volume:
+      type: nmdc:QuantityValue
+      has_unit: mL
+      has_numeric_value: 1000
+- id: nmdc:dispro-99-456
+  type: nmdc:DissolvingProcess
+  has_input:
+  - nmdc:procsm-00-4
+  has_output:
+  - nmdc:procsm-00-5
+  substances_used:
+  - type: nmdc:PortionOfSubstance
+    known_as: Asp-N
+    volume:
+      type: nmdc:QuantityValue
+      has_unit: mL
+      has_numeric_value: 5
+- id: nmdc:chcpr-99-456
+  type: nmdc:ChemicalConversionProcess
+  has_input:
+  - nmdc:procsm-00-5
+  has_output:
+  - nmdc:procsm-00-6
+  chemical_conversion_category: acid_base
+  substances_used:
+  - type: nmdc:PortionOfSubstance
+    final_concentration:
+      type: nmdc:QuantityValue
+      has_unit: '%'
+      has_numeric_value: 37
+    known_as: formic_acid
+    substance_role: acid
+  substances_volume:
+    type: nmdc:QuantityValue
+    has_unit: mL
+    has_numeric_value: 5
+- id: nmdc:extrp-99-01
+  type: nmdc:Extraction
+  name: MPLEx_extraction
+  description: MPLEx extraction of nmdc:procsm-99-99 to obtain metabolites, proteins,
+    and lipids
+  has_input:
+  - nmdc:procsm-99-99
+  has_output:
+  - nmdc:procsm-99-01
+  - nmdc:procsm-99-02
+  - nmdc:procsm-99-03
+  processing_institution: EMSL
+  substances_used:
+  - type: nmdc:PortionOfSubstance
+    known_as: chloroform
+    substance_role: solvent
+    volume:
+      type: nmdc:QuantityValue
+      has_raw_value: 13.33 mL
+      has_unit: mL
+      has_numeric_value: 13.33
+  - type: nmdc:PortionOfSubstance
+    known_as: methanol
+    substance_role: solvent
+    volume:
+      type: nmdc:QuantityValue
+      has_raw_value: 6.67 mL
+      has_unit: mL
+      has_numeric_value: 6.67
+  - type: nmdc:PortionOfSubstance
+    known_as: water
+    substance_role: solvent
+    volume:
+      type: nmdc:QuantityValue
+      has_raw_value: 4 mL
+      has_unit: mL
+      has_numeric_value: 4
+  extraction_targets:
+  - metabolite
+  - protein
+  - lipid
+- id: nmdc:dispro-99-01
+  type: nmdc:DissolvingProcess
+  name: resuspend_metabolites
+  description: Dissolving metabolites from nmdc:procsm-99-01
+  has_input:
+  - nmdc:procsm-99-01
+  has_output:
+  - nmdc:procsm-99-04
+  processing_institution: EMSL
+  substances_used:
+  - type: nmdc:PortionOfSubstance
+    known_as: chloroform
+    substance_role: solvent
+    volume:
+      type: nmdc:QuantityValue
+      has_raw_value: 0.3333 mL
+      has_unit: mL
+      has_numeric_value: 0.3333
+  - type: nmdc:PortionOfSubstance
+    known_as: methanol
+    substance_role: solvent
+    volume:
+      type: nmdc:QuantityValue
+      has_raw_value: 0.1667 mL
+      has_unit: mL
+      has_numeric_value: 0.1667
+- id: nmdc:chcpr-99-01
+  type: nmdc:ChemicalConversionProcess
+  name: Protein_digestion_trypsin
+  description: Trypsin digestion of proteins from nmdc:procsm-99-02 for analysis
+  has_input:
+  - nmdc:procsm-99-02
+  has_output:
+  - nmdc:procsm-99-05
+  processing_institution: EMSL
+  chemical_conversion_category: protease_cleavage
+  duration:
+    type: nmdc:QuantityValue
+    has_raw_value: 3 h
+    has_unit: h
+    has_numeric_value: 3
+  temperature:
+    type: nmdc:QuantityValue
+    has_raw_value: 37 C
+    has_unit: Cel
+    has_numeric_value: 37
+  substances_used:
+  - type: nmdc:PortionOfSubstance
+    known_as: trypsin
+    substance_role: ms_proteolytic_enzyme
+    volume:
+      type: nmdc:QuantityValue
+      has_raw_value: 0.004 mL
+      has_unit: mL
+      has_numeric_value: 0.004
+- id: nmdc:dispro-99-02
+  type: nmdc:DissolvingProcess
+  name: Dissolving Lipids
+  description: Dissolving lipids from nmdc:procsm-99-03
+  has_input:
+  - nmdc:procsm-99-03
+  has_output:
+  - nmdc:procsm-99-06
+  processing_institution: EMSL
+  substances_used:
+  - type: nmdc:PortionOfSubstance
+    known_as: chloroform
+    substance_role: solvent
+    volume:
+      type: nmdc:QuantityValue
+      has_raw_value: 0.3333 mL
+      has_unit: mL
+      has_numeric_value: 0.3333
+  - type: nmdc:PortionOfSubstance
+    known_as: methanol
+    substance_role: solvent
+    volume:
+      type: nmdc:QuantityValue
+      has_raw_value: 0.1667 mL
+      has_unit: mL
+      has_numeric_value: 0.1667
+- id: nmdc:extrp-99-abc123
+  type: nmdc:Extraction
+  name: DNA extraction process for MFD00004
+  has_input:
+  - nmdc:bsm-99-2a58f2
+  has_output:
+  - nmdc:procsm-99-2a58f2
+  extraction_targets:
+  - DNA
+- id: nmdc:libprp-99-abc122
+  type: nmdc:LibraryPreparation
+  name: Library preparation process for MFD00004
+  has_input:
+  - nmdc:procsm-99-2a58f2
+  has_output:
+  - nmdc:procsm-99-2a58f3
+  protocol_link:
+    type: nmdc:Protocol
+    url: https://doi.org/10.1101/2023.09.04.556179
+  library_selection: size fractionation
+  library_strategy: WGS
+  library_source: METAGENOMIC
+  lib_layout: paired
+- id: nmdc:extrp-11-abd123
+  type: nmdc:Extraction
+  has_input:
+  - nmdc:bsm-99-dtTMNb
+  has_output:
+  - nmdc:procsm-11-def123
+- id: nmdc:libprp-11-abcdef2
+  type: nmdc:LibraryPreparation
+  has_input:
+  - nmdc:procsm-11-def123
+  has_output:
+  - nmdc:procsm-11-def1242
+  target_gene: 16S_rRNA
+  target_subfragment:
+    type: nmdc:TextValue
+    has_raw_value: V9
+- id: nmdc:libprp-22-abc122
+  type: nmdc:LibraryPreparation
+  name: Library preparation process for MFD04222
+  description: Amplicon library preparation targeting bacterial 16S genes with 8F
+    and 1391R primers
+  has_input:
+  - nmdc:bsm-22-123abc
+  has_output:
+  - nmdc:procsm-22-2a58f3
+  target_gene: 16S_rRNA
+  library_selection: PCR
+  library_strategy: AMPLICON
+  library_source: METAGENOMIC
+  lib_layout: single
+- id: nmdc:libprp-99-qwe122
+  type: nmdc:LibraryPreparation
+  name: Library preparation process for MFD01204
+  description: Amplicon library preparation targeting bacterial rRNA operons using
+    8F and 2490R primers
+  has_input:
+  - nmdc:bsm-99-qweabc
+  has_output:
+  - nmdc:procsm-99-qwe8f3
+  library_selection: PCR
+  library_strategy: AMPLICON
+  library_source: METAGENOMIC
+  lib_layout: single
+- id: nmdc:libprp-99-tre122
+  type: nmdc:LibraryPreparation
+  name: Library preparation process for MFD01204
+  description: Amplicon library preparation targeting eukaryotic rRNA operons using
+    3NDF and 21R primers
+  has_input:
+  - nmdc:bsm-99-123abc
+  has_output:
+  - nmdc:procsm-99-tre8f3
+  library_selection: PCR
+  library_strategy: AMPLICON
+  library_source: METAGENOMIC
+  lib_layout: single
+- id: nmdc:extrp-99-abcdef
+  type: nmdc:Extraction
+  name: DNA extraction of NEON sample WREF_072-O-20190618-COMP
+  description: DNA extraction of NEON sample WREF_072-O-20190618-COMP using SOP BMI_dnaExtractionSOP_v7
+  has_input:
+  - nmdc:procsm-99-123456
+  has_output:
+  - nmdc:procsm-99-555555
+  start_date: '2019-11-08'
+  end_date: '2019-11-08'
+  qc_status: pass
+  extraction_targets:
+  - DNA
+  input_mass:
+    type: nmdc:QuantityValue
+    has_unit: g
+    has_numeric_value: 0.25
+- id: nmdc:extrp-99-abcdef2
+  type: nmdc:Extraction
+  name: DNA extraction of NEON sample WREF_072-O-20190618-COMP
+  has_input:
+  - nmdc:procsm-99-123456
+  has_output:
+  - nmdc:procsm-99-987654
+- id: nmdc:cultp-11-inc00001
+  type: nmdc:Culturing
+  has_input:
+  - nmdc:osm-11-inoc0001
+  has_output:
+  - nmdc:osm-11-cult0001
+  start_date: '2021-04-16'
+  end_date: '2021-04-18'
+- id: nmdc:cultp-99-2vhwd4
+  type: nmdc:Culturing
+  has_input:
+  - nmdc:osm-99-74k7dy
+  has_output:
+  - nmdc:osm-99-3sr885
+- id: nmdc:extrp-99-q4yygh
+  type: nmdc:Extraction
+  has_input:
+  - nmdc:osm-99-3sr885
+  has_output:
+  - nmdc:procsm-99-8szegv
+- id: nmdc:isnp-99-mukr6y
+  type: nmdc:Isolation
+  has_input:
+  - nmdc:bsm-99-dss5dg
+  has_output:
+  - nmdc:osm-99-xvrts7
+- id: nmdc:cultp-99-vu3tz2
+  type: nmdc:Culturing
+  has_input:
+  - nmdc:osm-99-xvrts7
+  has_output:
+  - nmdc:osm-99-jss44u
+- id: nmdc:extrp-99-9739sc
+  type: nmdc:Extraction
+  has_input:
+  - nmdc:osm-99-jss44u
+  has_output:
+  - nmdc:procsm-99-xwekv2
+- id: nmdc:libprp-99-123456
+  type: nmdc:LibraryPreparation
+  name: DNA library creation of NEON sample TREE_001-O-20170707-COMP-DNA1
+  description: DNA extraction of NEON sample TREE_001-O-20170707-COMP-DNA1 using SOP
+    BMI_metagenomicsSequencingSOP_v2
+  has_input:
+  - nmdc:bsm-99-987654
+  has_output:
+  - nmdc:procsm-99-555555
+  processing_institution: Battelle
+  start_date: '2018-09-26'
+  end_date: '2018-09-26'
+  library_preparation_kit: KAPA HyperPrep Kit
+  library_type: DNA
+  pcr_cycles: 0
+- id: nmdc:libprp-99-555555
+  type: nmdc:LibraryPreparation
+  name: RNA library creation of NEON sample TREE_001-O-20170707-COMP-DNA1
+  description: RNA extraction of NEON sample TREE_001-O-20170707-COMP-DNA1 using SOP
+    XX
+  has_input:
+  - nmdc:bsm-99-123456
+  has_output:
+  - nmdc:procsm-99-123456
+  processing_institution: Battelle
+  start_date: '2018-09-26'
+  end_date: '2018-09-26'
+  library_preparation_kit: TruSeq RNA Library Prep Kit v2
+  library_type: RNA
+  pcr_cycles: 12
+- id: nmdc:libprp-99-5555552
+  type: nmdc:LibraryPreparation
+  name: RNA library creation of TREE_001-O-20170707-COMP-RNA
+  description: RNA extraction of TREE_001-O-20170707-COMP-RNA using SOP 123
+  has_input:
+  - nmdc:bsm-99-123456
+  has_output:
+  - nmdc:procsm-99-123456
+  processing_institution: JGI
+  start_date: '2018-09-26'
+  end_date: '2018-09-26'
+  is_stranded: true
+  library_preparation_kit: TruSeq Stranded mRNA
+  library_type: RNA
+  pcr_cycles: 12
+  stranded_orientation: sense orientation
+- id: nmdc:libprp-99-555556
+  type: nmdc:LibraryPreparation
+  name: RNA library creation of TREE_001-O-20180707-COMP-RNA
+  description: RNA extraction of TREE_001-O-20180707-COMP-RNA using SOP 127
+  has_input:
+  - nmdc:bsm-99-123457
+  has_output:
+  - nmdc:procsm-99-123457
+  processing_institution: JGI
+  start_date: '2018-09-26'
+  end_date: '2018-09-26'
+  is_stranded: true
+  library_preparation_kit: TruSeq Stranded mRNA
+  library_type: RNA
+  pcr_cycles: 12
+  stranded_orientation: antisense orientation
+- id: nmdc:libprp-99-555557
+  type: nmdc:LibraryPreparation
+  name: RNA library creation of TREE_001-O-20190707-COMP-RNA
+  description: RNA extraction of TREE_001-O-20190707-COMP-RNA using SOP 130
+  has_input:
+  - nmdc:bsm-99-123458
+  has_output:
+  - nmdc:procsm-99-123459
+  processing_institution: JGI
+  start_date: '2018-09-26'
+  end_date: '2018-09-26'
+  is_stranded: false
+  library_preparation_kit: TruSeq standard mRNA
+  library_type: RNA
+  pcr_cycles: 12
+- id: nmdc:libprp-99-abcdef
+  type: nmdc:LibraryPreparation
+  name: DNA library preparation of NEON sample TREE_001-O-20170707-COMP-DNA1
+  has_input:
+  - nmdc:procsm-99-extract
+  has_output:
+  - nmdc:procsm-99-library
+  start_date: '2021-01-15'
+  end_date: '2021-01-15'
+  library_type: DNA
+- id: nmdc:poolp-99-abcdef
+  type: nmdc:Pooling
+  name: first pooling process
+  description: This is the first pooling process that has ever occurred on earth
+  has_input:
+  - nmdc:bsm-99-abcdef12
+  - nmdc:bsm-99-abcdef22
+  - nmdc:bsm-99-abcdef32
+  has_output:
+  - nmdc:procsm-99-xyz12
+  start_date: '2021-01-14'
+  end_date: '2021-01-14'
+- id: nmdc:extrp-99-abcdef3
+  type: nmdc:Extraction
+  name: DNA extraction of NEON sample WREF_072-O-20190618-COMP
+  description: DNA extraction of NEON sample WREF_072-O-20190618-COMP using SOP BMI_dnaExtractionSOP_v7
+  has_input:
+  - nmdc:procsm-99-123456
+  has_output:
+  - nmdc:procsm-99-555555
+  start_date: '2019-11-08'
+  end_date: '2019-11-08'
+  qc_status: pass
+  extraction_targets:
+  - DNA
+  input_mass:
+    type: nmdc:QuantityValue
+    has_unit: g
+    has_numeric_value: 0.25
+- id: nmdc:poolp-00-123456
+  type: nmdc:Pooling
+  has_input:
+  - nmdc:bsm-00-111111
+  - nmdc:bsm-00-222222
+  has_output:
+  - nmdc:procsm-00-123456
+- id: nmdc:extrp-00-999999
+  type: nmdc:Extraction
+  has_input:
+  - nmdc:bsm-00-435737
+  has_output:
+  - nmdc:procsm-00-0938548
+- id: nmdc:libprp-00-999999
+  type: nmdc:LibraryPreparation
+  has_input:
+  - nmdc:procsm-00-0938548
+  has_output:
+  - nmdc:procsm-00-sdsdll
+- id: nmdc:poolp-9x9-1x
+  type: nmdc:Pooling
+  name: first pooling process
+  description: xxx
+  alternative_identifiers:
+  - generic:xxx
+  has_input:
+  - nmdc:bsm-99-123456
+  - nmdc:bsm-99-987654
+  has_output:
+  - nmdc:procsm-99-555555
+- id: nmdc:poolp-9x9-1x2
+  type: nmdc:Pooling
+  name: first pooling process
+  has_input:
+  - nmdc:bsm-99-abcdef1
+  - nmdc:bsm-99-abcdef2
+  - nmdc:bsm-99-abcdef3
+  has_output:
+  - nmdc:procsm-99-xyz2
+organism_sample_set:
+- id: nmdc:osm-11-inoc0001
+  type: nmdc:OrganismSample
+  associated_studies:
+  - nmdc:sty-11-incub00
+  collection_date:
+    type: nmdc:TimestampValue
+    has_raw_value: '2021-04-15'
+- id: nmdc:osm-11-cult0001
+  type: nmdc:OrganismSample
+  associated_studies:
+  - nmdc:sty-11-incub00
+  collection_date:
+    type: nmdc:TimestampValue
+    has_raw_value: '2021-04-18'
+- id: nmdc:osm-99-74k7dy
+  type: nmdc:OrganismSample
+  name: Pseudomonas putida KT2440 from DSMZ catalog
+  description: Cells of P. putida KT2440 ordered from the DSMZ catalog (DSM 6125).
+    No environmental sample upstream — the submitter's provenance starts at the culture-collection
+    delivery.
+  associated_studies:
+  - nmdc:sty-99-86scx7
+  expected_organism: nmdc:orgn-99-6dwrrh
+  source_mat_id:
+    type: nmdc:TextValue
+    has_raw_value: dsmz:DSM-6125
+- id: nmdc:osm-99-3sr885
+  type: nmdc:OrganismSample
+  name: Pseudomonas putida KT2440 expanded culture
+  description: Liquid culture grown from the DSMZ-supplied seed cells.
+  associated_studies:
+  - nmdc:sty-99-86scx7
+  expected_organism: nmdc:orgn-99-6dwrrh
+- id: nmdc:osm-99-xvrts7
+  type: nmdc:OrganismSample
+  name: Bacillus subtilis 168 colony pick
+  associated_studies:
+  - nmdc:sty-99-md8u3e
+  expected_organism: nmdc:orgn-99-vsds2v
+- id: nmdc:osm-99-jss44u
+  type: nmdc:OrganismSample
+  name: Bacillus subtilis 168 expanded culture
+  associated_studies:
+  - nmdc:sty-99-md8u3e
+  expected_organism: nmdc:orgn-99-vsds2v
+- id: nmdc:osm-99-pqaau7
+  type: nmdc:OrganismSample
+  name: Shewanella loihica PV-4 isolate submission
+  associated_studies:
+  - nmdc:sty-99-m2asmk
+  expected_organism: nmdc:orgn-99-tuxk3s
+  gold_organism_identifiers:
+  - gold:Go0000189
+  collection_date:
+    type: nmdc:TimestampValue
+    has_raw_value: '1998-01-01'
+  samp_name: Shewanella_loihica_PV-4
+  ploidy: haploid
+- id: nmdc:osm-99-r6qkjb
+  type: nmdc:OrganismSample
+  name: Arabidopsis thaliana Ler-0 leaf clip
+  associated_studies:
+  - nmdc:sty-99-gad6bm
+  expected_organism: nmdc:orgn-99-uaznqp
+  gold_organism_identifiers:
+  - gold:Go0590511
+  collection_date:
+    type: nmdc:TimestampValue
+    has_raw_value: '2025-06-15'
+  samp_name: Athal_Ler0_leaf_01
+  ploidy: diploid
+- id: nmdc:osm-99-c3hw28
+  type: nmdc:OrganismSample
+  name: Lentinula edodes NBRC 111202 fruiting body cap
+  associated_studies:
+  - nmdc:sty-99-37kp4t
+  expected_organism: nmdc:orgn-99-tagdby
+  gold_organism_identifiers:
+  - gold:Go0372970
+  collection_date:
+    type: nmdc:TimestampValue
+    has_raw_value: '2025-09-20'
+  samp_name: Ledodes_NBRC111202_cap_01
+- id: nmdc:osm-99-vqkvad
+  type: nmdc:OrganismSample
+  name: T4 phage particles from K-12 lysate
+  associated_studies:
+  - nmdc:sty-99-r5xs9t
+  expected_organism: nmdc:orgn-99-pgw8nq
+organism_set:
+- id: nmdc:orgn-99-6dwrrh
+  type: nmdc:Organism
+  name: Pseudomonas putida KT2440
+  classified_as:
+  - id: NCBITaxon:160488
+    type: nmdc:NcbiTaxon
+    name: Pseudomonas putida KT2440
+  organism_genus: Pseudomonas
+  organism_species: putida
+  strain_name: KT2440
+  ref_biomaterial:
+    type: nmdc:TextValue
+    has_raw_value: doi:10.1016/j.syapm.2018.01.009
+- id: nmdc:orgn-99-vsds2v
+  type: nmdc:Organism
+  name: Bacillus subtilis 168
+  classified_as:
+  - id: NCBITaxon:1386
+    type: nmdc:NcbiTaxon
+    name: Bacillus
+  organism_genus: Bacillus
+  organism_species: subtilis
+  strain_name: '168'
+- id: nmdc:orgn-99-tuxk3s
+  type: nmdc:Organism
+  name: Shewanella loihica PV-4
+  classified_as:
+  - id: NCBITaxon:22
+    type: nmdc:NcbiTaxon
+    name: Shewanella
+  organism_genus: Shewanella
+  organism_species: loihica
+  strain_name: PV-4
+  isolate_name: Isolate
+  estimated_size: 4600000
+- id: nmdc:orgn-99-uaznqp
+  type: nmdc:Organism
+  name: Arabidopsis thaliana
+  classified_as:
+  - id: NCBITaxon:3702
+    type: nmdc:NcbiTaxon
+    name: Arabidopsis thaliana
+- id: nmdc:orgn-99-tagdby
+  type: nmdc:Organism
+  name: Lentinula edodes
+  classified_as:
+  - id: NCBITaxon:5353
+    type: nmdc:NcbiTaxon
+    name: Lentinula edodes
+- id: nmdc:orgn-99-pgw8nq
+  type: nmdc:Organism
+  name: Enterobacteria phage T4
+  classified_as:
+  - id: NCBITaxon:10665
+    type: nmdc:NcbiTaxon
+    name: Escherichia virus T4
+processed_sample_set:
+- id: nmdc:procsm-11-def124
+  type: nmdc:ProcessedSample
+  name: 18S amplicon library for nmdc:bsm-12-xnfqbd54
+- id: nmdc:procsm-99-01
+  type: nmdc:ProcessedSample
+  name: methanol_extracted_metabolites
+  description: metabolites in methanol from MPLEx
+  sampled_portion:
+  - methanol_layer
+- id: nmdc:procsm-99-02
+  type: nmdc:ProcessedSample
+  name: extracted_proteins
+  description: protein interlayer from MPLEx
+  sampled_portion:
+  - interlayer
+- id: nmdc:procsm-99-03
+  type: nmdc:ProcessedSample
+  name: chloroform_extracted_lipids
+  description: lipids in chloroform from MPLEx
+- id: nmdc:procsm-99-04
+  type: nmdc:ProcessedSample
+  name: resuspended_metabolites
+  description: resuspended metabolites for GC-MS
+  sampled_portion:
+  - methanol_layer
+- id: nmdc:procsm-99-05
+  type: nmdc:ProcessedSample
+  name: trypsin_digested_proteins
+  description: digested proteins for LC-MS
+  sampled_portion:
+  - interlayer
+- id: nmdc:procsm-99-06
+  type: nmdc:ProcessedSample
+  name: resuspended_lipids
+  description: resuspended lipids for LC-MS
+- id: nmdc:procsm-99-2a58f2
+  type: nmdc:ProcessedSample
+  name: Extracted DNA for MFD00004
+- id: nmdc:procsm-99-2a58f3
+  type: nmdc:ProcessedSample
+  name: ilm_MFD00004
+  description: Library for sequencing for MFD00004
+- id: nmdc:procsm-11-def123
+  type: nmdc:ProcessedSample
+  name: Extrated DNA for nmdc:bsm-99-dtTMNb
+- id: nmdc:procsm-11-def1242
+  type: nmdc:ProcessedSample
+  name: 16S amplicon library for nmdc:bsm-99-dtTMNb
+- id: nmdc:procsm-99-dtTMNb
+  type: nmdc:ProcessedSample
+  name: WOOD_024-M-20190715-COMP-DNA1
+  description: Extracted DNA from WOOD_024-M-20190715-COMP
+- id: nmdc:procsm-22-2a58f3
+  type: nmdc:ProcessedSample
+  name: npumi_16SrRNA_MFD04222
+  description: Library for sequencing for MFD04222
+- id: nmdc:procsm-99-qwe8f3
+  type: nmdc:ProcessedSample
+  name: pb_bacoperon_MFD01204
+  description: Library for sequencing for MFD01204
+- id: nmdc:procsm-99-tre8f3
+  type: nmdc:ProcessedSample
+  name: pb_eukoperon_MFD01204
+  description: Library for sequencing for MFD01204
+- id: nmdc:procsm-99-8szegv
+  type: nmdc:ProcessedSample
+  name: Extracted DNA from P. putida KT2440 culture
+  description: DNA extracted from the expanded culture, ready for sequencing.
+- id: nmdc:procsm-99-xwekv2
+  type: nmdc:ProcessedSample
+  name: Bacillus subtilis 168 extracted DNA
+- id: nmdc:procsm-99-xyz1
+  type: nmdc:ProcessedSample
+  name: first processed sample set
+- id: nmdc:procsm-99-xyz2
+  type: nmdc:ProcessedSample
+  name: first DNA extract
+- id: nmdc:procsm-99-xyz3
+  type: nmdc:ProcessedSample
+  name: first library
+- id: nmdc:procsm-99-xyz12
+  type: nmdc:ProcessedSample
+  name: first processed sample set
+- id: nmdc:procsm-99-xyz22
+  type: nmdc:ProcessedSample
+  name: first DNA extract
+- id: nmdc:procsm-99-xyz32
+  type: nmdc:ProcessedSample
+  name: first library
+- id: nmdc:procsm-99-dtTMNb2
+  type: nmdc:ProcessedSample
+  name: WOOD_024-M-20190715-COMP-DNA1
+  description: Extracted DNA from WOOD_024-M-20190715-COMP
+  biomaterial_purity:
+    type: nmdc:QuantityValue
+    has_unit: '1'
+    has_numeric_value: 2
+  external_database_identifiers:
+  - neon.identifier:19S_31_2826
+  sampled_portion:
+  - supernatant
+- id: nmdc:procsm-99-dtTMNb3
+  type: nmdc:ProcessedSample
+study_set:
+- id: nmdc:sty-11-r2h77870
+  type: nmdc:Study
+  study_category: research_study
+  gnps_task_identifiers:
+  - gnps.task:4b848c342a4f4abc871bdf8a09a60807
+  - gnps.task:51cc733a80ed41139ecdd1bedf3c01af
+  - gnps.task:8062948726c543dba53ec58c0f1ebb25
+  - gnps.task:f8efbde4cc154db6a4cf269072d42d40
+  jgi_portal_study_identifiers:
+  - jgi.proposal:507130
+- id: nmdc:sty-99-FkQIsc
+  type: nmdc:Study
+  name: Permafrost microbial communities from Stordalen Mire, Sweden
+  description: Thawing permafrost is one of the largest soil carbon pools on the planet.
+    The goal of this project is to study microbial communities that participate in
+    the soil carbon cycle.
+  study_category: research_study
+  gold_study_identifiers:
+  - gold:Gs123456789
+  ecosystem: Environmental
+  ecosystem_category: Terrestrial
+  ecosystem_subtype: Wetlands
+  ecosystem_type: Soil
+  specific_ecosystem: Permafrost
+  associated_dois:
+  - doi_value: doi:10.25585/1488217
+    doi_category: dataset_doi
+    type: nmdc:Doi
+    doi_provider: osti
+- id: nmdc:sty-99-oJmAOs
+  type: nmdc:Study
+  name: Forest soil microbial communities from Barre Woods Harvard Forest LTER site,
+    Petersham, Massachusetts, United States
+  description: The goal of this study is to learn the molecular mechanisms underlying
+    changes in the temperature sensitive respiration response of forest soils to long-term
+    experimental warming
+  study_category: consortium
+  gold_study_identifiers:
+  - gold:Gs121212
+  ecosystem: Environmental
+  ecosystem_category: Terrestrial
+  ecosystem_subtype: Unclassified
+  ecosystem_type: Soil
+  specific_ecosystem: Forest Soil
+  associated_dois:
+  - doi_value: doi:10.25585/1488215
+    doi_category: dataset_doi
+    type: nmdc:Doi
+    doi_provider: osti
+- id: nmdc:sty-99-3bQQ4j
+  type: nmdc:Study
+  name: Rhizosphere microbial communities from Carex aquatilis grown in University
+    of Washington, Seatle, WA, United States
+  description: The goal of this study is to advance understanding of the response
+    of methane production and methane oxidation to changes in plant productivity so
+    that modeled representations of these processes and interactions can be improved.
+  study_category: research_study
+  gold_study_identifiers:
+  - gold:Gs0134277
+  ecosystem: Host-associated
+  ecosystem_category: Plants
+  ecosystem_subtype: Rhizosphere
+  ecosystem_type: Roots
+  specific_ecosystem: Soil
+  associated_dois:
+  - doi_value: doi:10.25585/1488209
+    doi_category: dataset_doi
+    type: nmdc:Doi
+    doi_provider: osti
+- id: nmdc:sty-11-34xj1152
+  type: nmdc:Study
+  name: NEON Parent Consortium
+  description: The parent consortium of all the NEON consortia
+  study_category: consortium
+- id: nmdc:sty-11-34xj1150
+  type: nmdc:Study
+  name: 'National Ecological Observatory Network: soil metagenomes (DP1.10107.001)'
+  description: The National Science Foundation's National Ecological Observatory Network
+    (NEON) is a continental-scale observation facility operated by Battelle and designed
+    to collect long-term open access ecological data to better understand how U.S.
+    ecosystems are changing.
+  study_category: consortium
+  gold_study_identifiers:
+  - gold:Gs0144570
+  - gold:Gs0161344
+  funding_sources:
+  - 'NSF#1724433 National Ecological Observatory Network: Operations Activities'
+  part_of:
+  - nmdc:sty-11-34xj1152
+  study_image:
+  - type: nmdc:ImageValue
+    url: https://portal.nersc.gov/project/m3408/profile_images/nmdc_sty-11-34xj1150.jpg
+  title: 'National Ecological Observatory Network: soil metagenomes (DP1.10107.001)'
+  websites:
+  - https://www.neonscience.org/
+  - https://data.neonscience.org/data-products/DP1.10107.001
+  - https://data.neonscience.org/api/v0/documents/NEON.DOC.014048vO
+  - https://data.neonscience.org/api/v0/documents/NEON_metagenomes_userGuide_vE.pdf
+- id: nmdc:sty-11-hht5sb92
+  type: nmdc:Study
+  name: 'National Ecological Observatory Network: surface water metagenomes (DP1.20281.001)'
+  description: The National Science Foundation's National Ecological Observatory Network
+    (NEON) is a continental-scale observation facility operated by Battelle and designed
+    to collect long-term open access ecological data to better understand how U.S.
+    ecosystems are changing.
+  study_category: consortium
+  funding_sources:
+  - 'NSF#1724433 National Ecological Observatory Network: Operations Activities'
+  part_of:
+  - nmdc:sty-11-34xj1152
+  study_image:
+  - type: nmdc:ImageValue
+    url: https://portal.nersc.gov/project/m3408/profile_images/nmdc_sty-11-34xj1150.jpg
+  title: 'National Ecological Observatory Network: surface water metagenomes (DP1.20281.001)'
+  websites:
+  - https://www.neonscience.org/
+  - https://data.neonscience.org/data-products/DP1.20281.001
+  - https://data.neonscience.org/api/v0/documents/NEON_metagenomes_userGuide_vE.pdf
+- id: nmdc:sty-11-pzmd0x14
+  type: nmdc:Study
+  name: 'National Ecological Observatory Network: benthic metagenomes (DP1.20279.001)'
+  description: The National Science Foundation's National Ecological Observatory Network
+    (NEON) is a continental-scale observation facility operated by Battelle and designed
+    to collect long-term open access ecological data to better understand how U.S.
+    ecosystems are changing.
+  study_category: consortium
+  funding_sources:
+  - 'NSF#1724433 National Ecological Observatory Network: Operations Activities'
+  part_of:
+  - nmdc:sty-11-34xj1152
+  study_image:
+  - type: nmdc:ImageValue
+    url: https://portal.nersc.gov/project/m3408/profile_images/nmdc_sty-11-34xj1150.jpg
+  title: 'National Ecological Observatory Network: benthic metagenomes (DP1.20279.001)'
+  websites:
+  - https://www.neonscience.org/
+  - https://data.neonscience.org/data-products/DP1.20279.001
+  - https://data.neonscience.org/api/v0/documents/NEON_metagenomes_userGuide_vE.pdf
+- id: nmdc:sty-99-FkQIsc2
+  type: nmdc:Study
+  name: Permafrost microbial communities from Stordalen Mire, Sweden
+  description: Thawing permafrost is one of the largest soil carbon pools on the planet.
+    The goal of this project is to study microbial communities that participate in
+    the soil carbon cycle.
+  study_category: research_study
+  gnps_task_identifiers:
+  - gnps.task:4b848c342a4f4abc871bdf8a09a60807
+  gold_study_identifiers:
+  - gold:Gs123456789
+  ecosystem: Environmental
+  ecosystem_category: Terrestrial
+  ecosystem_subtype: Wetlands
+  ecosystem_type: Soil
+  specific_ecosystem: Permafrost
+  associated_dois:
+  - doi_value: doi:10.25585/1487763
+    doi_category: award_doi
+    type: nmdc:Doi
+    doi_provider: jgi
+  - doi_value: doi:10.25585/1487765
+    doi_category: award_doi
+    type: nmdc:Doi
+    doi_provider: emsl
+  - doi_value: doi:10.21/FQSQT4T3
+    doi_category: publication_doi
+    type: nmdc:Doi
+    doi_provider: jgi
+  - doi_value: doi:10.1016/j.foodchem.2008.11.065
+    doi_category: publication_doi
+    type: nmdc:Doi
+  - doi_value: doi:10.1333/s00897980202a
+    doi_category: dataset_doi
+    type: nmdc:Doi
+    doi_provider: ess_dive
+  - doi_value: doi:10.1093/acprof:oso/9780195159561.001.1
+    doi_category: dataset_doi
+    type: nmdc:Doi
+    doi_provider: massive
+  - doi_value: doi:10.6084/m9.figshare.c.7373842
+    doi_category: dataset_doi
+    type: nmdc:Doi
+    doi_provider: figshare
+- id: nmdc:sty-99-FkQIsc3
+  type: nmdc:Study
+  name: Permafrost microbial communities from Stordalen Mire, Sweden
+  description: Thawing permafrost is one of the largest soil carbon pools on the planet.
+    The goal of this project is to study microbial communities that participate in
+    the soil carbon cycle.
+  study_category: research_study
+  gnps_task_identifiers:
+  - gnps.task:4b848c342a4f4abc871bdf8a09a60807
+  gold_study_identifiers:
+  - gold:Gs123456789
+  ecosystem: Environmental
+  ecosystem_category: Terrestrial
+  ecosystem_subtype: Wetlands
+  ecosystem_type: Soil
+  specific_ecosystem: Permafrost
+  associated_dois:
+  - doi_value: doi:10.25585/1488217
+    doi_category: award_doi
+    type: nmdc:Doi
+    doi_provider: emsl
+- id: nmdc:sty-99-boww8R
+  type: nmdc:Study
+  name: Avena fatua rhizosphere microbial communities from Hopland, California, USA,
+    for root-enhanced decomposition of organic matter studies
+  description: Using analytical expertise at both the JGI and EMSL, we plan to follow
+    successional patterns of protein expression by root-associated microorganisms.
+    This work builds on foundational research we are conducting with the common California
+    grassland plant, Avena fatua, grown in Hopland, CA soil (FOA DE-PS02-09ER09-25).
+    Using our 16-chamber 13C labeling facility at UC Berkeley, we have shown that
+    elevated CO2 increased the amount of C allocated belowground, and increased the
+    yield of root biomass. The rhizosphere microbial community undergoes a succession
+    as the root grows, senesces, and dies. In elevated CO2 treatments, we also detect
+    a greater amount of root-derived 13C in the mineral-associated heavy fraction
+    of the soil, which is commonly assumed to reflect longer term stabilization. \n
+    \nIn our JGI-EMSL project, we will follow over time how roots impact the functional
+    capacity of the rhizosphere microbiome to enzymatically mediate decomposition
+    processes. We hypothesize that root-exudate stimulation of soil microbial populations
+    results in elevated expression of biomolecules (transcripts, enzymes, metabolites)
+    for the decomposition of macromolecular C compounds.
+  study_category: research_study
+  gold_study_identifiers:
+  - gold:Gs999999
+  ecosystem: Host-associated
+  ecosystem_category: Plants
+  ecosystem_subtype: Soil
+  ecosystem_type: Rhizosphere
+  specific_ecosystem: Unclassified
+- id: nmdc:sty-99-hfaLvo
+  type: nmdc:Study
+  name: Cyanobacterial communities from the Joint Genome Institute, California, USA
+  description: 'We propose to utilize the unique resources at EMSL and the JGI to
+    obtain a better understanding of the phylogenetic and functional diversity of
+    cyanobacteria that have been collected from DOE mission relevant environments
+    (e.g. alkaline and acidic hot springs, and hypersaline terrestrial and water habitats)
+    and deposited in a culture collection that contains &gt;1,200 strains. The Cyanobacteria
+    are one of the most metabolically and morphologically diverse bacterial phyla
+    and it has been hypothesized that they are the origin of oxygenic photosynthesis.
+    The project proposed here would complement and utilize the genomic information
+    that was generated during JGI’s GEBA Cyano project to add valuable insights about
+    the metabolic processes that are active in members of this phylum and that have
+    been - and still are - key factors in shaping our planet. In contrast to the GEBA
+    Cyano project, the project proposed here include mixed cultures of organisms that
+    are recalcitrant to separation. A comprehensive omics approach of these simple
+    consortia will allow us to develop tools for Systems Microbiology and for analyzing
+    microbe-microbe and microbe-climate interactions and the single-cell and whole
+    system level. Phylogenomics: We will request 16S rRNA data from our culture collections
+    to classify phenotypes that are most promising for addressing questions related
+    to carbon and nitrogen cycling and developing new chassis for biofuel production
+    strains. To obtain a complete 16S rRNA-based inventory of the Cyanobacteria collection
+    we would request ~40 Gb of iTag data from the JGI. In addition, we would request
+    Fluorescence in situ hybridization (FISH) microscopy from EMSL for selected samples
+    that contain more than one phylotype, to obtain a better understanding of the
+    special organization within mixed populations. We will request an additional ~10
+    Gb of iTag data to monitor phylogenetic changes in mixed cultures with phenotypes
+    that are in particular relevant to carbon and nitrogen cycling.   Single Cell
+    Genomics and Metagenomics: We will request sorting of mixed cultures targeting
+    ~100 single cells and genomic sequencing of the obtained isolates using JGI''s
+    PacBio pipeline (total of ~50 Gb genomic data). For mixed cultured from which
+    no ? or only a fraction of the community - can be isolated as single cell, we
+    will request a total of ~50 Gb of metagenomics data. This will provide us with
+    the genomic data that will be necessary to reconstruct metabolic pathways of hitherto
+    uncultured cyanobacteria and to identify the key factors that make the individual
+    members of these mixed cultures recalcitrant to cultivation under axenic conditions.
+    Physiology and chemistry: To determine the physical and chemical changes that
+    occur during Cyanobacteria mediated carbon and nitrogen cycling, we will request
+    access to cryo-transmission electron microscopy, scanning electron microscopy
+    coupled with focused ion beam, X ray spectroscopy and electron diffraction analyses,
+    confocal microscopy, Raman spectroscopy, synchrotron-based computed x-ray microtomography,
+    nano secondary ion mass spectrometry, and high field Fourier transform ion cyclotron
+    resonance mass spectrometry at EMSL.   Functional dynamics: To determine the dynamics
+    of the genetic modules that are being transcribed into mRNA during Cyanobacteria
+    mediated carbon and nitrogen cycling, we propose to generate expression profiles
+    from 10 selected axenic and 10 mixed cultures. We will request a total of ~10
+    Gb and ~50 Gb of transcriptome and metatranscriptomic data from the JGI, respectively.
+    To determine the dynamics of genetic modules being translated and converted into
+    proteins and metabolites during Cyanobacteria mediated carbon and nitrogen cycling,
+    we will generate metaproteomic and metametabolomic data from 10 selected axenic
+    and 10 mixed cultures. We will request access and support to and with mass spectrometry,
+    NMR spectrometry, and computation time on Chinook from EMSL.'
+  study_category: research_study
+  gold_study_identifiers:
+  - gold:Gs999999
+  ecosystem: Host-associated
+  ecosystem_category: Microbial
+  ecosystem_subtype: Unclassified
+  ecosystem_type: Bacteria
+  specific_ecosystem: Unclassified
+- id: nmdc:sty-99-dkDZYe
+  type: nmdc:Study
+  name: Thawing permafrost microbial communities from the Arctic, studying carbon
+    transformations
+  description: 'A fundamental challenge of microbial environmental science is to understand
+    how earth systems will respond to climate change. A parallel challenge in biology
+    is to unverstand how information encoded in organismal genes manifests as biogeochemical
+    processes at ecosystem-to-global scales. These grand challenges intersect in the
+    need to understand the glocal carbon (C) cycle, which is both mediated by biological
+    processes and a key driver of climate through the greenhouse gases carbon dioxide
+    (CO2) and methane (CH4). A key aspect of these challenges is the C cycle implications
+    of the predicted dramatic shrinkage in northern permafrost in the coming century.  '
+  study_category: research_study
+  gold_study_identifiers:
+  - gold:Gs999999
+  ecosystem: Environmental
+  ecosystem_category: Terrestrial
+  ecosystem_subtype: Wetlands
+  ecosystem_type: Soil
+  specific_ecosystem: Permafrost
+workflow_execution_set:
+- id: nmdc:wfmgas-11-d11daf11.1
+  type: nmdc:MetagenomeAssembly
+  name: Metagenome assembly 1472_51277
+  has_input:
+  - nmdc:dobj-12-d11daf13
+  has_output:
+  - nmdc:dobj-12-d11daf14
+  processing_institution: NMDC
+  qc_status: fail
+  qc_comment: 15% human contamination and assembly size is below 5 MB
+  has_failure_categorization:
+  - type: nmdc:FailureCategorization
+    qc_failure_what: assembly_size_too_small
+    qc_failure_where: MetagenomeAssembly
+  - type: nmdc:FailureCategorization
+    qc_failure_what: other
+    qc_failure_where: MetagenomeAssembly
+  git_url: https://github.com/microbiomedata/metaAssembly/releases/tag/1.0.0
+  started_at_time: '2020-03-24T00:00:00+00:00'
+  was_informed_by:
+  - nmdc:omprc-11-di893a
+  ended_at_time: '2020-03-25T00:00:00+00:00'
+- id: nmdc:wfmb-99-ABCDEF.1
+  type: nmdc:MetabolomicsAnalysis
+  name: Metabolomics Analysis Activity for nmdc:wfmb-99-ABCDEF.1
+  has_input:
+  - nmdc:dobj-70-izwYW6
+  - nmdc:dobj-80-izwYW6
+  has_output:
+  - nmdc:dobj-90-izwYW61
+  processing_institution: NMDC
+  git_url: https://example.org/WorkflowExecutionActivity
+  started_at_time: '2021-08-05T14:48:51+00:00'
+  was_informed_by:
+  - nmdc:dgms-11-sdi48a
+  ended_at_time: '2021-09-15T10:13:20+00:00'
+  execution_resource: NERSC-Cori
+  metabolomics_analysis_category: gc_ms_metabolomics
+- id: nmdc:wfmb-99-ABCDEF.12
+  type: nmdc:MetabolomicsAnalysis
+  name: Metabolomics Analysis Activity for nmdc:wfmb-99-ABCDEF.12
+  has_input:
+  - nmdc:dobj-99-xxxxxx1
+  - nmdc:dobj-99-xxxxxx2
+  has_output:
+  - nmdc:dobj-99-xxxxxx3
+  - nmdc:dobj-99-xxxxxx4
+  processing_institution: NMDC
+  git_url: https://example.org/WorkflowExecutionActivity
+  started_at_time: '2021-08-05T14:48:51+00:00'
+  was_informed_by:
+  - nmdc:dgms-11-djad84
+  ended_at_time: '2021-09-15T10:13:20+00:00'
+  execution_resource: NERSC-Cori
+  metabolomics_analysis_category: gc_ms_metabolomics
+- id: nmdc:wfrqc-11-hemh0a87.1
+  type: nmdc:ReadQcAnalysis
+  name: Read QC Activity for nmdc:wfrqc-11-hemh0a87.1
+  has_input:
+  - nmdc:dobj-11-1k62bt83
+  - nmdc:dobj-11-e8hs8y25
+  processing_institution: NMDC
+  qc_status: fail
+  qc_comment: Failure during call-stage to interleave fastq files
+  has_failure_categorization:
+  - type: nmdc:FailureCategorization
+    qc_failure_what: malformed_data
+    qc_failure_where: ReadQcAnalysis
+  git_url: https://github.com/microbiomedata/ReadsQC
+  started_at_time: '2023-08-29T19:41:47.365957+00:00'
+  was_informed_by:
+  - nmdc:dgns-11-dkd74a
+  ended_at_time: '2023-08-30T13:26:02.892410+00:00'
+  execution_resource: NERSC-Perlmutter
+  version: v1.0.8
+- id: nmdc:wfrqc-11-hemh0a88.1
+  type: nmdc:ReadQcAnalysis
+  name: Read QC Activity for nmdc:wfrqc-11-hemh0a88.1
+  has_input:
+  - nmdc:dobj-11-1k62bt83
+  - nmdc:dobj-11-e8hs8y25
+  has_output:
+  - nmdc:dobj-11-e8hs8y26
+  - nmdc:dobj-11-e8hs8y27
+  - nmdc:dobj-11-e8hs8y28
+  processing_institution: NMDC
+  qc_status: pass
+  qc_comment: Number of output reads from readqc is above threshold (6000000 > 1000000)
+  git_url: https://github.com/microbiomedata/ReadsQC
+  started_at_time: '2023-08-29T19:41:47.365957+00:00'
+  was_informed_by:
+  - nmdc:omprc-11-d9ra7y
+  ended_at_time: '2023-08-30T13:26:02.892410+00:00'
+  execution_resource: NERSC-Perlmutter
+  version: v1.0.8
+- id: nmdc:wfrqc-11-hemh0a90.1
+  type: nmdc:ReadQcAnalysis
+  name: Read QC Activity for nmdc:wfrqc-11-hemh0a87.1
+  has_input:
+  - nmdc:dobj-11-1k62bt83
+  - nmdc:dobj-11-e8hs8y25
+  has_output:
+  - nmdc:dobj-11-e8hs8y26
+  - nmdc:dobj-11-e8hs8y27
+  - nmdc:dobj-11-e8hs8y28
+  processing_institution: NMDC
+  qc_status: fail
+  qc_comment: Most data removed for artifacts
+  has_failure_categorization:
+  - type: nmdc:FailureCategorization
+    qc_failure_what: low_read_count
+    qc_failure_where: ReadQcAnalysis
+  git_url: https://github.com/microbiomedata/ReadsQC
+  started_at_time: '2023-08-29T19:41:47.365957+00:00'
+  was_informed_by:
+  - nmdc:dgns-11-dkf85s
+  ended_at_time: '2023-08-30T13:26:02.892410+00:00'
+  execution_resource: NERSC-Perlmutter
+  version: v1.0.8
+- id: nmdc:wfrqc-12-63da5n74.1
+  type: nmdc:ReadQcAnalysis
+  name: 'TEST Read QC Activity for nmdc:wfrqc-12-63da5n74.1 '
+  has_input:
+  - nmdc:dobj-12-jdhk9537
+  - nmdc:dobj-12-yx0tfp52
+  has_output:
+  - nmdc:dobj-12-71q7wv80
+  - nmdc:dobj-12-y236qp68
+  processing_institution: NMDC
+  git_url: https://github.com/microbiomedata/ReadsQC
+  started_at_time: '2023-03-23T17:17:05.111689+00:00'
+  was_informed_by:
+  - nmdc:dgns-11-2398d4
+  ended_at_time: '2023-03-23T17:17:05.111725+00:00'
+  execution_resource: NERSC-Cori
+  version: b1.0.7
+- id: nmdc:wfmb-11-q0czdv62.1
+  type: nmdc:MetabolomicsAnalysis
+  name: Lipidomics analysis for Blanch_Nat_Lip_C_7_AB_M_07_POS_23Jan18_Brandi-WCSH5801.raw
+  description: Analysis of raw mass spectrometry data for the annotation of lipids.
+  has_input:
+  - nmdc:dobj-11-r3xkmv70
+  - nmdc:dobj-11-kc4ff319
+  has_output:
+  - nmdc:dobj-11-h5z5w905
+  - nmdc:dobj-11-j6kfna43
+  processing_institution: EMSL
+  git_url: https://github.com/microbiomedata/metaMS/wdl/metaMS_lipidomics.wdl
+  started_at_time: '2024-12-19 09:25:09'
+  was_informed_by:
+  - nmdc:dgms-11-vfzh1754
+  ended_at_time: '2024-12-19 03:09:58'
+  execution_resource: EMSL-RZR
+  version: 1.0.0
+  metabolomics_analysis_category: lc_ms_lipidomics
+- id: nmdc:wfmag-11-bweaz670.1
+  type: nmdc:MagsAnalysis
+  name: MAGs activiity 1781_86101
+  has_input:
+  - nmdc:dobj-11-bweaz681
+  - nmdc:dobj-11-bweaz682
+  - nmdc:dobj-11-bweaz683
+  has_output:
+  - nmdc:dobj-11-bweaz684
+  - nmdc:dobj-11-bweaz685
+  - nmdc:dobj-11-bweaz686
+  - nmdc:dobj-11-bweaz683
+  processing_institution: NMDC
+  git_url: https://img.jgi.doe.gov
+  started_at_time: '2021-01-10T00:00:00+00:00'
+  was_informed_by:
+  - nmdc:dgns-11-dkr84a
+  ended_at_time: '2021-01-10T00:00:00+00:00'
+  execution_resource: NERSC-Cori
+  binned_contig_num: 489
+  input_contig_num: 169782
+  low_depth_contig_num: 0
+  mags_list:
+  - bin_name: bins.1
+    type: nmdc:MagBin
+    bin_quality: LQ
+    completeness: 11.42
+    contamination: 0.21
+    gene_count: 250
+    num_16s: 0
+    num_23s: 0
+    num_5s: 1
+    num_t_rna: 1
+    number_of_contig: 52
+  - bin_name: bins.2
+    type: nmdc:MagBin
+    bin_quality: LQ
+    completeness: 51.25
+    contamination: 10.34
+    gene_count: 2548
+    num_16s: 0
+    num_23s: 0
+    num_5s: 1
+    num_t_rna: 26
+    number_of_contig: 426
+  - bin_name: bins.3
+    type: nmdc:MagBin
+    bin_quality: LQ
+    completeness: 2.0
+    contamination: 0.0
+    gene_count: 294
+    num_16s: 0
+    num_23s: 0
+    num_5s: 0
+    num_t_rna: 1
+    number_of_contig: 11
+  too_short_contig_num: 159810
+  unbinned_contig_num: 9483
+  img_identifiers:
+  - img.taxon:3300062116
+- id: nmdc:wfmag-11-0abycm66.1
+  type: nmdc:MagsAnalysis
+  name: MAGs activiity 1781_86089
+  has_input:
+  - nmdc:dobj-11-0abycm50
+  - nmdc:dobj-11-0abycm51
+  - nmdc:dobj-11-0abycm52
+  has_output:
+  - nmdc:dobj-11-0abycm53
+  - nmdc:dobj-11-0abycm54
+  - nmdc:dobj-11-0abycm55
+  - nmdc:dobj-11-0abycm56
+  processing_institution: NMDC
+  git_url: https://img.jgi.doe.gov
+  started_at_time: '2021-01-10T00:00:00+00:00'
+  was_informed_by:
+  - nmdc:omprc-11-adrj47
+  ended_at_time: '2021-01-10T00:00:00+00:00'
+  execution_resource: NERSC-Cori
+  binned_contig_num: 206
+  input_contig_num: 78376
+  low_depth_contig_num: 0
+  mags_list:
+  - bin_name: bins.1
+    type: nmdc:MagBin
+    bin_quality: LQ
+    completeness: 25.86
+    contamination: 0.0
+    gene_count: 401
+    num_16s: 0
+    num_23s: 0
+    num_5s: 0
+    num_t_rna: 4
+    number_of_contig: 74
+  - bin_name: bins.2
+    type: nmdc:MagBin
+    bin_quality: LQ
+    completeness: 0.0
+    contamination: 0.0
+    gene_count: 383
+    num_16s: 0
+    num_23s: 0
+    num_5s: 0
+    num_t_rna: 5
+    number_of_contig: 74
+  - bin_name: bins.3
+    type: nmdc:MagBin
+    bin_quality: LQ
+    completeness: 17.61
+    contamination: 0.0
+    gene_count: 313
+    num_16s: 0
+    num_23s: 0
+    num_5s: 0
+    num_t_rna: 7
+    number_of_contig: 58
+  too_short_contig_num: 75364
+  unbinned_contig_num: 2806
+- id: nmdc:wfmb-13-r954ws43.1
+  type: nmdc:MetabolomicsAnalysis
+  has_input:
+  - nmdc:dobj-13-f3b04f08
+  has_output:
+  - nmdc:dobj-13-hrf1h918
+  processing_institution: NMDC
+  git_url: https://github.com/microbiomedata/metaMS
+  started_at_time: '2021-01-07T23:54:40Z'
+  was_informed_by:
+  - nmdc:dgms-13-122e4240
+  ended_at_time: '2021-01-07T23:54:40Z'
+  execution_resource: EMSL-RZR
+  metabolomics_analysis_category: gc_ms_metabolomics
+  uses_calibration:
+  - nmdc:calib-14-93cjjw92
+- id: nmdc:wfmgas-99-B7Vogx.1
+  type: nmdc:MetagenomeAssembly
+  name: Metagenome assembly for nmdc:omprc-12-x123fa
+  has_input:
+  - nmdc:dobj-11-547rwq84
+  has_output:
+  - nmdc:dobj-11-547rwq85
+  - nmdc:dobj-11-547rwq86
+  - nmdc:dobj-11-547rwq87
+  - nmdc:dobj-11-547rwq88
+  - nmdc:dobj-11-547rwq89
+  processing_institution: JGI
+  git_url: https://code.jgi.doe.gov/BFoster/jgi_meta_wdl/
+  started_at_time: '2020-03-24T00:00:00+00:00'
+  was_informed_by:
+  - nmdc:omprc-12-x123fa
+  ended_at_time: '2020-03-25T00:00:00+00:00'
+  processing_institution_workflow_metadata: metaspades v. 3.15.2
+  asm_score: 3.29
+  scaffolds: 429340.0
+  scaf_logsum: 303893.0
+  scaf_powsum: 32467.0
+  scaf_max: 17245.0
+  scaf_bp: 192123121.0
+  scaf_n50: 132307.0
+  scaf_n90: 357156.0
+  scaf_l50: 433.0
+  scaf_l90: 288.0
+  scaf_n_gt50k: 0.0
+  scaf_l_gt50k: 0.0
+  scaf_pct_gt50k: 0.0
+  contigs: 429340.0
+  contig_bp: 192123121.0
+  ctg_n50: 132307.0
+  ctg_l50: 433.0
+  ctg_n90: 357156.0
+  ctg_l90: 288.0
+  ctg_logsum: 303893.0
+  ctg_powsum: 32467.0
+  ctg_max: 17245.0
+  gap_pct: 0.0
+  gc_std: 0.09822
+  gc_avg: 0.55402
+  num_input_reads: 87803950.0
+  num_aligned_reads: 63046103.0
+- id: nmdc:wfmgas-99-CvgXTq.2
+  type: nmdc:MetagenomeAssembly
+  name: Metagenome assembly 1472_51278
+  has_input:
+  - nmdc:dobj-11-548rwq96
+  has_output:
+  - nmdc:dobj-11-548rwq96
+  - nmdc:dobj-11-548rwq97
+  - nmdc:dobj-11-548rwq98
+  - nmdc:dobj-11-548rwq99
+  - nmdc:dobj-11-548rwq93
+  processing_institution: NMDC
+  git_url: https://github.com/microbiomedata/metaAssembly/releases/tag/1.0.0
+  started_at_time: '2020-03-25T00:00:00+00:00'
+  was_informed_by:
+  - nmdc:omprc-12-x123fa
+  ended_at_time: '2020-03-25T00:00:00+00:00'
+  asm_score: 3.196
+  scaffolds: 747801.0
+  scaf_logsum: 483596.0
+  scaf_powsum: 51427.0
+  scaf_max: 15780.0
+  scaf_bp: 333164102.0
+  scaf_n50: 235059.0
+  scaf_n90: 623912.0
+  scaf_l50: 432.0
+  scaf_l90: 289.0
+  scaf_n_gt50k: 0.0
+  scaf_l_gt50k: 0.0
+  scaf_pct_gt50k: 0.0
+  contigs: 747801.0
+  contig_bp: 333164102.0
+  ctg_n50: 235059.0
+  ctg_l50: 432.0
+  ctg_n90: 623912.0
+  ctg_l90: 289.0
+  ctg_logsum: 483596.0
+  ctg_powsum: 51427.0
+  ctg_max: 15780.0
+  gap_pct: 0.0
+  gc_std: 0.09613
+  gc_avg: 0.57087
+  num_input_reads: 141175680.0
+  num_aligned_reads: 95369019.0
+- id: nmdc:wfmgas-99-1vjxjy88.2
+  type: nmdc:MetagenomeAssembly
+  name: Metagenome assembly 1472_51279
+  has_input:
+  - nmdc:dobj-11-1vjxjy81
+  has_output:
+  - nmdc:dobj-99-xxxxx1
+  - nmdc:dobj-99-xxxxx2
+  - nmdc:dobj-99-xxxxx3
+  - nmdc:dobj-99-xxxxx4
+  - nmdc:dobj-99-xxxxx5
+  processing_institution: JGI
+  git_url: https://github.com/microbiomedata/metaAssembly/releases/tag/1.0.0
+  started_at_time: '2020-03-25T00:00:00+00:00'
+  was_informed_by:
+  - nmdc:omprc-12-x123fa
+  ended_at_time: '2020-03-25T00:00:00+00:00'
+  asm_score: 3.527
+  scaffolds: 607951.0
+  scaf_logsum: 475574.0
+  scaf_powsum: 50819.0
+  scaf_max: 26906.0
+  scaf_bp: 279001661.0
+  scaf_n50: 183452.0
+  scaf_n90: 505179.0
+  scaf_l50: 449.0
+  scaf_l90: 290.0
+  scaf_n_gt50k: 0.0
+  scaf_l_gt50k: 0.0
+  scaf_pct_gt50k: 0.0
+  contigs: 607951.0
+  contig_bp: 279001661.0
+  ctg_n50: 183452.0
+  ctg_l50: 449.0
+  ctg_n90: 505179.0
+  ctg_l90: 290.0
+  ctg_logsum: 475574.0
+  ctg_powsum: 50819.0
+  ctg_max: 26906.0
+  gap_pct: 0.0
+  gc_std: 0.09898
+  gc_avg: 0.55832
+  num_input_reads: 116129794.0
+  num_aligned_reads: 79146088.0
+- id: nmdc:wfrqc-11-23984.1
+  type: nmdc:ReadQcAnalysis
+  has_input:
+  - nmdc:dobj-11-547rwq96
+  has_output:
+  - nmdc:dobj-11-547rwq97
+  - nmdc:dobj-11-547rwq98
+  processing_institution: NMDC
+  git_url: https://github.com/microbiomedata/metaT_ReadsQC
+  started_at_time: '2023-08-05T14:48:51+00:00'
+  was_informed_by:
+  - nmdc:omprc-11-547rwq95
+  ended_at_time: '2021-08-05T14:48:51+00:00'
+  version: v0.0.1
+- id: nmdc:wfmtas-11-23986.1
+  type: nmdc:MetatranscriptomeAssembly
+  has_input:
+  - nmdc:dobj-11-547rwq97
+  has_output:
+  - nmdc:dobj-11-547rwq72
+  - nmdc:dobj-11-547rwq73
+  processing_institution: NMDC
+  git_url: https://github.com/microbiomedata/metaT_Assembly/releases
+  started_at_time: '2024-07-06T14:48:51+00:00'
+  was_informed_by:
+  - nmdc:omprc-11-547rwq95
+  ended_at_time: '2024-07-06T14:48:51+00:00'
+  version: v0.0.1
+- id: nmdc:wfmtan-11-23987.1
+  type: nmdc:MetatranscriptomeAnnotation
+  has_input:
+  - nmdc:dobj-11-547rwq72
+  has_output:
+  - nmdc:dobj-11-547rwq75
+  - nmdc:dobj-11-547rwq77
+  processing_institution: NMDC
+  git_url: https://github.com/microbiomedata/mg_annotation
+  started_at_time: '2024-07-07T14:48:51+00:00'
+  was_informed_by:
+  - nmdc:omprc-11-547rwq95
+  ended_at_time: '2024-07-07T14:48:51+00:00'
+  version: v1.1.1
+- id: nmdc:wfmtex-11-23989.1
+  type: nmdc:MetatranscriptomeExpressionAnalysis
+  has_input:
+  - nmdc:dobj-11-547rwq75
+  - nmdc:dobj-11-547rwq77
+  - nmdc:dobj-11-547rwq73
+  has_output:
+  - nmdc:dobj-11-547rwq82
+  - nmdc:dobj-11-547rwq83
+  - nmdc:dobj-11-547rwq84
+  processing_institution: NMDC
+  git_url: https://github.com/microbiomedata/metaT_ReadCounts
+  started_at_time: '2024-07-08T14:48:51+00:00'
+  was_informed_by:
+  - nmdc:omprc-11-547rwq95
+  ended_at_time: '2024-07-08T14:48:51+00:00'
+  version: v0.0.1
+- id: nmdc:wfrqc-12-63da5n74.12
+  type: nmdc:ReadQcAnalysis
+  name: 'TEST Read QC Activity for nmdc:wfrqc-12-63da5n74.12 '
+  has_input:
+  - nmdc:dobj-12-jdhk9537
+  - nmdc:dobj-12-yx0tfp52
+  has_output:
+  - nmdc:dobj-12-71q7wv80
+  - nmdc:dobj-12-y236qp68
+  processing_institution: NMDC
+  git_url: https://github.com/microbiomedata/ReadsQC
+  started_at_time: '2023-03-23T17:17:05.111689+00:00'
+  was_informed_by:
+  - nmdc:dgns-11-s9xj2r24
+  ended_at_time: '2023-03-23T17:17:05.111725+00:00'
+  execution_resource: NERSC-Cori
+  version: b1.0.7
+- id: nmdc:wfnom-11-547rwq94.1
+  type: nmdc:NomAnalysis
+  alternative_identifiers:
+  - nmdc:wfnom-11-547rwq94
+  has_input:
+  - nmdc:dobj-11-647rwq94
+  - nmdc:dobj-11-647rwq96
+  has_output:
+  - nmdc:dobj-11-647rwq97
+  - nmdc:dobj-11-647rwq98
+  processing_institution: NMDC
+  git_url: xxx
+  started_at_time: '2018-11-13T20:20:39+00:00'
+  was_informed_by:
+  - nmdc:dgms-11-sd2d94
+  ended_at_time: '2018-11-13T20:20:39+00:00'
+- id: nmdc:wfnom-11-547rwq94.12
+  type: nmdc:NomAnalysis
+  has_input:
+  - nmdc:dobj-11-647rwq94
+  - nmdc:dobj-11-647rwq96
+  has_output:
+  - nmdc:dobj-11-647rwq97
+  - nmdc:dobj-11-647rwq98
+  processing_institution: NMDC
+  git_url: xxx
+  started_at_time: '2018-11-13T20:20:39+00:00'
+  was_informed_by:
+  - nmdc:dgms-11-djr98s
+  ended_at_time: '2018-11-13T20:20:39+00:00'
+  execution_resource: EMSL-RZR
+- id: nmdc:wfnom-11-zs6pnn44.1
+  type: nmdc:NomAnalysis
+  alternative_identifiers:
+  - nmdc:wfnom-11-zs6pnn44
+  has_input:
+  - nmdc:dobj-11-cp4p5602
+  has_output:
+  - nmdc:dobj-11-wkvtnj47
+  processing_institution: NMDC
+  git_url: https://github.com/microbiomedata/enviroMS
+  started_at_time: '2024-03-10 23:25:16'
+  was_informed_by:
+  - nmdc:omprc-11-0003fm52
+  ended_at_time: '2024-03-10 23:25:16'
+  execution_resource: EMSL-RZR
+  uses_calibration:
+  - nmdc:calib-14-hhn3qb47

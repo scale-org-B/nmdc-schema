@@ -1,0 +1,58 @@
+site_name: "NMDC Schema Documentation"
+theme:
+  name: material
+  #  palette:
+  #    scheme: slate
+  #    primary: cyan
+  features:
+    - content.tabs.link
+    - hide_page_title
+  logo: images/NMDC_logo.png
+extra:
+  favicon: images/favicon.ico
+plugins:
+  - search:
+      separator: '[\s\-\._()\[\]]+'
+  - mermaid2:
+      version: 10.9.0
+  - redirects: # reference: https://github.com/mkdocs/mkdocs-redirects
+      redirect_maps:
+        'home.md': 'index.md'  # redirects "/home" to "/"
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.magiclink
+  - attr_list
+  - md_in_html
+extra_javascript:
+  - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
+  - javascripts/tablesort.js
+nav:
+  # Reference: https://www.mkdocs.org/user-guide/configuration/#nav
+  - Overview: index.md
+  - Funding and Acknowledgements: about.md
+  - Contributing: collaboration.md
+  - Metadata Standards Documentation: Metadata_Documentation_Overview.md
+  - Maintaining the NMDC Schema: maintaining-the-schema.md
+  - Schema element deprecation guide: schema_element_deprecation_guide.md
+  - Retiring a file from assets/: asset-lifecycle.md
+  - NMDC Schema Validation: schema-validation.md
+  - Identifiers: identifiers.md
+  - Typecode to class map: typecode-to-class-map.md
+  - Version Migration Guides: migrations.md
+  - Visualizations: visualizations.md
+  - Data Validation: validation.md
+  - Developer Docs: developer-docs.md
+  - Downstream Compatibility: downstream-compatibility.md
+  - Downloads: downloads.md
+
+
+site_url: https://microbiomedata.github.io/nmdc-schema
+repo_url: https://github.com/microbiomedata/nmdc-schema
+
+# Uncomment this block to enable use of Google Analytics. 
+# Replace the property value with your own ID.
+# extra:
+#   analytics:
+#     provider: google
+#     property: G-XXXXXXXXXX

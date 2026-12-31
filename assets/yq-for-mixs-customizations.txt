@@ -1,0 +1,1433 @@
+# =============================================================================
+# MIxS Customizations for NMDC Schema
+# =============================================================================
+# Target: GSC MIxS v7.0.1 (most slots; see assets/import_mixs_slots_regardless.tsv)
+# Documentation: src/docs/mixs-v6.3.0-customizations.md
+# =============================================================================
+
+# Rename GSC MIxS slots to preserve NMDC backward compatibility
+# These slots were renamed in GSC MIxS but NMDC data uses the old names
+# See https://github.com/microbiomedata/nmdc-schema/issues/1368
+'.slots.samp_collec_device = .slots.samp_collect_device | del(.slots.samp_collect_device)'
+'.slots.samp_collec_method = .slots.samp_collect_method | del(.slots.samp_collect_method)'
+# MIxS v6.3.1 renamed estimated_size to estimated_genome_size (same ID, MIXS:0000024). NMDC keeps the old name for now. See https://github.com/microbiomedata/nmdc-schema/issues/3526
+'.slots.estimated_size = .slots.estimated_genome_size | del(.slots.estimated_genome_size)'
+
+# Add structured aliases to document the GSC canonical names for renamed slots.
+# samp_collec_device gets none: its aliases are deleted below, because its slot_uri already links to MIxS.
+'.slots.samp_collec_method.structured_aliases = [{"literal_form": "samp_collect_method", "predicate": "EXACT_SYNONYM", "source": "https://github.com/GenomicsStandardsConsortium/mixs/releases/tag/v7.0.1"}]'
+'.slots.estimated_size.structured_aliases = [{"literal_form": "estimated_genome_size", "predicate": "EXACT_SYNONYM", "source": "https://github.com/GenomicsStandardsConsortium/mixs/releases/tag/v7.0.1"}]'
+
+# Tighten samp_collec_device — see PR #3005 / issue #1480
+# Upstream MIxS description has broken links (ENVO root 404; GENEPIO_0002094 obsolete).
+# Fixes applied here:
+#   - Description anchored on OBI:0002814 (the real grouping class). ENVO has no
+#     device classes; GENEPIO carries the environmental sampling device subtree
+#     under OBI:0002814.
+#   - Strip decorative metadata: Expected_value annotation, string_serialization,
+#     and structured_aliases (slot_uri MIXS:0000002 already provides the GSC crosswalk).
+#   - Add validatable examples (1 OBI + 1 GENEPIO + 1 free text legacy).
+#   - Add comments naming the GENEPIO grouping classes and warning off ENVO.
+#   - Add a permissive pattern: free text without brackets, OR "label [PREFIX:LOCALID]".
+#     Tested against all 28 distinct biosample_set values (6,327 populated docs);
+#     none break. Future submissions encouraged toward the bracketed-CURIE form.
+'.slots.samp_collec_device.description |= "The device used to collect an environmental sample. Recommended values are subclasses of specimen collection device (http://purl.obolibrary.org/obo/OBI_0002814). OBI itself contains only swab/wipe subclasses; environmental sampling devices (corers, grab samplers, passive samplers, etc.) are defined in GENEPIO under the same OBI:0002814 parent. Free-text values are accepted for backward compatibility; new submissions should prefer the form: label [PREFIX:LOCALID]."'
+
+'del(.slots.samp_collec_device.annotations.Expected_value)'
+'del(.slots.samp_collec_device.string_serialization)'
+'del(.slots.samp_collec_device.structured_aliases)'
+
+'del(.slots.samp_collec_device.examples)'
+'.slots.samp_collec_device.examples = [{"value": "specimen collection swab stick [OBI:0002820]"}, {"value": "PONAR grab sampler [GENEPIO:0100929]"}, {"value": "trowel"}]'
+
+'.slots.samp_collec_device.comments = ["GENEPIO'\''s subtree of OBI:0002814 includes grouping classes such as GENEPIO:0100941 (grab sampling device), GENEPIO:0100942 (composite sampling device), GENEPIO:0100943 (core sampling device), and GENEPIO:0100948 (passive sampling device).", "ENVO has no device classes; do not use ENVO terms here.", "Existing NMDC biosamples populate this slot with free text (e.g., \"corer\", \"Van Dorn\"). New submissions are encouraged to use the form: label [PREFIX:LOCALID]."]'
+
+'.slots.samp_collec_device.pattern |= "^([^\\[\\]]+|.+ \\[[A-Za-z][A-Za-z0-9_]*:[A-Za-z0-9_]+\\])$"'
+# Accept an InChI isotope layer that names a salt component (/i;1+1 or /i1+1;) or
+# deuterium or tritium by atom position (/i1D3). https://github.com/microbiomedata/nmdc-schema/issues/3469
+'.slots.isotopolog_atom_pos.pattern = "^InChI=1S?/[^\s/]+(?:/[^\s/i][^\s/]*)*/i(?=[^\s/]*(?:[0-9][+-][0-9]|[0-9][DT])|/h[^\s/]*[DT])[^\s/]*(?:/[^\s/]+)*$"'
+# Fix broken/inaccessible ontology URLs in inherited MIxS slot descriptions
+# (sister fixes to samp_collec_device above; same broken-link family as #1480).
+#
+# growth_facil:    cropontology.org subpath returns 404 → replace with the homepage
+# plant_growth_med: EO_0007147 PURL returns 404 (EO migrated to PECO) → use PECO_0007147
+# plant_struc:     purl.bioontology.org returns 403 (auth-walled) → use OBO Foundry page
+'.slots.growth_facil.description |= "Type of facility where the sampled plant was grown; controlled vocabulary: growth chamber, open top chamber, glasshouse, experimental garden, field. Alternatively use Crop Ontology (CO) terms, see https://cropontology.org/."'
+'.slots.plant_growth_med.description |= "Specification of the media for growing the plants or tissue cultured samples, e.g. soil, aeroponic, hydroponic, in vitro solid culture medium, in vitro liquid culture medium. Recommended value is a specific value from the Plant Environment Ontology (PECO), plant growth medium exposure (http://purl.obolibrary.org/obo/PECO_0007147), or other controlled vocabulary."'
+'del(.slots.plant_growth_med.annotations)'
+'.slots.plant_struc.description |= "Name of plant structure the sample was obtained from; for Plant Ontology (PO) terms, see http://obofoundry.org/ontology/po.html, e.g. petiole epidermis (PO:0000051). If an individual flower is sampled, the sex of it can be recorded here."'
+
+'.slots.env_broad_scale.is_a |= "mixs_env_triad_field"'
+'.slots.env_local_scale.is_a |= "mixs_env_triad_field"'
+'.slots.env_medium.is_a |= "mixs_env_triad_field"'
+
+# Restore QuantityValue range for slots that had it in the old NMDC MIxS fork
+# The old fork (pre-2024-05-15) used "quantity value" range for ~184 slots
+# GSC MIxS v6.3.0 changed these to "string" - we restore QuantityValue for NMDC compatibility
+'.slots.abs_air_humidity.range |= "QuantityValue"'
+'.slots.air_temp.range |= "QuantityValue"'
+'.slots.al_sat.range |= "QuantityValue"'
+'.slots.alkalinity.range |= "QuantityValue"'
+'.slots.alkyl_diethers.range |= "QuantityValue"'
+'.slots.alt.range |= "QuantityValue"'
+'.slots.aminopept_act.range |= "QuantityValue"'
+'.slots.ammonium.range |= "QuantityValue"'
+'.slots.amount_light.range |= "QuantityValue"'
+'.slots.annual_precpt.range |= "QuantityValue"'
+'.slots.annual_temp.range |= "QuantityValue"'
+'.slots.api.range |= "QuantityValue"'
+'.slots.avg_dew_point.range |= "QuantityValue"'
+'.slots.avg_temp.range |= "QuantityValue"'
+'.slots.bac_prod.range |= "QuantityValue"'
+'.slots.bac_resp.range |= "QuantityValue"'
+'.slots.bacteria_carb_prod.range |= "QuantityValue"'
+'.slots.barometric_press.range |= "QuantityValue"'
+'.slots.benzene.range |= "QuantityValue"'
+'.slots.biochem_oxygen_dem.range |= "QuantityValue"'
+'.slots.bishomohopanol.range |= "QuantityValue"'
+'.slots.blood_press_diast.range |= "QuantityValue"'
+'.slots.blood_press_syst.range |= "QuantityValue"'
+'.slots.bromide.range |= "QuantityValue"'
+'.slots.built_struc_age.range |= "QuantityValue"'
+'.slots.calcium.range |= "QuantityValue"'
+'.slots.carb_dioxide.range |= "QuantityValue"'
+'.slots.carb_monoxide.range |= "QuantityValue"'
+'.slots.carb_nitro_ratio.range |= "QuantityValue"'
+'.slots.ceil_area.range |= "QuantityValue"'
+'.slots.ceil_thermal_mass.range |= "QuantityValue"'
+'.slots.chem_oxygen_dem.range |= "QuantityValue"'
+'.slots.chloride.range |= "QuantityValue"'
+'.slots.chlorophyll.range |= "QuantityValue"'
+'.slots.conduc.range |= "QuantityValue"'
+'.slots.density.range |= "QuantityValue"'
+'.slots.depth.range |= "QuantityValue"'
+'.slots.dew_point.range |= "QuantityValue"'
+'.slots.diss_carb_dioxide.range |= "QuantityValue"'
+'.slots.diss_hydrogen.range |= "QuantityValue"'
+'.slots.diss_inorg_carb.range |= "QuantityValue"'
+'.slots.diss_inorg_nitro.range |= "QuantityValue"'
+'.slots.diss_inorg_phosp.range |= "QuantityValue"'
+'.slots.diss_iron.range |= "QuantityValue"'
+'.slots.diss_org_carb.range |= "QuantityValue"'
+'.slots.diss_org_nitro.range |= "QuantityValue"'
+'.slots.diss_oxygen.range |= "QuantityValue"'
+'.slots.diss_oxygen_fluid.range |= "QuantityValue"'
+'.slots.door_size.range |= "QuantityValue"'
+'.slots.down_par.range |= "QuantityValue"'
+'.slots.efficiency_percent.range |= "QuantityValue"'
+'.slots.ethylbenzene.range |= "QuantityValue"'
+'.slots.exp_duct.range |= "QuantityValue"'
+'.slots.floor_age.range |= "QuantityValue"'
+'.slots.floor_area.range |= "QuantityValue"'
+'.slots.floor_thermal_mass.range |= "QuantityValue"'
+'.slots.fluor.range |= "QuantityValue"'
+'.slots.glucosidase_act.range |= "QuantityValue"'
+'.slots.hcr_fw_salinity.range |= "QuantityValue"'
+'.slots.height_carper_fiber.range |= "QuantityValue"'
+'.slots.host_age.range |= "QuantityValue"'
+'.slots.host_body_temp.range |= "QuantityValue"'
+'.slots.host_dry_mass.range |= "QuantityValue"'
+'.slots.host_height.range |= "QuantityValue"'
+'.slots.host_length.range |= "QuantityValue"'
+'.slots.host_tot_mass.range |= "QuantityValue"'
+'.slots.host_wet_mass.range |= "QuantityValue"'
+'.slots.humidity.range |= "QuantityValue"'
+'.slots.indust_eff_percent.range |= "QuantityValue"'
+'.slots.inside_lux.range |= "QuantityValue"'
+'.slots.iwf.range |= "QuantityValue"'
+'.slots.light_intensity.range |= "QuantityValue"'
+'.slots.magnesium.range |= "QuantityValue"'
+'.slots.mean_frict_vel.range |= "QuantityValue"'
+'.slots.mean_peak_frict_vel.range |= "QuantityValue"'
+'.slots.methane.range |= "QuantityValue"'
+'.slots.microbial_biomass.range |= "QuantityValue"'
+'.slots.nitrate.range |= "QuantityValue"'
+'.slots.nitrite.range |= "QuantityValue"'
+'.slots.nitro.range |= "QuantityValue"'
+'.slots.org_carb.range |= "QuantityValue"'
+'.slots.org_matter.range |= "QuantityValue"'
+'.slots.org_nitro.range |= "QuantityValue"'
+'.slots.owc_tvdss.range |= "QuantityValue"'
+'.slots.oxygen.range |= "QuantityValue"'
+'.slots.part_org_carb.range |= "QuantityValue"'
+'.slots.part_org_nitro.range |= "QuantityValue"'
+'.slots.petroleum_hydrocarb.range |= "QuantityValue"'
+'.slots.phosphate.range |= "QuantityValue"'
+'.slots.photon_flux.range |= "QuantityValue"'
+'.slots.potassium.range |= "QuantityValue"'
+'.slots.pour_point.range |= "QuantityValue"'
+'.slots.pressure.range |= "QuantityValue"'
+'.slots.primary_prod.range |= "QuantityValue"'
+'.slots.prod_rate.range |= "QuantityValue"'
+'.slots.redox_potential.range |= "QuantityValue"'
+'.slots.rel_air_humidity.range |= "QuantityValue"'
+'.slots.rel_humidity_out.range |= "QuantityValue"'
+'.slots.room_air_exch_rate.range |= "QuantityValue"'
+'.slots.salinity.range |= "QuantityValue"'
+'.slots.samp_size.range |= "QuantityValue"'
+'.slots.samp_store_temp.range |= "QuantityValue"'
+'.slots.samp_vol_we_dna_ext.range |= "QuantityValue"'
+'.slots.season_precpt.range |= "QuantityValue"'
+'.slots.season_temp.range |= "QuantityValue"'
+'.slots.silicate.range |= "QuantityValue"'
+'.slots.size_frac_low.range |= "QuantityValue"'
+'.slots.size_frac_up.range |= "QuantityValue"'
+'.slots.slope_aspect.range |= "QuantityValue"'
+'.slots.slope_gradient.range |= "QuantityValue"'
+'.slots.sludge_retent_time.range |= "QuantityValue"'
+'.slots.sodium.range |= "QuantityValue"'
+'.slots.solar_irradiance.range |= "QuantityValue"'
+'.slots.soluble_react_phosp.range |= "QuantityValue"'
+'.slots.specific_humidity.range |= "QuantityValue"'
+'.slots.sulfate.range |= "QuantityValue"'
+'.slots.sulfate_fw.range |= "QuantityValue"'
+'.slots.sulfide.range |= "QuantityValue"'
+'.slots.surf_humidity.range |= "QuantityValue"'
+'.slots.surf_moisture.range |= "QuantityValue"'
+'.slots.surf_temp.range |= "QuantityValue"'
+'.slots.suspend_part_matter.range |= "QuantityValue"'
+'.slots.tan.range |= "QuantityValue"'
+'.slots.temp.range |= "QuantityValue"'
+'.slots.temp_out.range |= "QuantityValue"'
+'.slots.toluene.range |= "QuantityValue"'
+'.slots.tot_carb.range |= "QuantityValue"'
+'.slots.tot_depth_water_col.range |= "QuantityValue"'
+'.slots.tot_diss_nitro.range |= "QuantityValue"'
+'.slots.tot_inorg_nitro.range |= "QuantityValue"'
+'.slots.tot_iron.range |= "QuantityValue"'
+'.slots.tot_nitro.range |= "QuantityValue"'
+'.slots.tot_nitro_content.range |= "QuantityValue"'
+'.slots.tot_org_carb.range |= "QuantityValue"'
+'.slots.tot_part_carb.range |= "QuantityValue"'
+'.slots.tot_phosp.range |= "QuantityValue"'
+'.slots.tot_phosphate.range |= "QuantityValue"'
+'.slots.tot_sulfur.range |= "QuantityValue"'
+'.slots.turbidity.range |= "QuantityValue"'
+'.slots.tvdss_of_hcr_press.range |= "QuantityValue"'
+'.slots.tvdss_of_hcr_temp.range |= "QuantityValue"'
+'.slots.ventilation_rate.range |= "QuantityValue"'
+'.slots.vfa.range |= "QuantityValue"'
+'.slots.vfa_fw.range |= "QuantityValue"'
+'.slots.wall_area.range |= "QuantityValue"'
+'.slots.wall_height.range |= "QuantityValue"'
+'.slots.wall_thermal_mass.range |= "QuantityValue"'
+'.slots.water_current.range |= "QuantityValue"'
+'.slots.water_cut.range |= "QuantityValue"'
+'.slots.water_feat_size.range |= "QuantityValue"'
+'.slots.water_prod_rate.range |= "QuantityValue"'
+'.slots.wind_speed.range |= "QuantityValue"'
+'.slots.xylene.range |= "QuantityValue"'
+'.slots.isotopolog_atom_pos.range |= "string"'
+
+# Restore multivalued: false for slots that changed from microbiomedata/mixs tag pre-2024-05-15
+# to GSC MIxS v6.3.0 (release tag v6.3.0, commit fb3271909f5ab3277d4c869e816bc9e334cb816f).
+# NMDC data uses single values for these slots.
+'.slots.biotic_regm.multivalued |= false'
+'.slots.experimental_factor.multivalued |= false'
+'.slots.solar_irradiance.multivalued |= false'
+'.slots.source_mat_id.multivalued |= false'
+'.slots.ventilation_type.multivalued |= false'
+'.slots.isotope.multivalued |= false'
+'.slots.isotopolog.multivalued |= false'
+
+# Remove required: true from slots that gained it in GSC MIxS v6.3.0
+# (release tag v6.3.0, commit fb3271909f5ab3277d4c869e816bc9e334cb816f).
+# Not present in tag pre-2024-05-15. NMDC doesn't require these slots.
+'del(.slots.abs_air_humidity.required)'
+'del(.slots.add_recov_method.required)'
+'del(.slots.api.required)'
+'del(.slots.basin.required)'
+'del(.slots.build_occup_type.required)'
+'del(.slots.building_setting.required)'
+'del(.slots.collection_date.required)'
+'del(.slots.env_broad_scale.required)'
+'del(.slots.env_local_scale.required)'
+'del(.slots.env_medium.required)'
+# MIxS v7.0.0 made env_medium multivalued (GSC commit b911b48bc). NMDC data stores one value per biosample,
+# so keep it single-valued for now. See https://github.com/microbiomedata/nmdc-schema/issues/3527
+'del(.slots.env_medium.multivalued)'
+'del(.slots.filter_type.required)'
+'del(.slots.geo_loc_name.required)'
+'del(.slots.hc_produced.required)'
+'del(.slots.hcr.required)'
+'del(.slots.heat_cool_type.required)'
+'del(.slots.indoor_space.required)'
+'del(.slots.iwf.required)'
+'del(.slots.lat_lon.required)'
+'del(.slots.light_type.required)'
+'del(.slots.occup_density_samp.required)'
+'del(.slots.occup_samp.required)'
+'del(.slots.rel_air_humidity.required)'
+'del(.slots.samp_collect_point.required)'
+'del(.slots.samp_name.required)'
+'del(.slots.samp_taxon_id.required)'
+'del(.slots.samp_type.required)'
+'del(.slots.seq_meth.required)'
+'del(.slots.space_typ_state.required)'
+'del(.slots.typ_occup_density.required)'
+'del(.slots.water_cut.required)'
+'del(.slots.gradient_position.required)'
+'del(.slots.isotopolog.required)'
+'del(.slots.isotopolog_approach.required)'
+'del(.slots.isotopolog.structured_pattern)'
+'del(.slots.gradient_pos_density.structured_pattern)'
+'del(.slots.gradient_pos_density.todos)'
+'del(.slots.isotopolog_atom_frac.todos)'
+
+# Set TextValue range for slots that need structured text wrapping
+'.slots.agrochem_addition.range |= "TextValue"'
+'.slots.air_temp_regm.range |= "TextValue"'
+'.slots.antibiotic_regm.range |= "TextValue"'
+'.slots.aromatics_pc.range |= "TextValue"'
+'.slots.asphaltenes_pc.range |= "TextValue"'
+'.slots.atmospheric_data.range |= "TextValue"'
+'.slots.avg_occup.range |= "TextValue"'
+'.slots.bathroom_count.range |= "TextValue"'
+'.slots.bedroom_count.range |= "TextValue"'
+# biocide_admin_method: string range with structured_pattern (GSC MIxS default, no production data)
+'.slots.biocide_admin_method.range |= "string"'
+'.slots.biomass.range |= "TextValue"'
+'.slots.chem_administration.range |= "ControlledTermValue"'
+'.slots.chem_mutagen.range |= "TextValue"'
+'.slots.chem_treat_method.range |= "string"'
+'.slots.collection_date.range |= "TimestampValue"'
+'.slots.cool_syst_id.range |= "TextValue"'
+'.slots.date_last_rain.range |= "TimestampValue"'
+'.slots.diether_lipids.range |= "TextValue"'
+'.slots.elevator.range |= "TextValue"'
+'.slots.emulsions.range |= "TextValue"'
+'.slots.env_broad_scale.range |= "ControlledIdentifiedTermValue"'
+'.slots.env_local_scale.range |= "ControlledIdentifiedTermValue"'
+'.slots.env_medium.range |= "ControlledIdentifiedTermValue"'
+'.slots.escalator.range |= "TextValue"'
+'.slots.exp_pipe.range |= "QuantityValue"'
+'.slots.experimental_factor.range |= "ControlledTermValue"'
+'.slots.ext_door.range |= "TextValue"'
+'.slots.extreme_event.range |= "TimestampValue"'
+'.slots.fertilizer_regm.range |= "TextValue"'
+'.slots.fire.range |= "TimestampValue"'
+'.slots.flooding.range |= "TimestampValue"'
+'.slots.floor_count.range |= "TextValue"'
+'.slots.freq_clean.range |= "QuantityValue"'
+'.slots.freq_cook.range |= "QuantityValue"'
+'.slots.fungicide_regm.range |= "TextValue"'
+'.slots.gaseous_environment.range |= "TextValue"'
+'.slots.gaseous_substances.range |= "TextValue"'
+'.slots.gravity.range |= "TextValue"'
+'.slots.growth_facil.range |= "ControlledTermValue"'
+'.slots.growth_hormone_regm.range |= "TextValue"'
+'.slots.hall_count.range |= "TextValue"'
+'.slots.hcr_pressure.range |= "TextValue"'
+'.slots.hcr_temp.range |= "TextValue"'
+'.slots.heat_sys_deliv_meth.range |= "string"'
+'.slots.heat_system_id.range |= "TextValue"'
+'.slots.heavy_metals.range |= "TextValue"'
+'.slots.herbicide_regm.range |= "TextValue"'
+'.slots.host_body_product.range |= "ControlledTermValue"'
+'.slots.host_body_site.range |= "ControlledTermValue"'
+# '.slots.host_family_relation.range |= "string"'  # Removed in GSC MIxS v6.2.2 (and absent in v6.3.0) - see issue #1368
+'.slots.host_phenotype.range |= "ControlledTermValue"'
+'.slots.host_subspecf_genlin.range |= "string"'
+'.slots.host_symbiont.range |= "string"'
+'.slots.humidity_regm.range |= "TextValue"'
+'.slots.inorg_particles.range |= "TextValue"'
+'.slots.iw_bt_date_well.range |= "TimestampValue"'
+'.slots.last_clean.range |= "TimestampValue"'
+'.slots.lat_lon.range |= "GeolocationValue"'
+'.slots.light_regm.range |= "TextValue"'
+'.slots.max_occup.range |= "QuantityValue"'
+'.slots.micro_biomass_meth.range |= "string"'
+'.slots.mineral_nutr_regm.range |= "TextValue"'
+'.slots.misc_param.description |= "Structured miscellaneous property assertions. Use when a value cannot cleanly fit an existing, policy-governed slot."'
+'.slots.misc_param.range |= "PropertyAssertion"'
+'.slots.misc_param.multivalued |= true'
+'.slots.misc_param.todos += ["This slot should not be available in the submission portal."]'
+'.slots.n_alkanes.range |= "TextValue"'
+'.slots.non_min_nutr_regm.range |= "string"'
+'.slots.number_pets.range |= "QuantityValue"'
+'.slots.number_plants.range |= "QuantityValue"'
+'.slots.number_resident.range |= "QuantityValue"'
+'.slots.occup_density_samp.range |= "QuantityValue"'
+'.slots.occup_samp.range |= "QuantityValue"'
+'.slots.org_count_qpcr_info.range |= "string"'
+'.slots.org_particles.range |= "TextValue"'
+'.slots.organism_count.range |= "QuantityValue"'
+'.slots.particle_class.range |= "TextValue"'
+'.slots.permeability.range |= "TextValue"'
+'.slots.pesticide_regm.range |= "TextValue"'
+'.slots.phaeopigments.range |= "TextValue"'
+'.slots.phosplipid_fatt_acid.range |= "TextValue"'
+'.slots.plant_growth_med.range |= "ControlledTermValue"'
+# MIxS v7.0.0 added a plain value example; NMDC's wrapper range needs the object form.
+'.slots.plant_growth_med.examples = [{"object": {"type": "nmdc:ControlledTermValue", "has_raw_value": "hydroponic plant culture media exposure [PECO:0007067]"}}]'
+'.slots.plant_struc.range |= "ControlledTermValue"'
+'.slots.pollutants.range |= "TextValue"'
+'.slots.porosity.range |= "TextValue"'
+'.slots.pres_animal_insect.range |= "string"'
+'.slots.prev_land_use_meth.range |= "string"'
+'.slots.prod_start_date.range |= "TimestampValue"'
+'.slots.radiation_regm.range |= "TextValue"'
+'.slots.rainfall_regm.range |= "TextValue"'
+'.slots.resins_pc.range |= "TextValue"'
+'.slots.room_architec_elem.range |= "string"'
+'.slots.room_count.range |= "TextValue"'
+'.slots.room_dim.range |= "TextValue"'
+'.slots.room_door_dist.range |= "TextValue"'
+'.slots.room_net_area.range |= "TextValue"'
+'.slots.room_occup.range |= "QuantityValue"'
+'.slots.room_vol.range |= "TextValue"'
+'.slots.root_med_carbon.range |= "TextValue"'
+'.slots.root_med_macronutr.range |= "TextValue"'
+'.slots.root_med_micronutr.range |= "TextValue"'
+'.slots.root_med_ph.range |= "QuantityValue"'
+'.slots.root_med_regl.range |= "TextValue"'
+'.slots.root_med_suppl.range |= "TextValue"'
+'.slots.salt_regm.range |= "TextValue"'
+'.slots.isotopolog_incu_time.range |= "QuantityValue"'
+'.slots.gradient_pos_density.range |= "QuantityValue"'
+'.slots.isotopolog_dose.range |= "QuantityValue"'
+'.slots.isotopolog_atom_frac.range |= "QuantityValue"'
+
+# Restore TextValue range for slots where NMDC MongoDB has TextValue data
+# These slots have production data using {type: nmdc:TextValue, has_raw_value: ...} format
+# Future migration to enums tracked in GitHub issue
+'.slots.crop_rotation.range |= "TextValue"'
+'.slots.cult_root_med.range |= "TextValue"'
+'.slots.gravidity.range |= "TextValue"'
+'.slots.perturbation.range |= "TextValue"'
+'.slots.soil_type.range |= "TextValue"'
+'.slots.store_cond.range |= "TextValue"'
+# submission-schema has historically used an enum for store_cond, which doesn't align with the MIxS pattern
+'del(.slots.store_cond.structured_pattern)'
+# MIxS v7.0.1's description mixes the definition with submitter guidance and examples, and ends with a doubled period.
+# Keep the definition in description and move the guidance to comments (CONTRIBUTING.md, "Put example values in the `examples` metaslot, not in prose").
+'.slots.store_cond.description = "How and for how long the sample was stored before DNA extraction."'
+'.slots.store_cond.comments = ["State whether the sample was fresh, frozen or stored another way, and record factors that may affect nucleic acid recovery or library construction: temperature, humidity and microbial overgrowth."]'
+'.slots.store_cond.notes = ["The MIxS v7.0.1 description (MIXS:0000327) combines the definition, submitter guidance and example values in one string. NMDC keeps only the definition in description and moves the guidance to comments, so that description holds a definition and example values stay in examples."]'
+
+'.slots.samp_collec_device.range |= "string"'
+'.slots.samp_collec_method.range |= "string"'
+# Set _meth slots to string range (matching GSC MIxS) with structured_pattern
+# The default pipeline converts all string -> TextValue, so we restore string for _meth slots
+# to be faithful to GSC MIxS and enable structured_pattern validation
+# Slots with no production data will validate against ^{PMID}|{DOI}|{URL}$ pattern
+'.slots.al_sat_meth.range |= "string"'
+'.slots.alkalinity_method.range |= "string"'
+'.slots.cur_vegetation_meth.range |= "string"'
+'.slots.heavy_metals_meth.range |= "string"'
+'.slots.horizon_meth.range |= "string"'
+'.slots.local_class_meth.range |= "string"'
+# ph_meth: keep TextValue range because production data uses TextValue objects
+'.slots.samp_sort_meth.range |= "string"'
+'.slots.seq_meth.range |= "string"'
+# soil_type_meth: keep TextValue range because production data uses TextValue objects
+'.slots.tot_org_c_meth.range |= "string"'
+
+# Remove structured_pattern from slots where NMDC MongoDB has data that doesn't match
+# the ^{PMID}|{DOI}|{URL} pattern. Create issue to migrate this data in the future.
+# micro_biomass_meth data: "Chloroform fumigation direct extraction"
+'del(.slots.micro_biomass_meth.structured_pattern)'
+# samp_collec_method data: "Seawater", "Kit 1", "Kit 2"
+'del(.slots.samp_collec_method.structured_pattern)'
+# soil_texture_meth data: "Textural Analysis Test (hydrometer)"
+'del(.slots.soil_texture_meth.structured_pattern)'
+# soil_type_meth data: "Textural Analysis Test (hydrometer)" (same 30 biosamples as soil_texture_meth)
+'del(.slots.soil_type_meth.structured_pattern)'
+# ph_meth data: "measured in 1:1 w/vol slurry (10.2136/sssabookser5.3.c16)" (250 biosamples)
+'del(.slots.ph_meth.structured_pattern)'
+# water_cont_soil_meth data: "volumetric soil water content; ..."
+'del(.slots.water_cont_soil_meth.structured_pattern)'
+'del(.slots.isotopolog_dose.structured_pattern)'
+'del(.slots.isotopolog_incu_time.structured_pattern)'
+'del(.slots.gradient_pos_rel_am.structured_pattern)'
+'del(.slots.isotopolog_atom_pos.structured_pattern)'
+
+# Fix the structured_pattern syntax for adapters and pcr_primers.
+# Upstream MIxS interpolates {dna_bases} (= [ACGT]) once, producing patterns that
+# match exactly one canonical base per side (e.g. ^[ACGT];[ACGT]$). Real values are
+# full sequences, and primers/adapters routinely carry IUPAC degenerate codes
+# (e.g. real NCBI SRA amplicon experiment SRX17220408: FWD GTGYCAGCMGCCGCGGTAA,
+# REV CCGYCAATTYMTTTRAGTTT). Switch to the {primer_adapter_codes} setting
+# ([ACGTRYSWKMBDHVNI], defined in src/schema/nmdc.yaml) with a + quantifier so the
+# pattern matches one-or-more degenerate bases per side.
+# See https://github.com/microbiomedata/nmdc-schema/issues/3222 (adapters)
+# and https://github.com/microbiomedata/nmdc-schema/issues/3224 (pcr_primers).
+'.slots.adapters.structured_pattern.syntax = "^{primer_adapter_codes}+;{primer_adapter_codes}+$"'
+'.slots.pcr_primers.structured_pattern.syntax = "FWD:{primer_adapter_codes}+;REV:{primer_adapter_codes}+"'
+
+'.slots.samp_loc_corr_rate.range |= "TextValue"'
+'.slots.samp_mat_process.range |= "ControlledTermValue"'
+'.slots.samp_md.range |= "QuantityValue"'
+'.slots.samp_name.range |= "string"'
+'.slots.samp_preserv.range |= "TextValue"'
+'.slots.samp_room_id.range |= "TextValue"'
+'.slots.samp_time_out.range |= "TextValue"'
+'.slots.samp_transport_cond.range |= "TextValue"'
+'.slots.samp_tvdss.range |= "TextValue"'
+'.slots.saturates_pc.range |= "TextValue"'
+'.slots.shad_dev_water_mold.range |= "string"'
+'.slots.sieving.range |= "TextValue"'
+'.slots.size_frac.range |= "TextValue"'
+'.slots.soil_texture_meth.range |= "string"'
+'.slots.soluble_inorg_mat.range |= "TextValue"'
+'.slots.soluble_org_mat.range |= "TextValue"'
+'.slots.suspend_solids.range |= "TextValue"'
+'.slots.tot_nitro_cont_meth.range |= "string"'
+'.slots.viscosity.range |= "TextValue"'
+'.slots.volatile_org_comp.range |= "TextValue"'
+'.slots.water_cont_soil_meth.range |= "string"'
+'.slots.water_temp_regm.range |= "TextValue"'
+'.slots.watering_regm.range |= "TextValue"'
+'.slots.window_open_freq.range |= "TextValue"'
+'.slots.window_size.range |= "TextValue"'
+'.slots.isotopolog.range |= "ChemicalEntityEnum"'
+'.slots.gradient_pos_rel_am.range |= "QuantityValue"'
+
+'.slots.agrochem_addition.inlined_as_list |= true'
+'.slots.air_PM_concen.inlined_as_list |= true'
+'.slots.air_temp_regm.inlined_as_list |= true'
+'.slots.antibiotic_regm.inlined_as_list |= true'
+'.slots.atmospheric_data.inlined_as_list |= true'
+'.slots.biomass.inlined_as_list |= true'
+'.slots.chem_administration.inlined_as_list |= true'
+'.slots.chem_mutagen.inlined_as_list |= true'
+'.slots.climate_environment.inlined_as_list |= true'
+'.slots.diether_lipids.inlined_as_list |= true'
+'.slots.emulsions.inlined_as_list |= true'
+'.slots.fertilizer_regm.inlined_as_list |= true'
+'.slots.fungicide_regm.inlined_as_list |= true'
+'.slots.gaseous_environment.inlined_as_list |= true'
+'.slots.gaseous_substances.inlined_as_list |= true'
+'.slots.gravity.inlined_as_list |= true'
+'.slots.growth_hormone_regm.inlined_as_list |= true'
+'.slots.heavy_metals.inlined_as_list |= true'
+'.slots.heavy_metals_meth.inlined_as_list |= true'
+'.slots.herbicide_regm.inlined_as_list |= true'
+'.slots.host_diet.inlined_as_list |= true'
+'.slots.host_last_meal.inlined_as_list |= true'
+'.slots.humidity_regm.inlined_as_list |= true'
+'.slots.inorg_particles.inlined_as_list |= true'
+'.slots.mechanical_damage.inlined_as_list |= true'
+'.slots.mineral_nutr_regm.inlined_as_list |= true'
+'.slots.misc_param.inlined_as_list |= true'
+'.slots.n_alkanes.inlined_as_list |= true'
+'.slots.org_particles.inlined_as_list |= true'
+'.slots.organism_count.inlined_as_list |= true'
+'.slots.particle_class.inlined_as_list |= true'
+'.slots.perturbation.inlined_as_list |= true'
+'.slots.pesticide_regm.inlined_as_list |= true'
+'.slots.ph_regm.inlined_as_list |= true'
+'.slots.phaeopigments.inlined_as_list |= true'
+'.slots.phosplipid_fatt_acid.inlined_as_list |= true'
+'.slots.pollutants.inlined_as_list |= true'
+'.slots.radiation_regm.inlined_as_list |= true'
+'.slots.rainfall_regm.inlined_as_list |= true'
+'.slots.salt_regm.inlined_as_list |= true'
+'.slots.samp_sort_meth.inlined_as_list |= true'
+'.slots.season_environment.inlined_as_list |= true'
+'.slots.soluble_inorg_mat.inlined_as_list |= true'
+'.slots.soluble_org_mat.inlined_as_list |= true'
+'.slots.standing_water_regm.inlined_as_list |= true'
+'.slots.suspend_solids.inlined_as_list |= true'
+'.slots.volatile_org_comp.inlined_as_list |= true'
+'.slots.water_temp_regm.inlined_as_list |= true'
+'.slots.watering_regm.inlined_as_list |= true'
+
+'.slots.isotopolog.recommended |= true'
+'.slots.isotopolog_approach.recommended |= true'
+
+'del(.subsets)'
+'del(.classes)'
+'del(.enums.[].name)'
+'del(.enums.[].permissible_values.[].text)'
+'del(.slots.[].name)'
+'del(.slots.[].domain_of)'
+'del(.slots.[].in_subset)'
+'del(.slots.add_recov_method.pattern)'
+'del(.subsets.[].name)'
+
+# Badge-topic subset membership (https://github.com/microbiomedata/nmdc-schema/issues/3228).
+# Upstream MIxS subset memberships are stripped above with 'del(.slots.[].in_subset)',
+# so these NMDC badge-subset assignments must come AFTER that strip or they would be
+# removed. The subsets themselves are declared in src/schema/basic_slots.yaml; here we
+# assert per-slot membership at the slot level, agnostic to which class uses the slot.
+# Only MIxS-sourced slots are assigned here. Badge slots defined in NMDC's own modules
+# carry in_subset in their own definitions, since this file only rewrites mixs.yaml.
+# Membership follows the metadata quality squad's Badge Subsets Scratchpad supersets.
+# --- biogeochemistry badge subset ---
+'.slots.alkalinity.in_subset = ["biogeochemistry"]'
+'.slots.ammonium.in_subset = ["biogeochemistry"]'
+'.slots.calcium.in_subset = ["biogeochemistry"]'
+'.slots.carb_dioxide.in_subset = ["biogeochemistry"]'
+'.slots.carb_nitro_ratio.in_subset = ["biogeochemistry"]'
+'.slots.chloride.in_subset = ["biogeochemistry"]'
+'.slots.chlorophyll.in_subset = ["biogeochemistry"]'
+'.slots.conduc.in_subset = ["biogeochemistry"]'
+'.slots.diss_inorg_carb.in_subset = ["biogeochemistry"]'
+'.slots.diss_inorg_nitro.in_subset = ["biogeochemistry"]'
+'.slots.diss_inorg_phosp.in_subset = ["biogeochemistry"]'
+'.slots.diss_iron.in_subset = ["biogeochemistry"]'
+'.slots.diss_org_carb.in_subset = ["biogeochemistry"]'
+'.slots.diss_oxygen.in_subset = ["biogeochemistry"]'
+'.slots.magnesium.in_subset = ["biogeochemistry"]'
+'.slots.methane.in_subset = ["biogeochemistry"]'
+'.slots.nitrate.in_subset = ["biogeochemistry"]'
+'.slots.nitrite.in_subset = ["biogeochemistry"]'
+'.slots.nitro.in_subset = ["biogeochemistry"]'
+'.slots.org_carb.in_subset = ["biogeochemistry"]'
+'.slots.ph.in_subset = ["biogeochemistry"]'
+'.slots.phosphate.in_subset = ["biogeochemistry"]'
+'.slots.potassium.in_subset = ["biogeochemistry"]'
+'.slots.redox_potential.in_subset = ["biogeochemistry"]'
+'.slots.salinity.in_subset = ["biogeochemistry"]'
+'.slots.silicate.in_subset = ["biogeochemistry"]'
+'.slots.sodium.in_subset = ["biogeochemistry"]'
+'.slots.soluble_react_phosp.in_subset = ["biogeochemistry"]'
+'.slots.sulfate.in_subset = ["biogeochemistry"]'
+'.slots.sulfide.in_subset = ["biogeochemistry"]'
+'.slots.tot_carb.in_subset = ["biogeochemistry"]'
+'.slots.tot_iron.in_subset = ["biogeochemistry"]'
+'.slots.tot_nitro.in_subset = ["biogeochemistry"]'
+'.slots.tot_nitro_content.in_subset = ["biogeochemistry"]'
+'.slots.tot_org_carb.in_subset = ["biogeochemistry"]'
+'.slots.tot_phosp.in_subset = ["biogeochemistry"]'
+'.slots.tot_sulfur.in_subset = ["biogeochemistry"]'
+# --- host_information badge subset ---
+'.slots.ances_data.in_subset = ["host_information"]'
+'.slots.biotic_relationship.in_subset = ["host_information"]'
+'.slots.gravidity.in_subset = ["host_information"]'
+'.slots.host_age.in_subset = ["host_information"]'
+'.slots.host_body_habitat.in_subset = ["host_information"]'
+'.slots.host_body_product.in_subset = ["host_information"]'
+'.slots.host_body_site.in_subset = ["host_information"]'
+'.slots.host_body_temp.in_subset = ["host_information"]'
+'.slots.host_color.in_subset = ["host_information"]'
+'.slots.host_common_name.in_subset = ["host_information"]'
+'.slots.host_diet.in_subset = ["host_information"]'
+'.slots.host_disease_stat.in_subset = ["host_information"]'
+'.slots.host_dry_mass.in_subset = ["host_information"]'
+'.slots.host_genotype.in_subset = ["host_information"]'
+'.slots.host_growth_cond.in_subset = ["host_information"]'
+'.slots.host_height.in_subset = ["host_information"]'
+'.slots.host_last_meal.in_subset = ["host_information"]'
+'.slots.host_length.in_subset = ["host_information"]'
+'.slots.host_life_stage.in_subset = ["host_information"]'
+'.slots.host_phenotype.in_subset = ["host_information"]'
+'.slots.host_sex.in_subset = ["host_information"]'
+'.slots.host_shape.in_subset = ["host_information"]'
+'.slots.host_subject_id.in_subset = ["host_information"]'
+'.slots.host_subspecf_genlin.in_subset = ["host_information"]'
+'.slots.host_substrate.in_subset = ["host_information"]'
+'.slots.host_symbiont.in_subset = ["host_information"]'
+# host_taxid is the one MIxS slot carrying a JGI Isolate v19 structured_alias, so the
+# jgi_isolate subset's own rule (membership is the alias) puts it in both subsets.
+'.slots.host_taxid.in_subset = ["host_information", "jgi_isolate"]'
+'.slots.host_tot_mass.in_subset = ["host_information"]'
+'.slots.host_wet_mass.in_subset = ["host_information"]'
+'.slots.plant_struc.in_subset = ["host_information"]'
+'.slots.plant_sex.in_subset = ["host_information"]'
+'.slots.plant_product.in_subset = ["host_information"]'
+
+'.id |= "https://raw.githubusercontent.com/microbiomedata/nmdc-schema/main/src/schema/mixs.yaml"'
+
+# update host_taxid and samp_taxon_id. may want to flatten to a string or URIORCURIE eventually
+'del(.slots.host_taxid.examples)'
+'del(.slots.host_taxid.string_serialization)'
+'del(.slots.samp_taxon_id.examples)'
+'del(.slots.samp_taxon_id.string_serialization)'
+
+'.slots.host_taxid.comments |= ["Homo sapiens [NCBITaxon:9606] would be a reasonable has_raw_value"]'
+'.slots.host_taxid.range = "ControlledIdentifiedTermValue"'
+'.slots.samp_taxon_id.comments |= ["coal metagenome [NCBITaxon:1260732] would be a reasonable has_raw_value"]'
+'.slots.samp_taxon_id.range = "ControlledIdentifiedTermValue"'
+
+# JGI Isolate (NA) v19 form alias for host_taxid. Applies to the MIxS slot
+# globally so any class that hosts host_taxid (currently Biosample) carries
+# the JGI mapping. Not viral-specific — host_taxid is a general MIxS slot
+# describing the host of a sample, applicable to any host-associated context.
+# JGI Isolate (NA) v19 form alias for host_taxid. source = where the alias
+# comes from; the exact JGI template is access-restricted so we cite the
+# public submission overview and note that in notes (#3157).
+'.slots.host_taxid.structured_aliases = [{"literal_form": "Host NCBI Taxonomy ID", "predicate": "EXACT_SYNONYM", "source": "https://jgi.doe.gov/user-programs/pmo-overview/project-materials-submission-overview/", "notes": ["Exact JGI form template is access-restricted; source is the public submission overview."]}]'
+
+# Replace ploidy's range (TextValue, plus a structured_pattern requiring
+# "{termLabel} [{termID}]") with PloidyEnum, an NMDC-defined enumeration
+# whose permissible_values carry meaning: URIs into PATO. Gives referential
+# integrity to the PATO ploidy hierarchy instead of regex-validated free text.
+# PloidyEnum is defined in src/schema/basic_classes.yaml.
+'.slots.ploidy.range = "PloidyEnum"'
+'del(.slots.ploidy.structured_pattern)'
+'del(.slots.ploidy.examples)'
+
+# estimated_size: NMDC uses integer base pairs (no bp suffix). See issue #3090.
+'.slots.estimated_size.range = "integer"'
+'.slots.estimated_size.minimum_value = 1'
+'.slots.estimated_size.comments = ["JGI reports values in megabases (Mb); NMDC stores them in base pairs (bp)."]'
+'del(.slots.estimated_size.string_serialization)'
+'del(.slots.estimated_size.annotations)'
+'del(.slots.estimated_size.examples)'
+'.slots.estimated_size.examples = [{"value": "300000"}]'
+'.slots.estimated_size.maximum_value = 100000000000'
+# esplims ceiling rationale is internal modeling context -> notes, not comments.
+'.slots.estimated_size.notes = ["The maximum_value here (1e11 bp = 100,000 Mb) is the eukaryote ceiling from JGI esplims. The tighter microbe ceiling (5,000 Mb) and the category-conditional required rule are enforced in submission-schema via class rules on IsolateInterface, keyed on biosafety_mat_cat."]'
+'.slots.isotopolog_atom_frac.range_expression.slot_conditions.has_numeric_value = {"minimum_value": 0, "maximum_value": 1}'
+'.slots.gradient_position.minimum_value= -1'
+'.slots.gradient_pos_rel_am.range_expression.slot_conditions.has_numeric_value = {"minimum_value": 0, "maximum_value": 1}'
+
+# these slots, by their old names, are not used anywhere in mixs.yaml and seem to confuse the mkdocs search when looking for has_unit etc.
+'del(.slots.["has numeric value"])'
+'del(.slots.["has raw value"])'
+'del(.slots.["has unit"])'
+
+# add "M horizon" to SoilHorizonEnum
+# Note: GSC MIxS v6.3.0 (release tag v6.3.0, commit fb3271909f5ab3277d4c869e816bc9e334cb816f)
+# renamed this from soil_horizon_enum to SoilHorizonEnum
+'.enums.SoilHorizonEnum.permissible_values.["M horizon"] = {}'
+
+# rename host_sex_enum to HostSexEnum for consistency with other GSC MIxS v6.3.0 enums
+'.enums.HostSexEnum = .enums.host_sex_enum | del(.enums.host_sex_enum)'
+
+# replace HostSexEnum permissible values
+'del(.enums.HostSexEnum.permissible_values)'
+'.enums.HostSexEnum.permissible_values.["female"] = {}'
+'.enums.HostSexEnum.permissible_values.["hermaphrodite"] = {}'
+'.enums.HostSexEnum.permissible_values.["non-binary"] = {}'
+'.enums.HostSexEnum.permissible_values.["male"] = {}'
+'.enums.HostSexEnum.permissible_values.["transgender"] = {}'
+'.enums.HostSexEnum.permissible_values.["transgender (female to male)"] = {}'
+'.enums.HostSexEnum.permissible_values.["transgender (male to female)"] = {}'
+'.enums.HostSexEnum.permissible_values.["undeclared"] = {}'
+
+# Remove redundant inline examples from MIxS slot descriptions: the value is already
+# carried in the slot's examples metaslot, so the copy in the prose is a duplicate.
+# See CONTRIBUTING.md "Put example values in the examples metaslot, not in prose".
+# This block ONLY strips duplicate text from descriptions; it adds no examples and
+# changes no example types, so it does not touch the range/type audit (issue #2950).
+# Deferred to #2950: adding examples to slots that lack them (field, reservoir,
+# samp_well_name), retyping scalar examples to match wrapper-class ranges, and slots
+# whose inline value disagrees with the example (iwf, root_med_ph, root_med_regl,
+# samp_transport_cond).
+'.slots.basin.description |= "Name of the basin"'
+'.slots.root_med_carbon.description |= "Source of organic carbon in the culture rooting medium"'
+'.slots.root_med_solid.description |= "Specification of the solidifying agent in the culture rooting medium"'
+'.slots.samp_store_temp.description |= "Temperature at which sample was stored"'
+'.slots.api.description |= "API gravity is a measure of how heavy or light a petroleum liquid is compared to water (source: https://en.wikipedia.org/wiki/API_gravity)"'
+'.slots.root_med_macronutr.description |= "Measurement of the culture rooting medium macronutrients (N,P, K, Ca, Mg, S)"'
+'.slots.root_med_micronutr.description |= "Measurement of the culture rooting medium micronutrients (Fe, Mn, Zn, B, Cu, Mo)"'
+'.slots.root_med_suppl.description |= "Organic supplements of the culture rooting medium, such as vitamins, amino acids, organic acids, antibiotics, activated charcoal"'
+
+# Remove upstream `.types` to avoid URI collisions with LinkML built-in/core types
+# during schema generation (for example, duplicate definitions of `date`).
+# This is an intentional compatibility normalization so generated projects use
+# LinkML canonical type URIs rather than conflicting imported MIxS type entries.
+# Historical failure seen as:
+# ValueError: Conflicting URIs (https://raw.githubusercontent.com/microbiomedata/nmdc-schema/main/src/schema/mixs.yaml, https://w3id.org/linkml/types) for item: date
+# make: *** [gen-project] Error 1
+'del(.types)'
+
+'.imports += ["attribute_values"]'
+'.default_range = "string"'
+'.slots.elev.range |= "float"'
+'.slots.extreme_event.range |= "string"'
+'.slots.fire.range |= "string"'
+'.slots.flooding.range |= "string"'
+'.slots.water_content.range |= "string"'
+
+# scared to modify https://raw.githubusercontent.com/microbiomedata/mixs/pre-2024-05-15/model/schema/mixs.yaml
+# issue https://github.com/microbiomedata/nmdc-schema/issues/2472
+# see also https://github.com/microbiomedata/nmdc-schema/issues/1368
+'del(.prefixes.MIXS_yaml)'
+
+# Add storage_units annotations for slots with single UCUM-compatible preferred units
+'.slots.bromide.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]"}'
+'.slots.al_sat.annotations.storage_units = {"tag": "storage_units", "value": "%"}'
+'.slots.indust_eff_percent.annotations.storage_units = {"tag": "storage_units", "value": "%"}'
+'.slots.iwf.annotations.storage_units = {"tag": "storage_units", "value": "%"}'
+'.slots.rel_air_humidity.annotations.storage_units = {"tag": "storage_units", "value": "%"}'
+'.slots.slope_gradient.annotations.storage_units = {"tag": "storage_units", "value": "%"}'
+'.slots.surf_humidity.annotations.storage_units = {"tag": "storage_units", "value": "%"}'
+'.slots.water_cut.annotations.storage_units = {"tag": "storage_units", "value": "%"}'
+'.slots.built_struc_age.annotations.storage_units = {"tag": "storage_units", "value": "a"}'
+'.slots.pressure.annotations.storage_units = {"tag": "storage_units", "value": "atm"}'
+'.slots.air_temp.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.annual_temp.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.avg_dew_point.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.avg_temp.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.dew_point.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.host_body_temp.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.pour_point.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.samp_store_temp.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.season_temp.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.surf_temp.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.temp.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.temp_out.annotations.storage_units = {"tag": "storage_units", "value": "Cel"}'
+'.slots.height_carper_fiber.annotations.storage_units = {"tag": "storage_units", "value": "cm"}'
+'.slots.wall_height.annotations.storage_units = {"tag": "storage_units", "value": "cm"}'
+'.slots.slope_aspect.annotations.storage_units = {"tag": "storage_units", "value": "deg"}'
+'.slots.sludge_retent_time.annotations.storage_units = {"tag": "storage_units", "value": "h"}'
+'.slots.room_air_exch_rate.annotations.storage_units = {"tag": "storage_units", "value": "L/h"}'
+'.slots.light_intensity.annotations.storage_units = {"tag": "storage_units", "value": "lx"}'
+'.slots.owc_tvdss.annotations.storage_units = {"tag": "storage_units", "value": "m"}'
+'.slots.samp_md.annotations.storage_units = {"tag": "storage_units", "value": "m"}'
+'.slots.tot_depth_water_col.annotations.storage_units = {"tag": "storage_units", "value": "m"}'
+'.slots.tvdss_of_hcr_press.annotations.storage_units = {"tag": "storage_units", "value": "m"}'
+'.slots.mean_frict_vel.annotations.storage_units = {"tag": "storage_units", "value": "m/s"}'
+'.slots.mean_peak_frict_vel.annotations.storage_units = {"tag": "storage_units", "value": "m/s"}'
+'.slots.ceil_area.annotations.storage_units = {"tag": "storage_units", "value": "m2"}'
+'.slots.door_size.annotations.storage_units = {"tag": "storage_units", "value": "m2"}'
+'.slots.exp_duct.annotations.storage_units = {"tag": "storage_units", "value": "m2"}'
+'.slots.floor_area.annotations.storage_units = {"tag": "storage_units", "value": "m2"}'
+'.slots.wall_area.annotations.storage_units = {"tag": "storage_units", "value": "m2"}'
+'.slots.water_feat_size.annotations.storage_units = {"tag": "storage_units", "value": "m2"}'
+'.slots.prod_rate.annotations.storage_units = {"tag": "storage_units", "value": "m3/d"}'
+'.slots.water_prod_rate.annotations.storage_units = {"tag": "storage_units", "value": "m3/d"}'
+'.slots.barometric_press.annotations.storage_units = {"tag": "storage_units", "value": "mbar"}'
+'.slots.bac_prod.annotations.storage_units = {"tag": "storage_units", "value": "mg/m3/d"}'
+'.slots.biochem_oxygen_dem.annotations.storage_units = {"tag": "storage_units", "value": "mg/L"}'
+'.slots.chem_oxygen_dem.annotations.storage_units = {"tag": "storage_units", "value": "mg/L"}'
+'.slots.diss_iron.annotations.storage_units = {"tag": "storage_units", "value": "mg/L"}'
+'.slots.hcr_fw_salinity.annotations.storage_units = {"tag": "storage_units", "value": "mg/L"}'
+'.slots.sulfate_fw.annotations.storage_units = {"tag": "storage_units", "value": "mg/L"}'
+'.slots.suspend_part_matter.annotations.storage_units = {"tag": "storage_units", "value": "mg/L"}'
+'.slots.tan.annotations.storage_units = {"tag": "storage_units", "value": "mg/L"}'
+'.slots.vfa_fw.annotations.storage_units = {"tag": "storage_units", "value": "mg/L"}'
+'.slots.annual_precpt.annotations.storage_units = {"tag": "storage_units", "value": "mm"}'
+'.slots.season_precpt.annotations.storage_units = {"tag": "storage_units", "value": "mm"}'
+'.slots.blood_press_diast.annotations.storage_units = {"tag": "storage_units", "value": "mm[Hg]"}'
+'.slots.blood_press_syst.annotations.storage_units = {"tag": "storage_units", "value": "mm[Hg]"}'
+'.slots.aminopept_act.annotations.storage_units = {"tag": "storage_units", "value": "mol/L/h"}'
+'.slots.glucosidase_act.annotations.storage_units = {"tag": "storage_units", "value": "mol/L/h"}'
+'.slots.alkyl_diethers.annotations.storage_units = {"tag": "storage_units", "value": "mol/L"}'
+'.slots.redox_potential.annotations.storage_units = {"tag": "storage_units", "value": "mV"}'
+'.slots.bacteria_carb_prod.annotations.storage_units = {"tag": "storage_units", "value": "ng/h"}'
+'.slots.org_matter.annotations.storage_units = {"tag": "storage_units", "value": "ug/L"}'
+'.slots.org_nitro.annotations.storage_units = {"tag": "storage_units", "value": "ug/L"}'
+'.slots.tot_inorg_nitro.annotations.storage_units = {"tag": "storage_units", "value": "ug/L"}'
+'.slots.size_frac_low.annotations.storage_units = {"tag": "storage_units", "value": "um"}'
+'.slots.size_frac_up.annotations.storage_units = {"tag": "storage_units", "value": "um"}'
+'.slots.diss_hydrogen.annotations.storage_units = {"tag": "storage_units", "value": "umol/L"}'
+'.slots.petroleum_hydrocarb.annotations.storage_units = {"tag": "storage_units", "value": "umol/L"}'
+'.slots.phosphate.annotations.storage_units = {"tag": "storage_units", "value": "umol/L"}'
+'.slots.silicate.annotations.storage_units = {"tag": "storage_units", "value": "umol/L"}'
+'.slots.isotopolog_incu_time.annotations.storage_units = {"tag": "storage_units", "value": "h"}'
+'.slots.gradient_pos_density.annotations.storage_units = {"tag": "storage_units", "value": "g/mL"}'
+'.slots.isotopolog_dose.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]"}'
+'.slots.isotopolog_atom_frac.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+'.slots.gradient_pos_rel_am.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+
+# Add storage_units annotations for slots with multiple UCUM-compatible preferred units
+'.slots.abs_air_humidity.annotations.storage_units = {"tag": "storage_units", "value": "[lb_av]|g/g|kg|kg/kg"}'
+'.slots.alkalinity.annotations.storage_units = {"tag": "storage_units", "value": "meq/L|mg/L"}'
+'.slots.ammonium.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|umol/L"}'
+'.slots.amount_light.annotations.storage_units = {"tag": "storage_units", "value": "lm/m2|lx"}'
+'.slots.bac_resp.annotations.storage_units = {"tag": "storage_units", "value": "mg/m3/d|umol/L/h"}'
+'.slots.benzene.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L"}'
+'.slots.bishomohopanol.annotations.storage_units = {"tag": "storage_units", "value": "ug/L|ug/g"}'
+'.slots.carb_dioxide.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|umol/L"}'
+'.slots.carb_monoxide.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|umol/L"}'
+'.slots.chloride.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L"}'
+'.slots.chlorophyll.annotations.storage_units = {"tag": "storage_units", "value": "mg/m3|ug/L"}'
+'.slots.diss_carb_dioxide.annotations.storage_units = {"tag": "storage_units", "value": "mg/L|umol/L"}'
+'.slots.diss_inorg_carb.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|ug/L|umol/kg"}'
+'.slots.diss_inorg_phosp.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|ug/L|umol/L"}'
+'.slots.diss_org_nitro.annotations.storage_units = {"tag": "storage_units", "value": "mg/L|ug/L"}'
+'.slots.diss_oxygen_fluid.annotations.storage_units = {"tag": "storage_units", "value": "mg/L|umol/kg"}'
+'.slots.ethylbenzene.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L"}'
+'.slots.floor_age.annotations.storage_units = {"tag": "storage_units", "value": "a|d|wk"}'
+'.slots.host_age.annotations.storage_units = {"tag": "storage_units", "value": "a|d|h"}'
+'.slots.host_dry_mass.annotations.storage_units = {"tag": "storage_units", "value": "g|kg"}'
+'.slots.host_height.annotations.storage_units = {"tag": "storage_units", "value": "cm|m|mm"}'
+'.slots.host_length.annotations.storage_units = {"tag": "storage_units", "value": "cm|m|mm"}'
+'.slots.host_tot_mass.annotations.storage_units = {"tag": "storage_units", "value": "g|kg"}'
+'.slots.host_wet_mass.annotations.storage_units = {"tag": "storage_units", "value": "g|kg"}'
+'.slots.methane.annotations.storage_units = {"tag": "storage_units", "value": "[ppb]|[ppm]|umol/L"}'
+'.slots.nitrate.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|umol/L"}'
+'.slots.nitrite.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|umol/L"}'
+'.slots.oxygen.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L"}'
+'.slots.primary_prod.annotations.storage_units = {"tag": "storage_units", "value": "g/m2/d|mg/m3/d"}'
+'.slots.samp_size.annotations.storage_units = {"tag": "storage_units", "value": "L|g|mL|mg"}'
+'.slots.samp_vol_we_dna_ext.annotations.storage_units = {"tag": "storage_units", "value": "cm2|g|mL|mg"}'
+'.slots.sodium.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L"}'
+'.slots.sulfate.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|umol/L"}'
+'.slots.sulfide.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|umol/L"}'
+'.slots.surf_moisture.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|g/m2|g/m3"}'
+'.slots.toluene.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L"}'
+'.slots.tot_iron.annotations.storage_units = {"tag": "storage_units", "value": "mg/L|mg/kg"}'
+'.slots.tot_part_carb.annotations.storage_units = {"tag": "storage_units", "value": "ug/L|umol/L"}'
+'.slots.tot_phosp.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|umol/L"}'
+'.slots.tot_phosphate.annotations.storage_units = {"tag": "storage_units", "value": "ug/L|umol/L"}'
+'.slots.tot_sulfur.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L"}'
+'.slots.ventilation_rate.annotations.storage_units = {"tag": "storage_units", "value": "L/s|m3/min"}'
+'.slots.vfa.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L"}'
+'.slots.water_current.annotations.storage_units = {"tag": "storage_units", "value": "[kn_i]|m3/s"}'
+'.slots.wind_speed.annotations.storage_units = {"tag": "storage_units", "value": "km/h|m/s"}'
+'.slots.xylene.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L"}'
+
+# MIxS doesn't specify '%'
+'.slots.humidity.annotations.storage_units = {"tag": "storage_units", "value": "g/m3|%"}'
+'.slots.tot_nitro.annotations.storage_units = {"tag": "storage_units", "value": "mg/L|ug/L|umol/L|%"}'
+'.slots.nitro.annotations.storage_units = {"tag": "storage_units", "value": "umol/L|%"}'
+'.slots.org_carb.annotations.storage_units = {"tag": "storage_units", "value": "umol/L|%|mg/L"}'
+'.slots.tot_carb.annotations.storage_units = {"tag": "storage_units", "value": "ug/L|%"}'
+'.slots.tot_nitro_content.annotations.storage_units = {"tag": "storage_units", "value": "mg/L|ug/L|umol/L|%"}'
+
+# MIxS doesn't specify 'mg/kg'
+'.slots.potassium.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|mg/kg"}'
+'.slots.magnesium.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|mol/L|umol/kg|mg/kg"}'
+'.slots.calcium.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|umol/L|mg/kg"}'
+
+# MIxS doesn't specify 'mg/L'
+'.slots.salinity.annotations.storage_units = {"tag": "storage_units", "value": "%|mg/L"}'
+'.slots.part_org_carb.annotations.storage_units = {"tag": "storage_units", "value": "ug/L|mg/L"}'
+'.slots.diss_inorg_nitro.annotations.storage_units = {"tag": "storage_units", "value": "ug/L|umol/L|mg/L"}'
+'.slots.part_org_nitro.annotations.storage_units = {"tag": "storage_units", "value": "ug/L|umol/L|mg/L"}'
+
+# MIxS doesn't specify 'ug/L'
+'.slots.diss_org_carb.annotations.storage_units = {"tag": "storage_units", "value": "mg/L|umol/L|ug/L"}'
+'.slots.soluble_react_phosp.annotations.storage_units = {"tag": "storage_units", "value": "[ppm]|mg/L|umol/L|ug/L"}'
+
+# MIxS doesn't specify 'umol/L'
+'.slots.diss_oxygen.annotations.storage_units = {"tag": "storage_units", "value": "mg/L|umol/kg|umol/L"}'
+'.slots.tot_diss_nitro.annotations.storage_units = {"tag": "storage_units", "value": "ug/L|umol/L"}'
+
+# MIxS doesn't specify 'kg/m3'
+'.slots.density.annotations.storage_units = {"tag": "storage_units", "value": "g/cm3|g/m3|kg/m3"}'
+
+# MIxS doesn't specify 'uS/cm'; NMDC intentionally allows it for compatibility with existing data/reporting conventions.
+'.slots.conduc.annotations.storage_units = {"tag": "storage_units", "value": "mS/cm|uS/cm"}'
+
+# MIxS says 'joule per degree Celsius'. UCUM treats degree Celsius as a special unit with an offset,
+# so division by Cel is not a valid UCUM unit expression; use the equivalent thermodynamic form J/K.
+# Reference: UCUM specification and guidance at https://ucum.org/ucum and https://ucum.org/trac
+'.slots.ceil_thermal_mass.annotations.storage_units = {"tag": "storage_units", "value": "J/K"}'
+'.slots.floor_thermal_mass.annotations.storage_units = {"tag": "storage_units", "value": "J/K"}'
+'.slots.wall_thermal_mass.annotations.storage_units = {"tag": "storage_units", "value": "J/K"}'
+
+# Protocol/regimen slots are TextValue/string range, so they don't need units annotations
+'.slots.organism_count.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+
+# MIxS has clear single UCUM-compatible preferred units
+
+# MIxS provides multiple options but both are UCUM-compatible
+'.slots.solar_irradiance.annotations.storage_units = {"tag": "storage_units", "value": "kW/m2/d|erg/cm2/s"}'
+
+# Same photon flux units as photon_flux slot (microEinstein per square meter per second)
+'.slots.down_par.annotations.storage_units = {"tag": "storage_units", "value": "umol/m2/s"}'
+
+# turbidity units - allowing both NTU and FNU which are standard turbidity units
+'.slots.turbidity.annotations.storage_units = {"tag": "storage_units", "value": "[NTU]|[FNU]"}'
+
+# none of these units are specified by MIxS
+'.slots.depth.annotations.storage_units = {"tag": "storage_units", "value": "m"}'
+'.slots.carb_nitro_ratio.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+'.slots.tot_org_carb.annotations.storage_units = {"tag": "storage_units", "value": "mg/L"}'
+'.slots.fluor.annotations.storage_units = {"tag": "storage_units", "value": "mg/m3|V"}'
+'.slots.photon_flux.annotations.storage_units = {"tag": "storage_units", "value": "umol/m2/s"}'
+
+# Additional QuantityValue slots needing storage_units (from test failure analysis)
+'.slots.alt.annotations.storage_units = {"tag": "storage_units", "value": "m"}'
+'.slots.root_med_ph.annotations.storage_units = {"tag": "storage_units", "value": "[pH]"}'
+'.slots.max_occup.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+'.slots.number_pets.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+'.slots.number_plants.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+'.slots.number_resident.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+'.slots.room_occup.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+'.slots.occup_samp.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+'.slots.freq_clean.annotations.storage_units = {"tag": "storage_units", "value": "1/d"}'
+'.slots.freq_clean.description = "The number of times the sample location is cleaned per day."'
+'.slots.freq_cook.annotations.storage_units = {"tag": "storage_units", "value": "1/d"}'
+'.slots.exp_pipe.annotations.storage_units = {"tag": "storage_units", "value": "1"}'
+'.slots.occup_density_samp.annotations.storage_units = {"tag": "storage_units", "value": "1/[sft_i]"}'
+
+# Add storage_units for slots that can be resolved with valid UCUM units
+'.slots.specific_humidity.annotations.storage_units = {"tag": "storage_units", "value": "g/kg"}'
+'.slots.tvdss_of_hcr_temp.annotations.storage_units = {"tag": "storage_units", "value": "m"}'
+
+# Units alignment excuses for problematic MIxS specifications
+'.slots.efficiency_percent.annotations.units_alignment_excuse = {"tag": "units_alignment_excuse", "value": "mixs_inconsistent"}'
+'.slots.inside_lux.annotations.units_alignment_excuse = {"tag": "units_alignment_excuse", "value": "mixs_inconsistent"}'
+'.slots.rel_humidity_out.annotations.units_alignment_excuse = {"tag": "units_alignment_excuse", "value": "mixs_inconsistent"}'
+'.slots.api.annotations.units_alignment_excuse = {"tag": "units_alignment_excuse", "value": "non_ucum_unit"}'
+
+# Units alignment excuses for MIxS slots with zero occurrences in production data
+# '.slots.soil_text_measure.annotations.units_alignment_excuse = {"tag": "units_alignment_excuse", "value": "pending_analysis"}'  # Removed in GSC MIxS v6.2.2 and remains absent in the v6.3.0 target; see issue #1368
+
+# Complex measurement slots that combine numeric and text data
+'.slots.microbial_biomass.annotations.units_alignment_excuse = {"tag": "units_alignment_excuse", "value": "complex_unit"}'
+
+# Objectify wrapper-range example values so each example's structure matches the slot's
+# asserted range. Units validated against UnitEnum; type designator included. Slots needing
+# UCUM additions, value fixes, or non-UCUM/dimensionless handling are deferred to the units PR.
+
+# isotope: MIxS example "13C | 15N" packs two values into one string; NMDC makes isotope single-valued, so each isotope is its own example.
+'.slots.isotope.examples = [{"value": "13C"}, {"value": "15N"}]'
+
+'.slots.abs_air_humidity.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "9 g/g", "has_numeric_value": 9, "has_unit": "g/g"}}]'
+'.slots.agrochem_addition.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "roundup;5 milligram per liter;2018-06-21"}}]'
+'.slots.air_temp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "20 Cel", "has_numeric_value": 20, "has_unit": "Cel"}}]'
+'.slots.air_temp_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "25 degree Celsius;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.alkalinity.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "50 mg/L", "has_numeric_value": 50, "has_unit": "mg/L"}}]'
+'.slots.alkyl_diethers.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.005 mol/L", "has_numeric_value": 0.005, "has_unit": "mol/L"}}]'
+'.slots.alt.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "100 m", "has_numeric_value": 100, "has_unit": "m"}}]'
+'.slots.aminopept_act.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.269 mol/L/h", "has_numeric_value": 0.269, "has_unit": "mol/L/h"}}]'
+'.slots.ammonium.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1.5 mg/L", "has_numeric_value": 1.5, "has_unit": "mg/L"}}]'
+'.slots.ances_data.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "A/3*B"}}]'
+'.slots.annual_precpt.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "225 mm", "has_numeric_value": 225, "has_unit": "mm"}}]'
+'.slots.annual_temp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "12.5 Cel", "has_numeric_value": 12.5, "has_unit": "Cel"}}]'
+'.slots.antibiotic_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "penicillin;5 milligram;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.atmospheric_data.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "wind speed;9 knots"}}]'
+'.slots.avg_dew_point.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "25.5 Cel", "has_numeric_value": 25.5, "has_unit": "Cel"}}]'
+'.slots.avg_temp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "12.5 Cel", "has_numeric_value": 12.5, "has_unit": "Cel"}}]'
+'.slots.bac_prod.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "5 mg/m3/d", "has_numeric_value": 5, "has_unit": "mg/m3/d"}}]'
+'.slots.bac_resp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "300 umol/L/h", "has_numeric_value": 300, "has_unit": "umol/L/h"}}]'
+'.slots.bacteria_carb_prod.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "50 ng/h", "has_numeric_value": 50, "has_unit": "ng/h"}}]'
+'.slots.barometric_press.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1013 mbar", "has_numeric_value": 1013, "has_unit": "mbar"}}]'
+'.slots.basin.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "Campos"}}]'
+'.slots.bathroom_count.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "1"}}]'
+'.slots.bedroom_count.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "2"}}]'
+'.slots.biomass.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "total;20 gram"}}]'
+'.slots.biotic_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "sample inoculated with Rhizobium spp. Culture"}}]'
+'.slots.bishomohopanol.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "14 ug/L", "has_numeric_value": 14, "has_unit": "ug/L"}}]'
+'.slots.bromide.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.05 [ppm]", "has_numeric_value": 0.05, "has_unit": "[ppm]"}}]'
+'.slots.built_struc_age.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "15 a", "has_numeric_value": 15, "has_unit": "a"}}]'
+'.slots.carb_dioxide.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "410 [ppm]", "has_numeric_value": 410, "has_unit": "[ppm]"}}]'
+'.slots.carb_monoxide.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.1 [ppm]", "has_numeric_value": 0.1, "has_unit": "[ppm]"}}]'
+'.slots.ceil_area.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "25 m2", "has_numeric_value": 25, "has_unit": "m2"}}]'
+'.slots.chem_administration.examples = [{"object": {"type": "nmdc:ControlledTermValue", "has_raw_value": "agar [CHEBI:2509];2018-05-11T20:00Z", "term": {"id": "CHEBI:2509", "type": "nmdc:OntologyClass"}}}]'
+'.slots.chem_mutagen.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "nitrous acid;0.5 milligram per liter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.chimera_check.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "uchime;v4.1;default parameters"}}]'
+'.slots.chloride.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "5000 mg/L", "has_numeric_value": 5000, "has_unit": "mg/L"}}]'
+'.slots.climate_environment.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "tropical climate;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.collection_date.examples = [{"object": {"type": "nmdc:TimestampValue", "has_raw_value": "2013-03-25T12:42:31+01:00"}}]'
+'.slots.conduc.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "10 uS/cm", "has_numeric_value": 10, "has_unit": "uS/cm"}}]'
+'.slots.cool_syst_id.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "12345"}}]'
+'.slots.crop_rotation.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "yes;R2/2017-01-01/2018-12-31/P6M"}}]'
+'.slots.cult_root_med.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "http://himedialabs.com/TD/PT158.pdf"}}]'
+'.slots.date_last_rain.examples = [{"object": {"type": "nmdc:TimestampValue", "has_raw_value": "2013-03-25T12:42:31+01:00"}}]'
+'.slots.density.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1000 kg/m3", "has_numeric_value": 1000, "has_unit": "kg/m3"}}]'
+'.slots.depth.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "10 m", "has_numeric_value": 10, "has_unit": "m"}}]'
+'.slots.dew_point.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "22 Cel", "has_numeric_value": 22, "has_unit": "Cel"}}]'
+'.slots.diether_lipids.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "0.2 nanogram per liter"}}]'
+'.slots.diss_carb_dioxide.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "5 mg/L", "has_numeric_value": 5, "has_unit": "mg/L"}}]'
+'.slots.diss_hydrogen.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.3 umol/L", "has_numeric_value": 0.3, "has_unit": "umol/L"}}]'
+'.slots.diss_inorg_phosp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "56.5 umol/L", "has_numeric_value": 56.5, "has_unit": "umol/L"}}]'
+'.slots.diss_org_nitro.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.05 mg/L", "has_numeric_value": 0.05, "has_unit": "mg/L"}}]'
+'.slots.diss_oxygen.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "175 umol/L", "has_numeric_value": 175, "has_unit": "umol/L"}}]'
+'.slots.door_size.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "2.5 m2", "has_numeric_value": 2.5, "has_unit": "m2"}}]'
+'.slots.down_par.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "28.71 umol/m2/s", "has_numeric_value": 28.71, "has_unit": "umol/m2/s"}}]'
+'.slots.elevator.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "2"}}]'
+'.slots.env_broad_scale.examples = [{"object": {"type": "nmdc:ControlledIdentifiedTermValue", "has_raw_value": "oceanic epipelagic zone biome [ENVO:01000035]", "term": {"id": "ENVO:01000035", "type": "nmdc:OntologyClass"}}}]'
+'.slots.env_local_scale.examples = [{"object": {"type": "nmdc:ControlledIdentifiedTermValue", "has_raw_value": "litter layer [ENVO:01000338]", "term": {"id": "ENVO:01000338", "type": "nmdc:OntologyClass"}}}]'
+'.slots.env_medium.examples = [{"object": {"type": "nmdc:ControlledIdentifiedTermValue", "has_raw_value": "soil [ENVO:00001998]", "term": {"id": "ENVO:00001998", "type": "nmdc:OntologyClass"}}}]'
+'.slots.escalator.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "4"}}]'
+'.slots.experimental_factor.examples = [{"object": {"type": "nmdc:ControlledTermValue", "has_raw_value": "time series design [EFO:0001779]", "term": {"id": "EFO:0001779", "type": "nmdc:OntologyClass"}}}]'
+'.slots.fertilizer_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "urea;0.6 milligram per liter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.freq_clean.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "2 1/d", "has_numeric_value": 2, "has_unit": "1/d"}}]'
+'.slots.fungicide_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "bifonazole;1 mole per liter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.gaseous_environment.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "nitric oxide;0.5 micromole per liter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.geo_loc_name.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "USA: Maryland, Bethesda"}}]'
+'.slots.glucosidase_act.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "5 mol/L/h", "has_numeric_value": 5, "has_unit": "mol/L/h"}}]'
+# gradient_pos_density: MIxS examples are strings ("1.725 g/mL", "1.725-1.735 g/mL"); NMDC ranges the slot to QuantityValue, so they become a value and a min/max range in g/mL.
+'.slots.gradient_pos_density.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1.725 g/mL", "has_numeric_value": 1.725, "has_unit": "g/mL"}}, {"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1.725-1.735 g/mL", "has_minimum_numeric_value": 1.725, "has_maximum_numeric_value": 1.735, "has_unit": "g/mL"}}]'
+'.slots.gravidity.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "yes;due date:2018-05-11"}}]'
+'.slots.gravity.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "12 g;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.growth_facil.examples = [{"object": {"type": "nmdc:ControlledTermValue", "has_raw_value": "Growth chamber [CO_715:0000189]", "term": {"id": "CO_715:0000189", "type": "nmdc:OntologyClass"}}}]'
+'.slots.growth_hormone_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "abscisic acid;0.5 milligram per liter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.hcr_temp.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "150-295 degree Celsius"}}]'
+'.slots.heavy_metals.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "mercury;0.09 micrograms per gram"}}]'
+'.slots.herbicide_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "atrazine;10 milligram per liter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.host_age.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "10 d", "has_numeric_value": 10, "has_unit": "d"}}]'
+'.slots.host_body_product.examples = [{"object": {"type": "nmdc:ControlledTermValue", "has_raw_value": "mucus [UBERON:0000912]", "term": {"id": "UBERON:0000912", "type": "nmdc:OntologyClass"}}}]'
+'.slots.host_body_temp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "15 Cel", "has_numeric_value": 15, "has_unit": "Cel"}}]'
+'.slots.host_dry_mass.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "500 g", "has_numeric_value": 500, "has_unit": "g"}}]'
+'.slots.host_growth_cond.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "https://academic.oup.com/icesjms/article/68/2/349/617247"}}]'
+'.slots.host_length.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1 m", "has_numeric_value": 1, "has_unit": "m"}}]'
+'.slots.host_shape.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "round"}}]'
+'.slots.host_substrate.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "rock"}}]'
+'.slots.host_tot_mass.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "2500 g", "has_numeric_value": 2500, "has_unit": "g"}}]'
+'.slots.host_wet_mass.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1500 g", "has_numeric_value": 1500, "has_unit": "g"}}]'
+'.slots.humidity_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "25 gram per cubic meter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+# isotopolog: MIxS examples are "toluene [pubchem.compound:1140]" and the sentinel "0"; NMDC ranges the slot to ChemicalEntityEnum and uses no sentinel, so the example is a permissible value.
+'.slots.isotopolog.examples = [{"value":"water"}]'
+'.slots.isotopolog.comments = ["Inputs such as root exudates or cells, goes in hetero_isotopolog instead; NMDC does not use a sentinel identifier for that case."]' 
+'.slots.isotopolog_atom_frac.description |= sub(" Multiple values allowed, separated by a \\| and should be orded the same as the isotopolog\\."; "")'
+'.slots.isotopolog_atom_pos.description |= sub("Multiple values allowed, separated by a \\| and should be orded the same as the isotopolog\\."; "This slot should be omitted for natural abundance samples")'
+'.slots.gradient_position.description |= sub("denoted with –1"; "denoted with -1")'
+
+
+# isotopolog_atom_frac: MIxS examples are strings, one listing two values ("0.95 | 0.98"); NMDC ranges the slot to a single QuantityValue with unit 1.
+'.slots.isotopolog_atom_frac.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.95","has_numeric_value": 0.95, "has_unit": "1"}}]'
+# isotopolog_atom_pos: MIxS examples drop the InChI= prefix, list two InChIs in one string, or say "undefined"; the NMDC pattern requires one full InChI with an isotope layer.
+'.slots.isotopolog_atom_pos.examples = [{"value":"InChI=1S/C7H8/c1-7-5-3-2-4-6-7/h2-6H,1H3/i1+1,2+1,3+1,4+1,5+1,6+1,7+1"}]'
+# isotopolog_dose: MIxS example is the string "10 ppm"; NMDC ranges the slot to QuantityValue with the UCUM unit [ppm].
+'.slots.isotopolog_dose.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "10 [ppm]", "has_numeric_value": 10, "has_unit": "[ppm]"}}]'
+# isotopolog_incu_time: MIxS example is the string "12 hour"; NMDC ranges the slot to QuantityValue with the UCUM unit h.
+'.slots.isotopolog_incu_time.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "12 h", "has_numeric_value": 12, "has_unit": "h"}}]'
+'.slots.iw_bt_date_well.examples = [{"object": {"type": "nmdc:TimestampValue", "has_raw_value": "2013-03-25T12:42:31+01:00"}}]'
+'.slots.last_clean.examples = [{"object": {"type": "nmdc:TimestampValue", "has_raw_value": "2013-03-25T12:42:31+01:00"}}]'
+'.slots.lat_lon.examples = [{"object": {"type": "nmdc:GeolocationValue", "latitude": 50.586825, "longitude": 6.408977, "has_raw_value": "50.586825 6.408977"}}]'
+'.slots.light_intensity.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.3 lx", "has_numeric_value": 0.3, "has_unit": "lx"}}]'
+'.slots.light_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "incandescent light;10 lux;450 nanometer"}}]'
+'.slots.mean_frict_vel.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.5 m/s", "has_numeric_value": 0.5, "has_unit": "m/s"}}]'
+'.slots.mean_peak_frict_vel.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1 m/s", "has_numeric_value": 1, "has_unit": "m/s"}}]'
+'.slots.methane.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1800 [ppb]", "has_numeric_value": 1800, "has_unit": "[ppb]"}}]'
+'.slots.mineral_nutr_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "potassium;15 gram;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.n_alkanes.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "n-hexadecane;100 milligram per liter"}}]'
+'.slots.nitrate.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "65 umol/L", "has_numeric_value": 65, "has_unit": "umol/L"}}]'
+'.slots.nitrite.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.5 umol/L", "has_numeric_value": 0.5, "has_unit": "umol/L"}}]'
+'.slots.nucl_acid_amp.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "https://phylogenomics.me/protocols/16s-pcr-protocol/"}}]'
+'.slots.nucl_acid_ext.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "https://mobio.com/media/wysiwyg/pdfs/protocols/12888.pdf"}}]'
+'.slots.org_matter.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "200 ug/L", "has_numeric_value": 200, "has_unit": "ug/L"}}]'
+'.slots.org_nitro.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "4 ug/L", "has_numeric_value": 4, "has_unit": "ug/L"}}]'
+'.slots.oxygen.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "600 [ppm]", "has_numeric_value": 600, "has_unit": "[ppm]"}}]'
+'.slots.part_org_carb.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.02 mg/L", "has_numeric_value": 0.02, "has_unit": "mg/L"}}]'
+'.slots.perturbation.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "antibiotic addition;R2/2018-05-11T14:30Z/2018-05-11T19:30Z/P1H30M"}}]'
+'.slots.pesticide_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "pyrethrum;0.6 milligram per liter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.petroleum_hydrocarb.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.05 umol/L", "has_numeric_value": 0.05, "has_unit": "umol/L"}}]'
+'.slots.ph_meth.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "https://www.epa.gov/sites/production/files/2015-12/documents/9040c.pdf"}}]'
+'.slots.ph_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "7.6;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.phaeopigments.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "2.5 milligram per cubic meter"}}]'
+'.slots.phosphate.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.7 umol/L", "has_numeric_value": 0.7, "has_unit": "umol/L"}}]'
+'.slots.phosplipid_fatt_acid.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "2.98 milligram per liter"}}]'
+'.slots.photon_flux.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "3.926 umol/m2/s", "has_numeric_value": 3.926, "has_unit": "umol/m2/s"}}]'
+'.slots.plant_product.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "xylem sap [PO:0025539]"}}]'
+'.slots.plant_struc.examples = [{"object": {"type": "nmdc:ControlledTermValue", "has_raw_value": "epidermis [PO:0005679]", "term": {"id": "PO:0005679", "type": "nmdc:OntologyClass"}}}]'
+'.slots.pollutants.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "lead;0.15 microgram per cubic meter"}}]'
+'.slots.potassium.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "463 mg/L", "has_numeric_value": 463, "has_unit": "mg/L"}}]'
+'.slots.pressure.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "50 atm", "has_numeric_value": 50, "has_unit": "atm"}}]'
+'.slots.primary_prod.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "100 mg/m3/d", "has_numeric_value": 100, "has_unit": "mg/m3/d"}}]'
+'.slots.prod_start_date.examples = [{"object": {"type": "nmdc:TimestampValue", "has_raw_value": "2013-03-25T12:42:31+01:00"}}]'
+'.slots.radiation_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "gamma radiation;60 gray;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.rainfall_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "15 millimeter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.redox_potential.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "300 mV", "has_numeric_value": 300, "has_unit": "mV"}}]'
+'.slots.room_dim.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "4 meter x 4 meter x 4 meter"}}]'
+'.slots.root_cond.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "http://himedialabs.com/TD/PT158.pdf"}}]'
+'.slots.root_med_carbon.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "sucrose"}}]'
+'.slots.root_med_macronutr.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "KH2PO4;170  milligram per liter"}}]'
+'.slots.root_med_micronutr.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "H3BO3;6.2  milligram per liter"}}]'
+'.slots.root_med_regl.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "abscisic acid;0.75 milligram per liter"}}]'
+'.slots.root_med_solid.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "agar"}}]'
+'.slots.root_med_suppl.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "nicotinic acid;0.5 milligram per liter"}}]'
+'.slots.salinity.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "70 mg/L", "has_numeric_value": 70, "has_unit": "mg/L"}}]'
+'.slots.salt_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "NaCl;5 gram per liter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.samp_mat_process.examples = [{"object": {"type": "nmdc:ControlledTermValue", "has_raw_value": "filtering of seawater, storing samples in ethanol"}}]'
+'.slots.samp_md.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1534 m", "has_numeric_value": 1534, "has_unit": "m"}}]'
+'.slots.samp_store_dur.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "P1Y6M"}}]'
+'.slots.samp_store_loc.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "Freezer no:5"}}]'
+'.slots.samp_store_temp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "-80 Cel", "has_numeric_value": -80, "has_unit": "Cel"}}]'
+'.slots.samp_transport_cond.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "5 days;-20 degree Celsius"}}]'
+'.slots.samp_type.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "built environment sample [GENEPIO:0001248]"}}]'
+'.slots.samp_vol_we_dna_ext.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1500 mL", "has_numeric_value": 1500, "has_unit": "mL"}}]'
+'.slots.season_environment.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "rainy;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.season_precpt.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "10 mm", "has_numeric_value": 10, "has_unit": "mm"}}]'
+'.slots.season_temp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "18 Cel", "has_numeric_value": 18, "has_unit": "Cel"}}]'
+'.slots.silicate.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.05 umol/L", "has_numeric_value": 0.05, "has_unit": "umol/L"}}]'
+'.slots.size_frac.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "0-0.22 micrometer"}}]'
+'.slots.size_frac_low.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.2 um", "has_numeric_value": 0.2, "has_unit": "um"}}]'
+'.slots.size_frac_up.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "20 um", "has_numeric_value": 20, "has_unit": "um"}}]'
+'.slots.slope_aspect.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "35 deg", "has_numeric_value": 35, "has_unit": "deg"}}]'
+'.slots.sodium.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "10.5 mg/L", "has_numeric_value": 10.5, "has_unit": "mg/L"}}]'
+'.slots.soil_type.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "plinthosol [ENVO:00002250]"}}]'
+'.slots.soil_type_meth.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "https://www.lrh.usace.army.mil/Portals/38/docs/PR/BluestoneSFEIS/Appendix%20K-Soil%20Descriptions.pdf"}}]'
+'.slots.solar_irradiance.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1.36 kW/m2/d", "has_numeric_value": 1.36, "has_unit": "kW/m2/d"}}]'
+'.slots.soluble_react_phosp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.1 mg/L", "has_numeric_value": 0.1, "has_unit": "mg/L"}}]'
+'.slots.source_mat_id.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "MPI012345"}}]'
+'.slots.standing_water_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "standing water;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.store_cond.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "-20 degree Celsius freezer;P2Y10D"}}]'
+'.slots.sulfide.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "2 umol/L", "has_numeric_value": 2, "has_unit": "umol/L"}}]'
+'.slots.surf_moisture.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.01 g/m2", "has_numeric_value": 0.01, "has_unit": "g/m2"}}]'
+'.slots.surf_temp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "15 Cel", "has_numeric_value": 15, "has_unit": "Cel"}}]'
+'.slots.suspend_part_matter.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.5 mg/L", "has_numeric_value": 0.5, "has_unit": "mg/L"}}]'
+'.slots.target_subfragment.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "V6, V9, ITS"}}]'
+'.slots.temp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "25 Cel", "has_numeric_value": 25, "has_unit": "Cel"}}]'
+'.slots.temp_out.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "5 Cel", "has_numeric_value": 5, "has_unit": "Cel"}}]'
+'.slots.tiss_cult_growth_med.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "https://link.springer.com/content/pdf/10.1007/BF02796489.pdf"}}]'
+'.slots.tot_depth_water_col.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "500 m", "has_numeric_value": 500, "has_unit": "m"}}]'
+'.slots.tot_inorg_nitro.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "40 ug/L", "has_numeric_value": 40, "has_unit": "ug/L"}}]'
+'.slots.tot_nitro_content.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "5 mg/L", "has_numeric_value": 5, "has_unit": "mg/L"}}]'
+'.slots.tot_org_carb.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "5 mg/L", "has_numeric_value": 5, "has_unit": "mg/L"}}]'
+'.slots.tot_part_carb.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "35 umol/L", "has_numeric_value": 35, "has_unit": "umol/L"}}]'
+'.slots.tot_phosp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.03 mg/L", "has_numeric_value": 0.03, "has_unit": "mg/L"}}]'
+'.slots.turbidity.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.3 [NTU]", "has_numeric_value": 0.3, "has_unit": "[NTU]"}}]'
+'.slots.ventilation_rate.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "750 m3/min", "has_numeric_value": 750, "has_unit": "m3/min"}}]'
+'.slots.ventilation_type.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "Operable windows"}}]'
+'.slots.volatile_org_comp.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "formaldehyde;500 nanogram per liter"}}]'
+'.slots.water_current.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "10 m3/s", "has_numeric_value": 10, "has_unit": "m3/s"}}]'
+'.slots.water_cut.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "45 %", "has_numeric_value": 45, "has_unit": "%"}}]'
+'.slots.water_temp_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "15 degree Celsius;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.watering_regm.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "1 liter;R2/2018-05-11T14:30/2018-05-11T19:30/P1H30M"}}]'
+'.slots.ref_biomaterial.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "doi:10.1016/j.syapm.2018.01.009"}}]'
+'.slots.isol_growth_condt.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "doi:10.1016/j.syapm.2018.01.009"}}]'
+
+# Deferred unit/example cases (judgment-heavy).
+# - 18 slots: production-grounded value+unit (upstream example unit contradicted real data).
+# - dimensionless fractions/ratios (iwf, rel_air_humidity, surf_humidity, occup_samp, carb_nitro_ratio) use has_unit '1'.
+# - api: API gravity has no UCUM unit and QuantityValue requires has_unit, so it gets no example (non_ucum_unit).
+# - rel_humidity_out uses % (relative humidity); upstream 'per kilogram of air' is wrong. See docs/mixs-v6.3.0-customizations.md.
+# calcium: MIxS example is umol/L, a soil-solution concentration; NMDC uses mg/kg, the solid-phase value, which is not interconvertible without the extraction ratio.
+'.slots.calcium.examples = [{"description": "A solid-phase soil measurement, in milligram per kilogram of dry soil. A calcium concentration measured in soil solution is a different basis and cannot be converted to a per-dry-mass value without the extraction ratio.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "2774.35 mg/kg", "has_numeric_value": 2774.35, "has_unit": "mg/kg"}}]'
+# carb_nitro_ratio: MIxS example value 0.417361111 would mean nitrogen exceeds carbon, which cannot occur; NMDC uses 20.6, consistent with organic-rich soil.
+'.slots.carb_nitro_ratio.examples = [{"description": "A dimensionless ratio, so has_unit is 1. Mineral soils are near 10 and organic soils reach 30 or more; a value below 1 would mean nitrogen exceeds carbon, which does not occur in soil or other organic matter.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "20.6", "has_numeric_value": 20.6, "has_unit": "1"}}]'
+# chlorophyll: MIxS example is mg/m3; NMDC uses the numerically identical ug/L, the notation present in production data.
+'.slots.chlorophyll.examples = [{"description": "Microgram per liter, which is the same concentration as milligram per cubic meter (1 ug/L equals 1 mg/m3).", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "13 ug/L", "has_numeric_value": 13, "has_unit": "ug/L"}}]'
+# diss_inorg_carb: MIxS example is umol/kg, the standard oceanographic unit; NMDC uses mg/L, the unit present in production data.
+'.slots.diss_inorg_carb.examples = [{"description": "Milligram per liter. Oceanographic data often reports dissolved inorganic carbon in micromole per kilogram of seawater, a mass basis that is conserved as temperature and pressure change.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "38.18 mg/L", "has_numeric_value": 38.18, "has_unit": "mg/L"}}]'
+# diss_inorg_nitro: MIxS example is umol/L; NMDC uses mg/L, the unit present in production data. The two differ by the molar mass of nitrogen.
+'.slots.diss_inorg_nitro.examples = [{"description": "Milligram per liter. Micromole per liter expresses the same concentration as amount of substance rather than mass; the two differ by the molar mass of nitrogen.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.404 mg/L", "has_numeric_value": 0.404, "has_unit": "mg/L"}}]'
+# diss_org_carb: MIxS example is umol/L; NMDC uses mg/L, the unit present in production data. The two differ by the molar mass of carbon.
+'.slots.diss_org_carb.examples = [{"description": "Milligram per liter; roughly 1 to 20 mg/L is typical of rivers and streams.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "5.46 mg/L", "has_numeric_value": 5.46, "has_unit": "mg/L"}}]'
+# fluor: MIxS example is volts, the raw analog fluorometer output rather than a concentration; NMDC uses mg/m3, the calibrated value present in production data.
+'.slots.fluor.examples = [{"description": "A calibrated concentration, in milligram per cubic meter. The raw analog output of a fluorometer is in volts and becomes a concentration only after calibration.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.9563 mg/m3", "has_numeric_value": 0.9563, "has_unit": "mg/m3"}}]'
+# host_height: MIxS example is meters; NMDC uses centimeters, the unit present in production data.
+'.slots.host_height.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "56 cm", "has_numeric_value": 56, "has_unit": "cm"}}]'
+# humidity: MIxS example is g/m3, which is absolute humidity; NMDC uses percent, the relative humidity present in production data. The two are different physical quantities.
+'.slots.humidity.examples = [{"description": "Relative humidity, in percent. Absolute humidity, in gram per cubic meter, is a different physical quantity and cannot be derived from relative humidity without also knowing the temperature.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "56.54 %", "has_numeric_value": 56.54, "has_unit": "%"}}]'
+# magnesium: MIxS example is umol/kg; NMDC uses mg/kg, the unit present in production data. The two differ by the molar mass of magnesium.
+'.slots.magnesium.examples = [{"description": "Milligram per kilogram of dry soil. Micromole per kilogram expresses the same per-dry-mass quantity as amount of substance rather than mass; the two differ by the molar mass of magnesium.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "578.148 mg/kg", "has_numeric_value": 578.148, "has_unit": "mg/kg"}}]'
+# nitro: MIxS example is umol/L, a dissolved-nitrogen concentration; NMDC uses percent, a solid-phase soil mass fraction, a different and much larger pool.
+'.slots.nitro.examples = [{"description": "A solid-phase mass fraction of soil nitrogen, in percent. Dissolved inorganic nitrogen in solution, usually reported in micromole per liter, is a different and much smaller pool.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.18 %", "has_numeric_value": 0.18, "has_unit": "%"}}]'
+# org_carb: MIxS example is mg/L, a dissolved-carbon concentration; NMDC uses percent, a solid-phase soil mass fraction, a different and much larger pool.
+'.slots.org_carb.examples = [{"description": "A solid-phase mass fraction of soil organic carbon, in percent; about 1.36 percent is typical for mineral soil. Dissolved organic carbon in a liquid is a different and much smaller pool.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "1.36 %", "has_numeric_value": 1.36, "has_unit": "%"}}]'
+# part_org_nitro: MIxS example is umol/L; NMDC uses mg/L, the unit present in production data. The two differ by the molar mass of nitrogen.
+'.slots.part_org_nitro.examples = [{"description": "Milligram per liter. Micromole per liter expresses the same particulate-nitrogen concentration as amount of substance rather than mass; the two differ by the molar mass of nitrogen.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.25 mg/L", "has_numeric_value": 0.25, "has_unit": "mg/L"}}]'
+# samp_size: MIxS example is liters; NMDC uses milliliters, the unit present in production data.
+'.slots.samp_size.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "3 mL", "has_numeric_value": 3, "has_unit": "mL"}}]'
+# sulfate: MIxS example is umol/L; NMDC uses mg/L, the unit present in production data. The two differ by the molar mass of sulfate.
+'.slots.sulfate.examples = [{"description": "Milligram per liter; roughly 20 mg/L is a typical freshwater value.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "16.61 mg/L", "has_numeric_value": 16.61, "has_unit": "mg/L"}}]'
+# tot_diss_nitro: MIxS example is ug/L; NMDC uses umol/L, the unit present in production data. The two differ by the molar mass of nitrogen.
+'.slots.tot_diss_nitro.examples = [{"description": "Micromole per liter. Microgram per liter expresses the same concentration as mass rather than amount of substance; the two differ by the molar mass of nitrogen.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "8.856 umol/L", "has_numeric_value": 8.856, "has_unit": "umol/L"}}]'
+# tot_nitro: MIxS example is umol/L, a dissolved-nitrogen concentration; NMDC uses percent, a solid-phase soil mass fraction, a different and much larger pool.
+'.slots.tot_nitro.examples = [{"description": "A solid-phase mass fraction of total soil nitrogen, in percent. Dissolved inorganic nitrogen in solution is a different and much smaller pool.", "object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.598 %", "has_numeric_value": 0.598, "has_unit": "%"}}]'
+# wind_speed: MIxS example is km/h; NMDC uses m/s, the unit present in production data.
+'.slots.wind_speed.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "2.92 m/s", "has_numeric_value": 2.92, "has_unit": "m/s"}}]'
+'.slots.specific_humidity.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "15 g/kg", "has_numeric_value": 15, "has_unit": "g/kg"}}]'
+'.slots.rel_humidity_out.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "12 %", "has_numeric_value": 12, "has_unit": "%"}}]'
+'.slots.root_med_ph.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "7.5 [pH]", "has_numeric_value": 7.5, "has_unit": "[pH]"}}]'
+'.slots.occup_density_samp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.1 1/[sft_i]", "has_numeric_value": 0.1, "has_unit": "1/[sft_i]"}}]'
+'.slots.occup_samp.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "10", "has_numeric_value": 10, "has_unit": "1"}}]'
+'.slots.iwf.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.79 1", "has_numeric_value": 0.79, "has_unit": "1"}}]'
+'.slots.rel_air_humidity.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.8 1", "has_numeric_value": 0.8, "has_unit": "1"}}]'
+'.slots.surf_humidity.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.1 1", "has_numeric_value": 0.1, "has_unit": "1"}}]'
+'del(.slots.api.examples)'
+'.slots.al_sat.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "27 %", "has_numeric_value": 27, "has_unit": "%"}}]'
+'.slots.slope_gradient.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "10 %", "has_numeric_value": 10, "has_unit": "%"}}]'
+'.slots.tot_carb.examples = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "1 ug/L", "has_numeric_value": 1, "has_unit": "ug/L"}}]'
+'.slots.cur_vegetation.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "deciduous forest"}}, {"object": {"type": "nmdc:TextValue", "has_raw_value": "forest"}}, {"object": {"type": "nmdc:TextValue", "has_raw_value": "Bauhinia variegata"}}]'
+'.slots.link_addit_analys.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "https://doi.org/10.1111/j.1574-6941.2011.01140.x"}}, {"object": {"type": "nmdc:TextValue", "has_raw_value": "doi:10.1111/j.1574-6941.2011.01140.x"}}]'
+'.slots.link_climate_info.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "https://www.int-res.com/abstracts/cr/v14/n3/p161-173/"}}, {"object": {"type": "nmdc:TextValue", "has_raw_value": "doi:10.3354/cr014161"}}]'
+'.slots.sieving.examples = [{"object": {"type": "nmdc:TextValue", "has_raw_value": "combined 2 cores | 4mm sieved"}}, {"object": {"type": "nmdc:TextValue", "has_raw_value": "4 mm sieved and homogenized"}}, {"object": {"type": "nmdc:TextValue", "has_raw_value": "50 g | 5 cores | 2 mm sieved"}}]'
+'.slots.misc_param.examples = [{"object": {"type": "nmdc:PropertyAssertion", "has_attribute_label": "Bicarbonate ion concentration", "has_numeric_value": 2075, "has_unit": "micromole per kilogram", "has_raw_value": "Bicarbonate ion concentration;2075 micromole per kilogram"}}]'
+# gradient_pos_rel_am: MIxS example is the string "0.10" on a float-ranged slot; NMDC ranges the slot to QuantityValue with unit 1.
+'.slots.gradient_pos_rel_am.examples  = [{"object": {"type": "nmdc:QuantityValue", "has_raw_value": "0.1", "has_numeric_value": 0.1, "has_unit": "1"}}]'
+
+# Record which slot each MIxS method slot describes, as a method_for annotation.
+# Pairs come from https://github.com/microbiomedata/nmdc-schema/issues/1433.
+# soil_texture_meth describes soil_text_measure, NMDC's slot for soil texture; MIxS's soil_texture is not imported.
+# See https://github.com/microbiomedata/nmdc-schema/issues/3481
+'.slots.al_sat_meth.annotations.method_for = {"tag": "method_for", "value": "al_sat"}'
+'.slots.alkalinity_method.annotations.method_for = {"tag": "method_for", "value": "alkalinity"}'
+'.slots.biocide_admin_method.annotations.method_for = {"tag": "method_for", "value": "biocide"}'
+'.slots.chem_treat_method.annotations.method_for = {"tag": "method_for", "value": "chem_treatment"}'
+'.slots.cur_vegetation_meth.annotations.method_for = {"tag": "method_for", "value": "cur_vegetation"}'
+'.slots.heavy_metals_meth.annotations.method_for = {"tag": "method_for", "value": "heavy_metals"}'
+'.slots.horizon_meth.annotations.method_for = {"tag": "method_for", "value": "soil_horizon"}'
+'.slots.local_class_meth.annotations.method_for = {"tag": "method_for", "value": "local_class"}'
+'.slots.micro_biomass_meth.annotations.method_for = {"tag": "method_for", "value": "microbial_biomass"}'
+'.slots.ph_meth.annotations.method_for = {"tag": "method_for", "value": "ph"}'
+'.slots.prev_land_use_meth.annotations.method_for = {"tag": "method_for", "value": "previous_land_use"}'
+'.slots.soil_texture_meth.annotations.method_for = {"tag": "method_for", "value": "soil_text_measure"}'
+'.slots.soil_type_meth.annotations.method_for = {"tag": "method_for", "value": "soil_type"}'
+'.slots.tot_nitro_cont_meth.annotations.method_for = {"tag": "method_for", "value": "tot_nitro_content"}'
+'.slots.tot_org_c_meth.annotations.method_for = {"tag": "method_for", "value": "tot_org_carb"}'
+'.slots.water_cont_soil_meth.annotations.method_for = {"tag": "method_for", "value": "water_content"}'
+
+# ---------------------------------------------------------------------------
+# PHA4GE Wastewater Contextual Data Specification 4.4.4
+# (cidgoh/pathogen-genomics-package tag PGPv5.6.5, templates/wastewater/schema.yaml)
+# alignment to enable NMDC <-> PHA4GE crosswalk. Sources:
+# - https://github.com/pha4ge/wastewater-contextual-data-specification/releases/tag/v4.4.4
+# - https://github.com/cidgoh/pathogen-genomics-package/blob/PGPv5.6.5/templates/wastewater/schema.yaml
+# From the PHA4GE schema/package fields that correspond to MIXS slots, we can add
+# close_mappings / related_mappings to GENEPIO classes.
+# Note: No exact_mappings even where the shapes agree.
+# Rules followed for mapping are:
+# - close when the slot and the field hold the same single fact
+# - related when
+#    - one NMDC value is split across PHA4GE fields (e.g., lat_lon, geo_loc_name)
+#    - the NMDC value can hold more (collection_date intervals)
+#    - the concepts only overlap (samp_taxon_id vs organism)
+# Mappings for NMDC-native slots (collected_from, the insdc_*identifier slots, instrument_used) 
+# live on those slots in src/schema/
+# samp_purpose (MIXS:0001151, otherwise used only by the MIxS Food extensions)
+# is imported through assets/import_mixs_slots_regardless.tsv for this alignment rather
+# than minting an NMDC purpose slot.
+# Where the NCBI BioSample package PHA4GE.wwsurv.1.0
+# carries the same field under its own harmonized attribute name, that attribute is mapped
+# as well (NCBI_BIOSAMPLE_ATTRIBUTE prefix: NCBI publishes no per-attribute IRI, so the
+# local part is the harmonized attribute name).
+
+'.slots.samp_name.close_mappings += ["GENEPIO:0001123"]'
+'.slots.samp_name.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: close match to specimen collector sample ID (GENEPIO:0001123); the PHA4GE field is scoped to the name assigned by the specimen collector."]'
+'.slots.collection_date.related_mappings += ["GENEPIO:0001174"]'
+'.slots.collection_date.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to sample collection start date (GENEPIO:0001174); this slot can hold an interval, the PHA4GE field holds only the start."]'
+'.slots.lat_lon.related_mappings += ["GENEPIO:0100309", "GENEPIO:0100310"]'
+'.slots.lat_lon.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to geo loc latitude (GENEPIO:0100309) and geo loc longitude (GENEPIO:0100310); one value here is split across two PHA4GE fields."]'
+'.slots.geo_loc_name.related_mappings += ["GENEPIO:0001181", "GENEPIO:0001185", "GENEPIO:0001189", "GENEPIO:0100436"]'
+'.slots.geo_loc_name.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to geo loc name (country) (GENEPIO:0001181), geo loc name (state/province/territory/region) (GENEPIO:0001185), geo loc name (city) (GENEPIO:0001189) and geo loc name (site) (GENEPIO:0100436); the single text value here holds the levels that are split across those four PHA4GE fields."]'
+'.slots.env_local_scale.close_mappings += ["GENEPIO:0001232"]'
+'.slots.env_local_scale.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: close match to environmental site (GENEPIO:0001232); the PHA4GE field is multivalued and restricted to its own picklist."]'
+'.slots.env_medium.close_mappings += ["GENEPIO:0001223"]'
+'.slots.env_medium.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: close match to environmental material (GENEPIO:0001223); the PHA4GE field is multivalued and restricted to its own picklist."]'
+'.slots.samp_taxon_id.related_mappings += ["GENEPIO:0001191"]'
+'.slots.samp_taxon_id.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to organism (GENEPIO:0001191); the PHA4GE field names the surveillance target, this slot names the taxon of the sample itself."]'
+'.slots.samp_weather.close_mappings += ["GENEPIO:0100779"]'
+'.slots.samp_weather.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: close match to sampling weather conditions (GENEPIO:0100779); the PHA4GE field is multivalued and restricted to its own picklist."]'
+'.slots.air_temp.related_mappings += ["GENEPIO:0100935", "GENEPIO:0100936"]'
+'.slots.air_temp.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to ambient temperature measurement value (GENEPIO:0100935) and ambient temperature measurement unit (GENEPIO:0100936); one QuantityValue here is split across PHA4GE value and unit fields."]'
+'.slots.temp.related_mappings += ["GENEPIO:0100821", "GENEPIO:0100822"]'
+'.slots.temp.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to sample temperature value (at collection) (GENEPIO:0100821) and sample temperature unit (at collection) (GENEPIO:0100822); one QuantityValue here is split across PHA4GE value and unit fields."]'
+'.slots.samp_store_temp.related_mappings += ["GENEPIO:0100448"]'
+'.slots.samp_store_temp.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to sample storage method (GENEPIO:0100448); PHA4GE has no storage temperature field, and its free-text storage method is the nearest."]'
+'.slots.samp_collec_device.close_mappings += ["GENEPIO:0001234"]'
+'.slots.samp_collec_device.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: close match to collection device (GENEPIO:0001234); the PHA4GE field is restricted to its own picklist."]'
+'.slots.samp_collec_method.close_mappings += ["GENEPIO:0001241"]'
+'.slots.samp_collec_method.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: close match to collection method (GENEPIO:0001241); the PHA4GE field is restricted to its own picklist."]'
+'.slots.samp_mat_process.close_mappings += ["GENEPIO:0001253"]'
+'.slots.samp_mat_process.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: close match to specimen processing (GENEPIO:0001253); the PHA4GE field is restricted to its own picklist."]'
+'.slots.ph.close_mappings += ["GENEPIO:0001736"]'
+'.slots.ph.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: close match to pH measurement value (GENEPIO:0001736); PHA4GE records the method in a separate field (GENEPIO:0100781)."]'
+'.slots.alkalinity.related_mappings += ["GENEPIO:0100878", "GENEPIO:0100879"]'
+'.slots.alkalinity.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to alkalinity measurement value (GENEPIO:0100878) and alkalinity measurement unit (GENEPIO:0100879); one QuantityValue here is split across PHA4GE value and unit fields."]'
+'.slots.chem_oxygen_dem.related_mappings += ["GENEPIO:0100788", "GENEPIO:0100789"]'
+'.slots.chem_oxygen_dem.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to chemical oxygen demand (COD) measurement value (GENEPIO:0100788) and unit (GENEPIO:0100789); one QuantityValue here is split across PHA4GE value and unit fields."]'
+'.slots.biochem_oxygen_dem.related_mappings += ["GENEPIO:0100791", "GENEPIO:0100792"]'
+'.slots.biochem_oxygen_dem.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to carbonaceous biochemical oxygen demand (CBOD) measurement value (GENEPIO:0100791) and unit (GENEPIO:0100792); PHA4GE measures the carbonaceous component of the BOD this slot holds, and splits value and unit."]'
+'.slots.suspend_solids.related_mappings += ["GENEPIO:0100794", "GENEPIO:0100795"]'
+'.slots.suspend_solids.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to total suspended solids (TSS) measurement value (GENEPIO:0100794) and unit (GENEPIO:0100795); this slot is multivalued text, PHA4GE holds one value and its unit."]'
+'.slots.tot_nitro.related_mappings += ["GENEPIO:0100808", "GENEPIO:0100809"]'
+'.slots.tot_nitro.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to total nitrogen (TN) measurement value (GENEPIO:0100808) and unit (GENEPIO:0100809); one QuantityValue here is split across PHA4GE value and unit fields."]'
+'.slots.tot_phosphate.related_mappings += ["GENEPIO:0100811", "GENEPIO:0100812"]'
+'.slots.tot_phosphate.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to total phosphorus (TP) measurement value (GENEPIO:0100811) and unit (GENEPIO:0100812); PHA4GE measures total phosphorus, this slot total phosphate, and value and unit are split."]'
+'.slots.salinity.related_mappings += ["GENEPIO:0100805", "GENEPIO:0100806"]'
+'.slots.salinity.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to salinity measurement value (GENEPIO:0100805) and unit (GENEPIO:0100806); one QuantityValue here is split across PHA4GE value and unit fields."]'
+'.slots.samp_size.related_mappings += ["GENEPIO:0100768", "GENEPIO:0100769"]'
+'.slots.samp_size.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to sample volume measurement value (GENEPIO:0100768) and unit (GENEPIO:0100769); this slot holds any size measure (volume, mass or area), PHA4GE holds volume with value and unit split."]'
+'.slots.samp_store_dur.related_mappings += ["GENEPIO:0101014", "GENEPIO:0101015"]'
+'.slots.samp_store_dur.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to sample storage duration value (GENEPIO:0101014) and unit (GENEPIO:0101015); this slot holds an ISO 8601 duration, PHA4GE splits value and unit."]'
+'.slots.samp_purpose.close_mappings += ["GENEPIO:0001198", "NCBI_BIOSAMPLE_ATTRIBUTE:purpose_of_sampling"]'
+'.slots.samp_purpose.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: close match to purpose of sampling (GENEPIO:0001198); the PHA4GE field is multivalued and restricted to its own picklist, this slot holds one free-text value. NCBI BioSample: close match to the purpose_of_sampling attribute, the NCBI harmonized name for this MIxS term (samp purpose is listed there as a synonym), mandatory in the PHA4GE.wwsurv.1.0 package."]'
+
+# Every slot mapped above is a member of the `pha4ge_wastewater` subset, declared in
+# src/schema/basic_slots.yaml. The subset carries the specification version and the
+# reference links (the 4.4.4 release and the DataHarmonizer template) once, and the
+# documentation page for the `pha4ge_wastewater` subset renders those links and lists
+# the members of that subset.
+'.slots.samp_name.in_subset += ["pha4ge_wastewater"]'
+'.slots.collection_date.in_subset += ["pha4ge_wastewater"]'
+'.slots.lat_lon.in_subset += ["pha4ge_wastewater"]'
+'.slots.geo_loc_name.in_subset += ["pha4ge_wastewater"]'
+'.slots.env_local_scale.in_subset += ["pha4ge_wastewater"]'
+'.slots.env_medium.in_subset += ["pha4ge_wastewater"]'
+'.slots.samp_taxon_id.in_subset += ["pha4ge_wastewater"]'
+'.slots.samp_weather.in_subset += ["pha4ge_wastewater"]'
+'.slots.air_temp.in_subset += ["pha4ge_wastewater"]'
+'.slots.temp.in_subset += ["pha4ge_wastewater"]'
+'.slots.samp_store_temp.in_subset += ["pha4ge_wastewater"]'
+'.slots.samp_collec_device.in_subset += ["pha4ge_wastewater"]'
+'.slots.samp_collec_method.in_subset += ["pha4ge_wastewater"]'
+'.slots.samp_mat_process.in_subset += ["pha4ge_wastewater"]'
+'.slots.ph.in_subset += ["pha4ge_wastewater"]'
+'.slots.alkalinity.in_subset += ["pha4ge_wastewater"]'
+'.slots.chem_oxygen_dem.in_subset += ["pha4ge_wastewater"]'
+'.slots.biochem_oxygen_dem.in_subset += ["pha4ge_wastewater"]'
+'.slots.suspend_solids.in_subset += ["pha4ge_wastewater"]'
+'.slots.tot_nitro.in_subset += ["pha4ge_wastewater"]'
+'.slots.tot_phosphate.in_subset += ["pha4ge_wastewater"]'
+'.slots.salinity.in_subset += ["pha4ge_wastewater"]'
+'.slots.samp_size.in_subset += ["pha4ge_wastewater"]'
+'.slots.samp_store_dur.in_subset += ["pha4ge_wastewater"]'
+'.slots.samp_purpose.in_subset += ["pha4ge_wastewater"]'
+
+# SampWeatherEnum: permissible values anchored to the released ENVO class for that
+# weather, as `meaning`. clear sky, cloudy, sunny and windy have no released ENVO weather
+# class and stay unmapped (PHA4GE pins cloudy and sunny to ENVO:03501418 and ENVO:03501421,
+# which are not in an ENVO release). snow is anchored to the snowfall process
+# ENVO:01000895 rather than the environmental material snow ENVO:01000406 that PHA4GE
+# uses, because the value describes the weather during sampling. 
+# TODO: Candidate for upstream MIxS once settled.
+'.enums.SampWeatherEnum.permissible_values.rain.meaning = "ENVO:01001564"'
+'.enums.SampWeatherEnum.permissible_values.snow.meaning = "ENVO:01000895"'
+'.enums.SampWeatherEnum.permissible_values.hail.meaning = "ENVO:01000874"'
+'.enums.SampWeatherEnum.permissible_values.sleet.meaning = "ENVO:03400014"'
+'.enums.SampWeatherEnum.permissible_values.foggy.meaning = "ENVO:01000844"'
+
+# ---------------------------------------------------------------------------
+# Close the gaps between NMDC schema Biosample and the NCBI BioSample package and
+# PHA4GE.wwsurv.1.0 / PHA4GE schema (Wastewater Contextual Data Specification 4.4.4) 
+# 1. Existing MIxS terms are imported before anything is minted
+# 2. NMDC-native slots for the remaining gaps live in src/schema/core.yaml
+# Same predicate (close/related mapping) rules as in core.yaml:
+# - close when the slot and the field hold the same single fact
+# - related when one NMDC value is split across PHA4GE value and unit fields or the concepts
+#   only overlap
+#  NCBI harmonized attribute names ride along with the NCBI_BIOSAMPLE_ATTRIBUTE prefix.
+
+# adjacent_environment: MIxS says "terms under ecosystem (ENVO:01001110) and human construction
+# (ENVO:00000070)", but the NCBI submissions seen so far hold free text, so the range is
+# ControlledTermValue (term optional) rather than ControlledIdentifiedTermValue.
+'.slots.adjacent_environment.range |= "ControlledTermValue"'
+'.slots.adjacent_environment.inlined_as_list |= true'
+'.slots.adjacent_environment.examples = [{"object": {"type": "nmdc:ControlledTermValue", "has_raw_value": "estuarine biome [ENVO:01000020]", "term": {"type": "nmdc:OntologyClass", "id": "ENVO:01000020", "name": "estuarine biome"}}}]'
+'.slots.adjacent_environment.close_mappings += ["GENEPIO:0101205", "NCBI_BIOSAMPLE_ATTRIBUTE:adjacent_environment"]'
+'.slots.adjacent_environment.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: close match to proximal environmental site (GENEPIO:0101205); the PHA4GE field is restricted to its environmental site picklist, this slot accepts any ENVO ecosystem or human construction term.", "NCBI BioSample: close match to the adjacent_environment attribute of the PHA4GE.wwsurv.1.0 package, the NCBI harmonized name for this MIxS term."]'
+'.slots.adjacent_environment.in_subset += ["pha4ge_wastewater"]'
+
+# neg_cont_type / pos_cont_type: MIxS 6 marks both as recommended in every checklist; they say
+# what the control material was, which is the nearest MIxS home for the PHA4GE free-text
+# experimental control details. The role of the sample itself is experimental_specimen_role_type.
+'.slots.neg_cont_type.related_mappings += ["GENEPIO:0100922"]'
+'.slots.neg_cont_type.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:neg_cont_type"]'
+'.slots.neg_cont_type.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to experimental control details (GENEPIO:0100922); the PHA4GE field is free text about any control in the sample, this slot names the negative control material from a fixed list.", "NCBI BioSample: close match to the neg_cont_type attribute, the NCBI harmonized name for this MIxS term, used by the MIxS wastewater packages."]'
+'.slots.neg_cont_type.in_subset += ["pha4ge_wastewater"]'
+'.slots.pos_cont_type.related_mappings += ["GENEPIO:0100922"]'
+'.slots.pos_cont_type.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:pos_cont_type"]'
+'.slots.pos_cont_type.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to experimental control details (GENEPIO:0100922); the PHA4GE field is free text about any control in the sample, this slot names the positive control material.", "NCBI BioSample: close match to the pos_cont_type attribute, the NCBI harmonized name for this MIxS term, used by the MIxS wastewater packages."]'
+'.slots.pos_cont_type.in_subset += ["pha4ge_wastewater"]'
+
+# Package attributes whose NMDC slot already existed but carried no PHA4GE or NCBI mapping.
+'.slots.diss_oxygen.related_mappings += ["GENEPIO:0000035", "GENEPIO:0100784"]'
+'.slots.diss_oxygen.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:diss_oxygen"]'
+'.slots.diss_oxygen.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to dissolved oxygen concentration (GENEPIO:0000035) and dissolved oxygen measurement unit (GENEPIO:0100784); one QuantityValue here is split across PHA4GE value and unit fields. NCBI BioSample: close match to the diss_oxygen attribute, the NCBI harmonized name for this MIxS term, optional in the PHA4GE.wwsurv.1.0 package."]'
+'.slots.diss_oxygen.in_subset += ["pha4ge_wastewater"]'
+'.slots.turbidity.related_mappings += ["GENEPIO:0100783", "GENEPIO:0100914"]'
+'.slots.turbidity.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:turbidity"]'
+'.slots.turbidity.notes += ["PHA4GE Wastewater Contextual Data Specification 4.4.4: related match to turbidity measurement value (GENEPIO:0100783) and turbidity measurement unit (GENEPIO:0100914); one QuantityValue here is split across PHA4GE value and unit fields. NCBI BioSample: close match to the turbidity attribute, the NCBI harmonized name for this MIxS term, optional in the PHA4GE.wwsurv.1.0 package."]'
+'.slots.turbidity.in_subset += ["pha4ge_wastewater"]'
+'.slots.salinity.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:salinity", "NCBI_BIOSAMPLE_ATTRIBUTE:samp_salinity"]'
+'.slots.salinity.notes += ["NCBI BioSample: close match to the salinity attribute, the NCBI harmonized name for MIXS:0000183. The PHA4GE.wwsurv.1.0 package lists the same measurement under the older samp_salinity attribute, the MIxS 5 term that MIxS 6 merged into salinity and MIxS 7 removed, so that name is kept as a close match as well."]'
+
+# NCBI harmonized attribute names of the PHA4GE.wwsurv.1.0 package for the MIxS slots that the
+# first pass mapped to GENEPIO only, so the NCBI attribute to NMDC slot crosswalk can be read off
+# the schema for every package attribute. These slots are already in the pha4ge_wastewater subset.
+'.slots.collection_date.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:collection_date"]'
+'.slots.collection_date.notes += ["NCBI BioSample: close match to the collection_date attribute, mandatory in the PHA4GE.wwsurv.1.0 package; both accept a date, a date-time or a date range."]'
+'.slots.geo_loc_name.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:geo_loc_name"]'
+'.slots.geo_loc_name.notes += ["NCBI BioSample: close match to the geo_loc_name attribute, mandatory in the PHA4GE.wwsurv.1.0 package, with the same INSDC country: region, locality form."]'
+'.slots.lat_lon.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:lat_lon"]'
+'.slots.lat_lon.notes += ["NCBI BioSample: close match to the lat_lon attribute of the PHA4GE.wwsurv.1.0 package; NCBI writes the pair as decimal degrees with N/S and E/W letters."]'
+'.slots.env_local_scale.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:env_local_scale"]'
+'.slots.env_local_scale.notes += ["NCBI BioSample: close match to the env_local_scale attribute, the NCBI harmonized name for this MIxS term, optional in the PHA4GE.wwsurv.1.0 package."]'
+'.slots.env_medium.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:env_medium"]'
+'.slots.env_medium.notes += ["NCBI BioSample: close match to the env_medium attribute, the NCBI harmonized name for this MIxS term, optional in the PHA4GE.wwsurv.1.0 package."]'
+'.slots.samp_collec_device.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:collection_device"]'
+'.slots.samp_collec_device.notes += ["NCBI BioSample: close match to the collection_device attribute of the PHA4GE.wwsurv.1.0 package (free text, for example autosampler)."]'
+'.slots.samp_collec_method.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:collection_method"]'
+'.slots.samp_collec_method.notes += ["NCBI BioSample: close match to the collection_method attribute, the NCBI harmonized name for this MIxS term, optional in the PHA4GE.wwsurv.1.0 package."]'
+'.slots.samp_mat_process.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:samp_mat_process"]'
+'.slots.samp_mat_process.notes += ["NCBI BioSample: close match to the samp_mat_process attribute, the NCBI harmonized name for this MIxS term, optional in the PHA4GE.wwsurv.1.0 package."]'
+'.slots.samp_weather.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:samp_weather"]'
+'.slots.samp_weather.notes += ["NCBI BioSample: close match to the samp_weather attribute, the NCBI harmonized name for this MIxS term, optional in the PHA4GE.wwsurv.1.0 package; NCBI accepts free text there, this slot is restricted to the MIxS list."]'
+'.slots.ph.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:ph"]'
+'.slots.ph.notes += ["NCBI BioSample: close match to the ph attribute, the NCBI harmonized name for this MIxS term, optional in the PHA4GE.wwsurv.1.0 package."]'
+'.slots.suspend_solids.close_mappings += ["NCBI_BIOSAMPLE_ATTRIBUTE:suspend_solids"]'
+'.slots.suspend_solids.notes += ["NCBI BioSample: close match to the suspend_solids attribute, the NCBI harmonized name for this MIxS term, optional in the PHA4GE.wwsurv.1.0 package."]'

@@ -1,0 +1,124 @@
+material_processing_set:
+#example populated by w/example mostly from NEON.D05.TREE.DP1.10107.001.mms_metagenomeSequencing.2017-07.expanded.20230113T225024Z.csv
+#library preparation OBI:0000711
+# Alicia has been
+#   - calling the Database -> set of libraries "library_preparation_set"
+#   - using single-valued "has_input" and "has_output" slots
+  - id: nmdc:poolp-99-abcdef
+    name: first pooling process
+    alternative_identifiers:
+      - generic:xxx
+    description: This is the first pooling process that has ever occurred on earth
+    has_input:
+      - nmdc:bsm-99-abcdef1
+      - nmdc:bsm-99-abcdef2
+      - nmdc:bsm-99-abcdef3
+    has_output:
+      - nmdc:procsm-99-pooled
+    # participating_agent: xxx # Agent isn't a named thing and doesn't have an ID so must be inlined
+    #using generic start and end dates for planned processes http://purl.obolibrary.org/obo/OBI_0002471
+    start_date: "2021-01-14"
+    end_date: "2021-01-14"
+    type: nmdc:Pooling
+  - id: nmdc:extrp-99-abcdef
+    name: first dna extraction set
+    has_input:
+      - nmdc:procsm-99-pooled
+    has_output:
+      - nmdc:procsm-99-extract
+    extraction_targets: 
+      - DNA
+    start_date: "2021-01-15"
+    end_date: "2021-01-15"
+    type: nmdc:Extraction
+  - id: nmdc:libprp-99-abcdef
+    name: DNA library preparation of NEON sample TREE_001-O-20170707-COMP-DNA1
+    #library_type should be enum "DNA", "RNA"
+    library_type: DNA
+    start_date: "2021-01-15"
+    end_date: "2021-01-15"
+    has_input:
+      - nmdc:procsm-99-extract
+    has_output:
+      - nmdc:procsm-99-library
+    type: nmdc:LibraryPreparation
+processed_sample_set:
+  - id: nmdc:procsm-99-pooled
+    name: first processed sample set
+    type: nmdc:ProcessedSample
+  - id: nmdc:procsm-99-extract
+    name: first DNA extract
+    type: nmdc:ProcessedSample
+  - id: nmdc:procsm-99-library
+    name: first library
+    type: nmdc:ProcessedSample
+biosample_set:
+  - id: nmdc:bsm-99-abcdef1
+    name: my_awesome_biosample
+    associated_studies:
+      - nmdc:sty-00-abc123
+    env_broad_scale:
+      type: nmdc:ControlledIdentifiedTermValue
+      has_raw_value: ENVO:00002030
+      term:
+        type: nmdc:OntologyClass
+        id: ENVO:00002030
+    env_local_scale:
+      type: nmdc:ControlledIdentifiedTermValue
+      has_raw_value: ENVO:00002169
+      term:
+        type: nmdc:OntologyClass
+        id: ENVO:00002169
+    env_medium:
+      type: nmdc:ControlledIdentifiedTermValue
+      has_raw_value: ENVO:00005792
+      term:
+        type: nmdc:OntologyClass
+        id: ENVO:00005792
+    type: nmdc:Biosample
+  - id: nmdc:bsm-99-abcdef2
+    name: wind river sept 24
+    associated_studies:
+      - nmdc:sty-00-abc123
+    env_broad_scale:
+      type: nmdc:ControlledIdentifiedTermValue
+      has_raw_value: ENVO:00002030
+      term:
+        type: nmdc:OntologyClass
+        id: ENVO:00002030
+    env_local_scale:
+      type: nmdc:ControlledIdentifiedTermValue
+      has_raw_value: ENVO:00002169
+      term:
+        type: nmdc:OntologyClass
+        id: ENVO:00002169
+    env_medium:
+      type: nmdc:ControlledIdentifiedTermValue
+      has_raw_value: ENVO:00005792
+      term:
+        type: nmdc:OntologyClass
+        id: ENVO:00005792
+    type: nmdc:Biosample
+  - id: nmdc:bsm-99-abcdef3
+    name: my_awesome_biosample_2
+    associated_studies:
+      - nmdc:sty-00-abc123
+    env_broad_scale:
+      type: nmdc:ControlledIdentifiedTermValue
+      has_raw_value: ENVO:00002030
+      term:
+        type: nmdc:OntologyClass
+        id: ENVO:00002030
+    env_local_scale:
+      type: nmdc:ControlledIdentifiedTermValue
+      has_raw_value: ENVO:00002169
+      term:
+        type: nmdc:OntologyClass
+        id: ENVO:00002169
+    env_medium:
+      type: nmdc:ControlledIdentifiedTermValue
+      has_raw_value: ENVO:00005792
+      term:
+        type: nmdc:OntologyClass
+        id: ENVO:00005792
+    type: nmdc:Biosample

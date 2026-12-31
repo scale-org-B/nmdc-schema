@@ -1,0 +1,17 @@
+id: nmdc:dobj-11-dtTMNb
+type: nmdc:DataObject
+description: "Crispr Terms for nmdc:ann0vx38"
+name: Crispr Terms
+compression_type: any string
+data_object_type: Crispr Terms
+data_category: processed_data
+file_size_bytes: 1234
+md5_checksum: "22afa3d49b73eaec2e9787a6b88fbdc3"
+url: http://example.com
+was_generated_by: nmdc:wfmgan-99-123456.1
+alternative_identifiers:
+  - generic:value1
+  - generic:value2
+insdc_experiment_identifiers:
+  - insdc.sra:SRX0123456
+  - insdc.sra:ERX0123456

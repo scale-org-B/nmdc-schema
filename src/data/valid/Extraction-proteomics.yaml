@@ -1,0 +1,18 @@
+id: "nmdc:extrp-38-r2pk"
+type: nmdc:Extraction
+has_input:
+  - nmdc:procsm-99-abcdef
+has_output:
+  - nmdc:procsm-99-123456
+substances_used:
+  - known_as: water
+    type: nmdc:PortionOfSubstance
+  - known_as: glucose
+    type: nmdc:PortionOfSubstance
+  - known_as: acetonitrile
+    type: nmdc:PortionOfSubstance
+    final_concentration:
+      type: nmdc:QuantityValue
+      has_numeric_value: 0.05
+      has_unit: "umol/L"
+
